@@ -98,6 +98,15 @@ try {
       failures.push(`Missing expected ${name} security header.`);
     }
   }
+  for (const [name, expected] of [
+    ["strict-transport-security", "max-age=63072000; includeSubDomains"],
+    ["cross-origin-opener-policy", "same-origin"],
+    ["cross-origin-resource-policy", "same-origin"],
+  ]) {
+    if (headers.headers.get(name) !== expected) {
+      failures.push(`Missing expected ${name} security header.`);
+    }
+  }
   for (const name of ["content-security-policy", "permissions-policy"]) {
     if (!headers.headers.get(name)) {
       failures.push(`Missing expected ${name} security header.`);

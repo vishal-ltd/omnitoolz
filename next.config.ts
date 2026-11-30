@@ -11,6 +11,13 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(self), microphone=(self), display-capture=(self)",
   },
+  // Set unconditionally: browsers ignore HSTS on plain http, so local dev is
+  // unaffected, while every https request is upgraded for the next two years.
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  // Tools are self-contained: nothing here needs to be opened by another
+  // origin, and nothing we render should be embedded elsewhere.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
 ];
 
 function csp(scriptSrc: string): string {
