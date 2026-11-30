@@ -67,7 +67,8 @@ export function GitHubStarBanner({ className }: { className?: string }) {
       )}
     >
       <span className="flex size-12 shrink-0 items-center justify-center border-[3px] border-edge bg-gold text-on-gold shadow-[2px_2px_0_0_var(--color-shadow)]">
-        <ChromeIcon name="star" className="size-6" />
+        {/* 32 px = exactly 2× the 16-unit grid, so every pixel stays square. */}
+        <ChromeIcon name="star" className="size-8" />
       </span>
       <div className="min-w-0 flex-1 text-center sm:text-left">
         <h2 className="font-display text-display-xs uppercase text-ink">Built in the open</h2>

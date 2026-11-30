@@ -25,7 +25,7 @@ function toRuns(rows: string[]): Array<[number, number, number]> {
   return runs;
 }
 
-export type UiGlyph = "chevron" | "close" | "star";
+export type UiGlyph = "chevron" | "close";
 
 const UI_GLYPHS: Record<UiGlyph, string[]> = {
   chevron: [
@@ -64,6 +64,13 @@ const UI_GLYPHS: Record<UiGlyph, string[]> = {
     "................",
     "................",
   ],
+};
+
+/**
+ * Chrome-only marks. The star is not part of the PixelIcon/UI set — only the
+ * GitHub call to action draws it — so it is typed separately and merged below.
+ */
+const CHROME_GLYPHS: Record<"star", string[]> = {
   star: [
     "................",
     ".......##.......",
@@ -85,7 +92,9 @@ const UI_GLYPHS: Record<UiGlyph, string[]> = {
 };
 
 const RUNS = new Map(
-  [...Object.entries(PIXEL_GLYPHS), ...Object.entries(UI_GLYPHS)].map(([key, rows]) => [key, toRuns(rows)]),
+  [...Object.entries(PIXEL_GLYPHS), ...Object.entries(UI_GLYPHS), ...Object.entries(CHROME_GLYPHS)].map(
+    ([key, rows]) => [key, toRuns(rows)],
+  ),
 );
 
 function Glyph({ name, className }: { name: string; className?: string }) {
