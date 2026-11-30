@@ -18,7 +18,7 @@ export default function ExtractPagesTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const [pagesInput, setPagesInput] = useState("");
 
   const file = queue.files[0];

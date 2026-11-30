@@ -17,7 +17,7 @@ export default function RepairPdfTool() {
   const { state, start, reset, retry } = useJob();
   const [repairNote, setRepairNote] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function repair() {
     const sources = queue.files;

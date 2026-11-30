@@ -19,6 +19,8 @@ export interface FileQueue {
   files: File[];
   errors: string[];
   addFiles: (incoming: File[] | FileList) => void;
+  /** Why these files would be rejected — without adding them. */
+  validate: (incoming: File[]) => string[];
   removeAt: (index: number) => void;
   move: (index: number, direction: -1 | 1) => void;
   clear: () => void;
@@ -201,6 +203,14 @@ export function useFileQueue(options: FileQueueOptions): FileQueue {
     [options],
   );
 
+  const totalSizeBytes = files.reduce((sum, file) => sum + file.size, 0);
+
+  const validate = useCallback(
+    (incoming: File[]) =>
+      validateFiles(incoming, files.length, options, totalSizeBytes).errors,
+    [files.length, totalSizeBytes, options],
+  );
+
   const removeAt = useCallback((index: number) => dispatch({ type: "remove", index }), []);
 
   /** Puts the last removed file back where it was, unless the queue filled up. */
@@ -220,7 +230,7 @@ export function useFileQueue(options: FileQueueOptions): FileQueue {
   const lastRemoved = removed?.file.name ?? null;
 
   return useMemo(
-    () => ({ files, errors, addFiles, removeAt, move, clear, canAddMore, lastRemoved, undoRemove }),
-    [files, errors, addFiles, removeAt, move, clear, canAddMore, lastRemoved, undoRemove],
+    () => ({ files, errors, addFiles, validate, removeAt, move, clear, canAddMore, lastRemoved, undoRemove }),
+    [files, errors, addFiles, validate, removeAt, move, clear, canAddMore, lastRemoved, undoRemove],
   );
 }

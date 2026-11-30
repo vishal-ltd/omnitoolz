@@ -10,8 +10,18 @@ export function setPendingFile(file: File): void {
   pendingFile = file;
 }
 
+/** Look at the pending file without consuming it. */
+export function peekPendingFile(): File | null {
+  return pendingFile;
+}
+
 export function takePendingFile(): File | null {
   const file = pendingFile;
   pendingFile = null;
   return file;
+}
+
+/** Forget the handoff, e.g. once a tool has taken the file. */
+export function clearPendingFile(): void {
+  pendingFile = null;
 }

@@ -18,7 +18,7 @@ export default function SplitPdfTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const [mode, setMode] = useState<SplitMode>("ranges");
   const [spec, setSpec] = useState("");
   const [specError, setSpecError] = useState<string | null>(null);

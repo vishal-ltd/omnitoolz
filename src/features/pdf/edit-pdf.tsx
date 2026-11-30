@@ -100,7 +100,7 @@ function previewFontFamily(choice: FontChoice, fontLabel: string | null): string
 export default function EditPdfTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
   const [phase, setPhase] = useState<Phase>("idle");

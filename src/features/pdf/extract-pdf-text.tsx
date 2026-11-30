@@ -25,7 +25,7 @@ export default function ExtractPdfTextTool() {
   const [pagesInput, setPagesInput] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

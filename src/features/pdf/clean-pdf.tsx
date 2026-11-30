@@ -20,7 +20,7 @@ export default function CleanPdfTool() {
   const [removeAnnotations, setRemoveAnnotations] = useState(true);
   const [removeOutline, setRemoveOutline] = useState(false);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function clean() {
     const sources = queue.files;

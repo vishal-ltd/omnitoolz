@@ -33,7 +33,7 @@ export default function WatermarkPdfTool() {
   const [opacity, setOpacity] = useState(25);
   const [diagonal, setDiagonal] = useState(true);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function apply() {
     const sources = queue.files;

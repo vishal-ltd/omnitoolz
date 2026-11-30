@@ -67,7 +67,7 @@ export default function PdfInformationTool() {
   const [report, setReport] = useState<InfoReport | null>(null);
   const [encrypted, setEncrypted] = useState(false);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

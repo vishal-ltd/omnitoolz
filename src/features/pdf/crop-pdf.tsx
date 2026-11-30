@@ -26,7 +26,7 @@ export default function CropPdfTool() {
   const [trimCapMm, setTrimCapMm] = useState(30);
   const [cropNote, setCropNote] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

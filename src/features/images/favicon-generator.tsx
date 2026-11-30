@@ -58,7 +58,7 @@ export default function FaviconGeneratorTool() {
   const queue = useFileQueue({ accept: ["png", "jpg", "jpeg", "webp"], multiple: false, maxFiles: 1, maxSizeMb: 30 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const file = queue.files[0];
 
   async function generate() {

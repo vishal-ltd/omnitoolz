@@ -23,7 +23,7 @@ export default function ProtectPdfTool() {
   const [allowModifying, setAllowModifying] = useState(false);
   const [mismatch, setMismatch] = useState(false);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

@@ -20,7 +20,7 @@ export default function RotatePdfTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const [angle, setAngle] = useState<Angle>("90");
   const [pagesInput, setPagesInput] = useState("");
 

@@ -56,7 +56,7 @@ export default function SignPdfTool() {
     return () => window.clearTimeout(timer);
   }, [hasInk, typedName, sigMode, inkVersion]);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const file = queue.files[0];
 
   // ── Load page previews ───────────────────────────────────────────

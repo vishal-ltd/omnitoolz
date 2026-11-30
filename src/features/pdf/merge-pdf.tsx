@@ -15,7 +15,7 @@ export default function MergePdfTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: true, maxFiles: 20, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const ready = queue.files.length >= 2;
 

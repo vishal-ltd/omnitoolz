@@ -21,7 +21,7 @@ export default function DeletePdfPagesTool() {
   const { state, start, reset, retry } = useJob();
   const [pagesInput, setPagesInput] = useState("");
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

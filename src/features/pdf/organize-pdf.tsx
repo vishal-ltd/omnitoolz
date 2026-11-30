@@ -33,7 +33,7 @@ export default function OrganizePdfTool() {
   const [thumbError, setThumbError] = useState<string | null>(null);
   const dragFrom = useRef<number | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

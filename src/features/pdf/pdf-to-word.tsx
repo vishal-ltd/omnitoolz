@@ -17,7 +17,7 @@ export default function PdfToWordTool() {
   const { state, start, reset, retry } = useJob();
   const [paragraphCount, setParagraphCount] = useState<number | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

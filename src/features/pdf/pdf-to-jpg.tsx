@@ -19,7 +19,7 @@ export default function PdfToJpgTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const [dpi, setDpi] = useState("150");
   const [quality, setQuality] = useState(85);
   const [pagesInput, setPagesInput] = useState("");

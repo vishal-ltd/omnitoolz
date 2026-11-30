@@ -18,7 +18,7 @@ export default function ExtractPdfImagesTool() {
   const { state, start, reset, retry } = useJob();
   const [stats, setStats] = useState<{ extracted: number; skipped: number } | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 

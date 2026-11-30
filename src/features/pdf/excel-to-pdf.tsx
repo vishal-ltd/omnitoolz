@@ -25,7 +25,7 @@ export default function ExcelToPdfTool() {
   const [scalePct, setScalePct] = useState(100);
   const [sheetSummary, setSheetSummary] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function convert() {
     const sources = queue.files;

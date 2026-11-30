@@ -68,7 +68,7 @@ export default function WordToPdfTool() {
   const queue = useFileQueue({ accept: ["docx"], multiple: true, maxFiles: 5, maxSizeMb: 30 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function convert() {
     const sources = queue.files;

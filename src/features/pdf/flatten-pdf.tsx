@@ -17,7 +17,7 @@ export default function FlattenPdfTool() {
   const { state, start, reset, retry } = useJob();
   const [bakedTotal, setBakedTotal] = useState<number | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function flatten() {
     const sources = queue.files;

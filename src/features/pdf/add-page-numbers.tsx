@@ -20,7 +20,7 @@ export default function AddPageNumbersTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
   const [position, setPosition] = useState<Position>("bottom-center");
   const [format, setFormat] = useState<NumberFormat>("n-of-total");
   const [startNumber, setStartNumber] = useState(1);

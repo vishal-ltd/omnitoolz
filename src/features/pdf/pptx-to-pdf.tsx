@@ -56,7 +56,7 @@ export default function PptxToPdfTool() {
   const { state, start, reset, retry } = useJob();
   const [slideSummary, setSlideSummary] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function convert() {
     const sources = queue.files;

@@ -38,7 +38,7 @@ export default function HeaderFooterPdfTool() {
   const [fontSize, setFontSize] = useState(10);
   const [skipFirst, setSkipFirst] = useState(false);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   const file = queue.files[0];
 
