@@ -57,38 +57,77 @@ async function loadQpdf(): Promise<QpdfFactory> {
   return gluePromise;
 }
 
+/**
+ * One qpdf instance per page, reused for every file in the batch: booting the
+ * 1.3 MB wasm module costs more than most compressions, and each instance keeps
+ * its own heap alive. Booting it once halves the peak memory of a 10-file run.
+ */
+let enginePromise: Promise<QpdfInstance> | null = null;
+let jobSeq = 0;
+
+async function getEngine(): Promise<QpdfInstance> {
+  if (!enginePromise) {
+    enginePromise = loadQpdf()
+      .then((make) => make({ locateFile: (file) => `/qpdf/${file}`, noInitialRun: true }))
+      .catch((error: unknown) => {
+        // A failed boot must stay retryable — never cache the rejection.
+        enginePromise = null;
+        throw error;
+      });
+  }
+  return enginePromise;
+}
+
 async function compressBytes(bytes: Uint8Array, linearize: boolean): Promise<Uint8Array> {
-  const make = await loadQpdf();
-  const qpdf = await make({
-    locateFile: (file) => `/qpdf/${file}`,
-    noInitialRun: true,
-  });
-  qpdf.FS.writeFile("/in.pdf", bytes);
-  const args = [
-    "--compress-streams=y",
-    "--object-streams=generate",
-    "--recompress-flate=y",
-    ...(linearize ? ["--linearize"] : []),
-    "/in.pdf",
-    "/out.pdf",
-  ];
-  // With noExitRuntime the glue RETURNS the exit code instead of throwing;
-  // a non-zero exit means /out.pdf is absent or truncated — never ship it.
-  const code = qpdf.callMain(args);
-  if (code !== 0) throw new Error(`The compression engine failed on this file (exit ${code}).`);
-  const out = qpdf.FS.readFile("/out.pdf");
-  const copy = new Uint8Array(out.length);
-  copy.set(out);
-  return copy;
+  const qpdf = await getEngine();
+  // Unique per call so a stuck file from an earlier run can never be read back.
+  const input = `/in-${++jobSeq}.pdf`;
+  const output = `/out-${jobSeq}.pdf`;
+  try {
+    qpdf.FS.writeFile(input, bytes);
+    const args = [
+      "--compress-streams=y",
+      "--object-streams=generate",
+      "--recompress-flate=y",
+      ...(linearize ? ["--linearize"] : []),
+      input,
+      output,
+    ];
+    // With noExitRuntime the glue RETURNS the exit code instead of throwing;
+    // a non-zero exit means the output is absent or truncated — never ship it.
+    const code = qpdf.callMain(args);
+    if (code !== 0) throw new Error(`The compression engine failed on this file (exit ${code}).`);
+    const out = qpdf.FS.readFile(output);
+    const copy = new Uint8Array(out.length);
+    copy.set(out);
+    return copy;
+  } finally {
+    // Unlink both paths so the shared heap doesn't grow per file in the batch.
+    for (const path of [input, output]) {
+      try {
+        qpdf.FS.unlink(path);
+      } catch {
+        // The engine never created it (failed run) — nothing to clean up.
+      }
+    }
+  }
 }
 
 export default function CompressPdfTool() {
-  const queue = useFileQueue({ accept: ["pdf"], multiple: true, maxFiles: 10, maxSizeMb: 100 });
+  // 200 MB total: every file is decrypted into the same wasm heap as it runs,
+  // so ten 100 MB PDFs would need a gigabyte of live memory.
+  const queue = useFileQueue({
+    accept: ["pdf"],
+    multiple: true,
+    maxFiles: 10,
+    maxSizeMb: 100,
+    maxTotalSizeMb: 200,
+  });
   const { state, start, reset, retry } = useJob();
   const [linearize, setLinearize] = useState(false);
   const [savingsNote, setSavingsNote] = useState<string | null>(null);
 
-  useHandoffFile(queue.addFiles, queue.files.length > 0);
+  useHandoffFile(queue, queue.files.length > 0);
 
   async function compress() {
     const sources = queue.files;
