@@ -2,21 +2,21 @@ import Link from "next/link";
 import { ChromeIcon, PixelIcon, ToolIcon, type ChromeName } from "@/components/icons";
 import { ToolRenderer } from "@/components/tools/tool-renderer";
 import { IconBox } from "@/components/ui/icon-box";
-import { dropsContent, intentOf, type Intent } from "@/lib/tools/intent";
+import { dropsContent } from "@/lib/tools/intent";
+import { outcomeOf, type OutcomeKind } from "@/lib/tools/outcome";
 import { relatedTools } from "@/lib/tools/registry";
 import type { ToolWithRoute } from "@/lib/tools/types";
 
 /**
- * What the tool does to your files, said plainly. The three header badges used
- * to be identical for a word counter and a password-protected PDF; this one is
- * the badge that actually tells you something.
+ * Icon per outcome kind. The label itself comes from the registry's `output`
+ * field, so the badge cannot drift from what the widget actually does.
  */
-const FILE_OUTCOME: Record<Intent, { icon: ChromeName; label: string }> = {
-  convert: { icon: "download", label: "Writes a new file — original untouched" },
-  edit: { icon: "download", label: "Writes a new file — original untouched" },
-  extract: { icon: "download", label: "Writes extracted files — original untouched" },
-  inspect: { icon: "eye", label: "Reads only — nothing is written" },
-  create: { icon: "sparkles", label: "Generates a new file from what you type" },
+const OUTCOME_ICON: Record<OutcomeKind, ChromeName> = {
+  file: "download",
+  extract: "download",
+  generate: "sparkles",
+  read: "eye",
+  onscreen: "eye",
 };
 
 /**
@@ -34,6 +34,7 @@ export function ToolShell({
   categorySlug: string;
 }) {
   const related = relatedTools(tool);
+  const outcome = outcomeOf(tool);
 
   return (
     <>
@@ -65,7 +66,7 @@ export function ToolShell({
             <ChromeIcon name="laptop" className="size-3.5 text-brand" /> Runs in your browser
           </li>
           <li className="flex items-center gap-1.5 border-[3px] border-edge bg-canvas px-2.5 py-1 font-display text-display-xs text-ink-soft uppercase shadow-[2px_2px_0_0_var(--color-shadow)]">
-            <ChromeIcon name={FILE_OUTCOME[intentOf(tool)].icon} className="size-4" /> {FILE_OUTCOME[intentOf(tool)].label}
+            <ChromeIcon name={OUTCOME_ICON[outcome.kind]} className="size-4" /> {outcome.label}
           </li>
         </ul>
         {dropsContent(tool.id) && (

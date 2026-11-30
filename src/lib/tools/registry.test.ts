@@ -100,6 +100,31 @@ describe("registry integrity", () => {
     expect(categories.length).toBeGreaterThanOrEqual(activeCategories().length);
   });
 
+  it("every tool declares whether it hands back a file or text", () => {
+    for (const tool of tools) {
+      expect(["file", "text"], `output of ${tool.id}`).toContain(tool.output);
+    }
+  });
+
+  it("file limits agree with what the tool accepts", () => {
+    for (const tool of tools) {
+      if (tool.acceptedFormats.length === 0) {
+        expect(tool.maxFiles, `${tool.id} takes no files but allows ${tool.maxFiles}`).toBe(1);
+      }
+      expect(tool.maxFiles, `maxFiles of ${tool.id}`).toBeGreaterThanOrEqual(1);
+      expect(tool.maxFileSizeMb, `maxFileSizeMb of ${tool.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("paste-only tools advertise no file formats", () => {
+    const pasteOnly = ["json-formatter", "uuid-generator", "password-generator", "timestamp-converter"];
+    for (const id of pasteOnly) {
+      const tool = tools.find((candidate) => candidate.id === id);
+      expect(tool, id).toBeDefined();
+      expect(tool?.acceptedFormats, id).toEqual([]);
+    }
+  });
+
   it("routes follow the /category-slug/tool-id convention", () => {
     expect(toolRoute({ id: "merge-pdf", category: "pdf" })).toBe("/pdf-tools/merge-pdf");
     expect(toolRoute({ id: "password-generator", category: "security" })).toBe(

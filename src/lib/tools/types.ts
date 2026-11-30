@@ -98,8 +98,12 @@ export interface ToolDefinition {
   acceptedFormats: string[];
   maxFiles: number;
   maxFileSizeMb: number;
-  supportsBatch: boolean;
-  requiresMultipleFiles?: boolean;
+  /**
+   * What leaves the tool: a downloadable file, or text you copy off the page.
+   * Drives the outcome badge in the tool header, so it must describe what the
+   * widget actually does — not what the category implies.
+   */
+  output: "file" | "text";
   /** Short, tool-specific privacy statement. */
   privacyNote: string;
   howTo: string[];

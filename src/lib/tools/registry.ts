@@ -79,8 +79,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 20,
     maxFileSizeMb: 100,
-    supportsBatch: true,
-    requiresMultipleFiles: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop two or more PDF files into the drop zone (or click to browse).",
@@ -117,7 +116,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the PDF you want to split.",
@@ -153,7 +152,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the PDF whose pages need rotating.",
@@ -189,7 +188,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -226,7 +225,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the PDF you want to convert.",
@@ -263,8 +262,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 30,
     maxFileSizeMb: 30,
-    supportsBatch: true,
-    requiresMultipleFiles: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more images (JPG, PNG or WebP).",
@@ -300,7 +298,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -337,7 +335,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote:
       "Encryption happens entirely in your browser with AES-256. Your document and password never leave your device.",
     howTo: [
@@ -375,7 +373,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote:
       "Decryption happens entirely in your browser. Your document and password never leave your device.",
     howTo: [
@@ -413,7 +411,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF — a thumbnail of every page appears.",
@@ -449,7 +447,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the PDF.",
@@ -485,7 +483,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 20,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more PDFs.",
@@ -521,7 +519,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -557,7 +555,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -593,7 +591,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -629,7 +627,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 20,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more PDFs.",
@@ -665,7 +663,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 20,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more PDFs with form fields.",
@@ -701,7 +699,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 20,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the damaged PDF (or several).",
@@ -737,7 +735,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -773,7 +771,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -809,8 +807,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 2,
     maxFileSizeMb: 100,
-    supportsBatch: false,
-    requiresMultipleFiles: true,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload the original and the revised PDF.",
@@ -846,7 +843,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a PDF.",
@@ -882,7 +879,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "text",
     privacyNote:
       "This viewer renders pages locally. The file stays in your browser's memory and is never uploaded.",
     howTo: [
@@ -920,7 +917,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "file",
     privacyNote:
       "Invoices are generated entirely in your browser — your client details and pricing never leave your device.",
     howTo: [
@@ -957,7 +954,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop the PDF that needs signing.",
@@ -993,7 +990,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Open the camera (your phone's rear camera is picked automatically).",
@@ -1030,7 +1027,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop a PDF — the pages render right here for editing.",
@@ -1066,7 +1063,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop the signed PDF.",
@@ -1102,7 +1099,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PPTX"],
     maxFiles: 5,
     maxFileSizeMb: 50,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop .pptx decks (up to 5).",
@@ -1138,7 +1135,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["DOCX"],
     maxFiles: 5,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop .docx files (up to 5).",
@@ -1174,7 +1171,7 @@ export const tools: ToolDefinition[] = [
      acceptedFormats: ["XLSX", "CSV"],
     maxFiles: 5,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
        "Drop .xlsx or .csv files (up to 5).",
@@ -1210,7 +1207,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 1,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop a text-based PDF.",
@@ -1247,7 +1244,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PDF"],
     maxFiles: 10,
     maxFileSizeMb: 100,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop one or more PDFs (up to 10).",
@@ -1286,7 +1283,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 20,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more images.",
@@ -1327,7 +1324,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 10,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more images.",
@@ -1363,7 +1360,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 1,
     maxFileSizeMb: 30,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload an image — a live preview appears.",
@@ -1399,7 +1396,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG"],
     maxFiles: 20,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more JPG images.",
@@ -1435,7 +1432,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PNG"],
     maxFiles: 20,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more PNG images.",
@@ -1471,7 +1468,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 20,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload your images.",
@@ -1507,7 +1504,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["JPG", "PNG", "WebP"],
     maxFiles: 20,
     maxFileSizeMb: 30,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload one or more images.",
@@ -1544,7 +1541,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["HEIC", "HEIF"],
     maxFiles: 10,
     maxFileSizeMb: 50,
-    supportsBatch: true,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop .heic or .heif files (iPhone photos welcome).",
@@ -1581,7 +1578,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PNG", "JPG", "WebP"],
     maxFiles: 1,
     maxFileSizeMb: 30,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Upload a square-ish image (PNG or JPG).",
@@ -1620,7 +1617,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote:
       "This tool runs entirely in your browser — your text is never sent anywhere.",
     howTo: [
@@ -1657,13 +1654,13 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "file",
     privacyNote:
       "This tool runs entirely in your browser — your text is never sent anywhere.",
     howTo: [
       "Paste your text into the input area.",
       "Click the case style you want — the converted text appears instantly.",
-      "Copy the result — it is ready to paste anywhere.",
+      "Copy the result or save it as a .txt file — either is ready to use.",
     ],
     faqs: [
       {
@@ -1695,7 +1692,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PNG", "JPG", "WebP", "BMP"],
     maxFiles: 10,
     maxFileSizeMb: 20,
-    supportsBatch: true,
+    output: "file",
     privacyNote:
       "OCR runs locally in your browser. The engine itself downloads once from a CDN on first use — your images never leave your device.",
     howTo: [
@@ -1732,7 +1729,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: "This tool runs entirely in your browser — your text is never sent anywhere.",
     howTo: [
       "Paste the original on the left.",
@@ -1767,10 +1764,10 @@ export const tools: ToolDefinition[] = [
     status: "live",
     keywords: ["json beautifier", "json validator", "json pretty print", "json minify", "json lint"],
     icon: "braces",
-    acceptedFormats: ["JSON"],
+    acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 5,
-    supportsBatch: false,
+    output: "text",
     privacyNote:
       "This tool runs entirely in your browser — your data is never sent anywhere.",
     howTo: [
@@ -1808,7 +1805,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "file",
     privacyNote:
       "This tool runs entirely in your browser — the codes are generated on your device.",
     howTo: [
@@ -1846,7 +1843,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Paste the JWT.",
@@ -1883,7 +1880,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Choose encode or decode.",
@@ -1920,7 +1917,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Pick how many and the formatting.",
@@ -1957,7 +1954,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Type or paste text.",
@@ -1994,7 +1991,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Paste a Unix timestamp or a date on either side.",
@@ -2031,7 +2028,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Enter a hex color.",
@@ -2068,7 +2065,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Type a pattern and pick flags.",
@@ -2105,7 +2102,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["PNG", "JPG", "WebP", "GIF", "BMP"],
     maxFiles: 1,
     maxFileSizeMb: 20,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop an image containing a QR code — or click Scan with camera.",
@@ -2144,7 +2141,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote:
       "Passwords are generated locally with your browser's cryptographic random source. Nothing is transmitted or stored.",
     howTo: [
@@ -2182,7 +2179,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Paste the base32 secret a service shows under can't-scan / manual setup.",
@@ -2219,7 +2216,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Type or paste the password (it never leaves the page).",
@@ -2256,7 +2253,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 500,
-    supportsBatch: false,
+    output: "text",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Drop the file you downloaded.",
@@ -2293,7 +2290,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: [],
     maxFiles: 1,
     maxFileSizeMb: 1,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Click start and pick what to share in the browser's dialog.",
@@ -2329,7 +2326,7 @@ export const tools: ToolDefinition[] = [
     acceptedFormats: ["WAV", "MP3", "OGG", "WEBM", "M4A", "FLAC", "AAC"],
     maxFiles: 1,
     maxFileSizeMb: 200,
-    supportsBatch: false,
+    output: "file",
     privacyNote: BROWSER_PRIVACY,
     howTo: [
       "Record with your microphone or drop an audio file (even a .webm screen recording — its audio is extracted).",
