@@ -31,6 +31,7 @@ export default function SignPdfTool() {
   const [pages, setPages] = useState<RenderedPage[]>([]);
   const [loadingPages, setLoadingPages] = useState(false);
   const [pageError, setPageError] = useState<string | null>(null);
+  const [pageLimitNote, setPageLimitNote] = useState<string | null>(null);
   const [sigMode, setSigMode] = useState<SigMode>("draw");
   const [typedName, setTypedName] = useState("");
   const [hasInk, setHasInk] = useState(false);
@@ -72,11 +73,22 @@ export default function SignPdfTool() {
     setPages([]);
     setPlacement(null);
     setPageError(null);
+    setPageLimitNote(null);
     renderPageThumbnails(file, {
       signal: controller.signal,
       targetWidth: 420,
+      // Every page bitmap is kept, so a thousands-of-pages PDF could hold
+      // hundreds of MB; the first 100 are plenty for placing a signature.
+      maxPages: 100,
       onPage: (page) => setPages((current) => [...current, page]),
     })
+      .then(({ pageCount, rendered }) => {
+        if (!controller.signal.aborted && rendered < pageCount) {
+          setPageLimitNote(
+            `Showing the first ${rendered} of ${pageCount} pages to keep memory bounded. “Every page” still signs all of them.`,
+          );
+        }
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         const err = error instanceof Error ? error : new Error(String(error));
@@ -290,6 +302,9 @@ export default function SignPdfTool() {
                 </p>
                 {loadingPages && (
                   <p className="mt-2 font-body text-lg text-ink-soft">Drawing page previews…</p>
+                )}
+                {pageLimitNote && (
+                  <p className="mt-2 font-body text-base text-ink-soft">{pageLimitNote}</p>
                 )}
                 {pageError && <div className="mt-2"><JobError error={pageError} /></div>}
                 <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -70,8 +70,10 @@ export async function paintPage(
   pageNumber: number,
   canvas: HTMLCanvasElement,
   cssWidth: number,
+  signal?: AbortSignal,
 ): Promise<void> {
   const page = await doc.getPage(pageNumber);
+  if (signal?.aborted) return;
   const base = page.getViewport({ scale: 1 });
   const scale = (cssWidth * (window.devicePixelRatio || 1)) / base.width;
   const viewport = page.getViewport({ scale });
@@ -82,7 +84,16 @@ export async function paintPage(
   if (!context) throw new Error("Your browser blocked canvas rendering — try another browser.");
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvasContext: context, viewport }).promise;
+  const task = page.render({ canvasContext: context, viewport });
+  // pdf.js refuses two renders on one canvas at once; cancelling the old task
+  // on abort is the only way a fast page/zoom change can repaint safely.
+  const onAbort = () => task.cancel();
+  signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    await task.promise;
+  } finally {
+    signal?.removeEventListener("abort", onAbort);
+  }
   page.cleanup();
 }
 

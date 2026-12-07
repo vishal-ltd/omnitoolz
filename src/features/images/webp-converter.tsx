@@ -17,15 +17,17 @@ export default function WebPConverterTool() {
   const { state, start, reset, retry } = useJob();
   const [format, setFormat] = useState<ImageFormat>("webp");
   const [quality, setQuality] = useState(80);
+  const [formatTouched, setFormatTouched] = useState(false);
 
   // Default direction: WebP inputs → JPG out; everything else → WebP out.
+  // Once the user picks a format, their choice wins.
   useEffect(() => {
+    if (formatTouched) return;
     const first = queue.files[0];
     if (!first) return;
     if (extensionOf(first.name) === "webp" && format === "webp") setFormat("jpg");
     if (extensionOf(first.name) !== "webp" && format === "jpg") setFormat("webp");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [queue.files]);
+  }, [queue.files, format, formatTouched]);
 
   const ready = queue.files.length >= 1;
 
@@ -77,7 +79,10 @@ export default function WebPConverterTool() {
               <Field label="Output format" hint={format === "webp" ? "WebP typically shrinks photos 25-35%" : "Classic formats for older apps"}>
                 <Select
                   value={format}
-                  onChange={(event) => setFormat(event.target.value as ImageFormat)}
+                  onChange={(event) => {
+                    setFormatTouched(true);
+                    setFormat(event.target.value as ImageFormat);
+                  }}
                   aria-label="Output format"
                 >
                   <option value="webp">To WebP</option>

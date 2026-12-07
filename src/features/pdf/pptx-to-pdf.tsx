@@ -10,6 +10,7 @@ import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
 import { baseName, bytesToBlob, type ResultFile } from "@/lib/utils";
+import { unzipBounded } from "@/lib/safe-unzip";
 import { sanitize } from "./convert-core";
 
 /** Landscape 16:9 slide pages (10in × 5.625in). */
@@ -62,13 +63,12 @@ export default function PptxToPdfTool() {
     const sources = queue.files;
     setSlideSummary(null);
     await start(async ({ report }) => {
-      const { unzipSync } = await import("fflate");
       const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
       const results: ResultFile[] = [];
 
       for (const [fileIndex, source] of sources.entries()) {
         report(`Unpacking “${source.name}”…`, (fileIndex + 0.1) / sources.length);
-        const zip = unzipSync(new Uint8Array(await source.arrayBuffer()));
+        const zip = unzipBounded(new Uint8Array(await source.arrayBuffer()));
 
         // Slides in numeric order
         const slideEntries = Object.keys(zip)

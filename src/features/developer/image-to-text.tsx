@@ -26,15 +26,23 @@ export default function ImageToTextTool() {
       // errorHandler stops the library rethrowing inside its own message
       // handler; failures already surface through the rejected promise.
       let loadTimer = 0;
-      const worker = await Promise.race([
-        createWorker("eng", undefined, { errorHandler: () => {} }),
-        new Promise<never>((_, reject) => {
-          loadTimer = window.setTimeout(
-            () => reject(new Error("The OCR engine took too long to download — check your connection and try again.")),
-            90_000,
-          );
-        }),
-      ]).finally(() => window.clearTimeout(loadTimer));
+      const workerPromise = createWorker("eng", undefined, { errorHandler: () => {} });
+      let worker: Awaited<typeof workerPromise>;
+      try {
+        worker = await Promise.race([
+          workerPromise,
+          new Promise<never>((_, reject) => {
+            loadTimer = window.setTimeout(
+              () => reject(new Error("The OCR engine took too long to download — check your connection and try again.")),
+              90_000,
+            );
+          }),
+        ]).finally(() => window.clearTimeout(loadTimer));
+      } catch (error) {
+        // The losing worker can still resolve after the timeout; never leak it.
+        void workerPromise.then((late) => late.terminate()).catch(() => {});
+        throw error;
+      }
       const results: ResultFile[] = [];
       let allText = "";
       try {

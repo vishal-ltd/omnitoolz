@@ -293,6 +293,7 @@ export default function EditPdfTool() {
   useEffect(() => {
     if (phase !== "editing" || !file) return;
     let cancelled = false;
+    const controller = new AbortController();
     (async () => {
       const doc = pdfDocRef.current;
       const canvas = pageCanvasRef.current;
@@ -318,7 +319,7 @@ export default function EditPdfTool() {
         const base = page.getViewport({ scale: 1 });
         const scale = (cssWidth * (window.devicePixelRatio || 1)) / base.width;
         viewportsRef.current[current] = page.getViewport({ scale });
-        await paintPage(doc, current + 1, canvas, cssWidth);
+        await paintPage(doc, current + 1, canvas, cssWidth, controller.signal);
         if (cancelled) return;
         // Text targets are detected AFTER the render: fonts resolve into
         // pdf.js's common-object store during painting, and the real font
@@ -358,6 +359,7 @@ export default function EditPdfTool() {
     })();
     return () => {
       cancelled = true;
+      controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, current, file]);
@@ -1137,21 +1139,33 @@ export default function EditPdfTool() {
                     onChange={(event) => {
                       const imageFile = event.target.files?.[0];
                       if (!imageFile) return;
+                      // accept= is advisory; a renamed JPEG would only fail at Save.
                       const reader = new FileReader();
-                      reader.onload = () => setImageDataUrl(String(reader.result));
-                      reader.readAsDataURL(imageFile);
-                      // Probe natural dimensions via an object URL (revoked after).
-                      const url = URL.createObjectURL(imageFile);
-                      const probe = new Image();
-                      probe.onload = () => {
-                        setImageAspect(probe.naturalHeight / probe.naturalWidth);
-                        URL.revokeObjectURL(url);
+                      reader.onload = () => {
+                        const bytes = new Uint8Array(reader.result as ArrayBuffer);
+                        const isPng =
+                          bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+                        if (!isPng) {
+                          setEditorError("Stamp images must be PNG files (transparency is kept). Convert the image to PNG and try again.");
+                          return;
+                        }
+                        const dataReader = new FileReader();
+                        dataReader.onload = () => setImageDataUrl(String(dataReader.result));
+                        dataReader.readAsDataURL(imageFile);
+                        // Probe natural dimensions via an object URL (revoked after).
+                        const url = URL.createObjectURL(imageFile);
+                        const probe = new Image();
+                        probe.onload = () => {
+                          setImageAspect(probe.naturalHeight / probe.naturalWidth);
+                          URL.revokeObjectURL(url);
+                        };
+                        probe.onerror = () => {
+                          setImageAspect(null);
+                          URL.revokeObjectURL(url);
+                        };
+                        probe.src = url;
                       };
-                      probe.onerror = () => {
-                        setImageAspect(null);
-                        URL.revokeObjectURL(url);
-                      };
-                      probe.src = url;
+                      reader.readAsArrayBuffer(imageFile.slice(0, 8));
                     }}
                   />
                 </Field>

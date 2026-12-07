@@ -43,6 +43,12 @@ export default function PdfToJpgTool() {
         report(`Rendering page ${pageIndex + 1} of ${pageCount}…`, (index + 0.4) / targets.length);
         const page = await doc.getPage(pageIndex + 1);
         const viewport = page.getViewport({ scale: Number(dpi) / 72 });
+        // Browsers hand back a blank canvas (or crash) past their pixel limit.
+        if (viewport.width * viewport.height > 268_435_456) {
+          throw new Error(
+            `Page ${pageIndex + 1} at ${dpi} DPI would be ${Math.round(viewport.width)}×${Math.round(viewport.height)}px — too large for the browser. Lower the DPI and try again.`,
+          );
+        }
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.floor(viewport.width));
         canvas.height = Math.max(1, Math.floor(viewport.height));

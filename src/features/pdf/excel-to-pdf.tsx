@@ -72,7 +72,7 @@ export default function ExcelToPdfTool() {
               });
             }
             for (let c = 0; c < columnCount; c++) {
-              const value = String(row[c] ?? "").slice(0, Math.floor(columnWidth / (size * 0.6)));
+              const value = String(row[c] ?? "").slice(0, Math.max(1, Math.floor(columnWidth / (size * 0.6))));
               if (!value) continue;
               page.drawText(value, {
                 x: LANDSCAPE.margin + c * columnWidth,

@@ -36,6 +36,7 @@ export default function AudioTrimmerTool() {
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<number | null>(null);
   const startingRef = useRef(false);
+  const mountedRef = useRef(true);
 
   const file = queue.files[0];
 
@@ -88,7 +89,9 @@ export default function AudioTrimmerTool() {
 
   useEffect(() => {
     if (!file) {
-      // Removing the file must not leave its waveform (and export) behind.
+      // Removing the file must not leave its waveform (and export) behind,
+      // and playback must stop with it.
+      stopPlayback();
       setAudioBuffer(null);
       setPeaks([]);
       return;
@@ -104,6 +107,7 @@ export default function AudioTrimmerTool() {
   // Release the mic, playback and timers if the tool unmounts mid-use.
   useEffect(() => {
     return () => {
+      mountedRef.current = false;
       stopPlayback();
       // Detach onstop so a late stop can't touch the file queue after unmount.
       const recorder = recorderRef.current;
@@ -186,6 +190,11 @@ export default function AudioTrimmerTool() {
     let stream: MediaStream | null = null;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        // The permission prompt can outlive the tool; never keep the mic on.
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
       chunksRef.current = [];
       const recorder = new MediaRecorder(stream);

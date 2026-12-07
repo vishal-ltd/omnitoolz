@@ -110,7 +110,7 @@ export default function ProtectPdfTool() {
                   <Checkbox checked={allowModifying} onChange={setAllowModifying} label="Allow modifying the document" />
                 </div>
               </FieldGroup>
-              {mismatch && (
+              {(mismatch || (password.length > 0 && confirm.length > 0 && password !== confirm)) && (
                 <p className="text-sm text-err sm:col-span-2">The two passwords don&apos;t match.</p>
               )}
               {tooShort && (

@@ -1,4 +1,5 @@
 import { extensionOf } from "@/lib/utils";
+import { unzipBounded } from "@/lib/safe-unzip";
 
 export type Cell = string | number | boolean | null;
 
@@ -93,8 +94,7 @@ function parseCsv(source: string): Cell[][] {
 }
 
 async function parseXlsx(bytes: Uint8Array): Promise<SheetData[]> {
-  const { unzipSync } = await import("fflate");
-  const zip = unzipSync(bytes);
+  const zip = unzipBounded(bytes);
   const decoder = new TextDecoder();
   const read = (path: string): string => {
     const entry = zip[path];
@@ -140,8 +140,9 @@ async function parseXlsx(bytes: Uint8Array): Promise<SheetData[]> {
         const index = columnIndex(reference);
         if (index >= MAX_COLUMNS) throw new Error(TOO_LARGE);
         // Padding counts against the cell budget too — a crafted sparse row
-        // must not allocate millions of empties under the cap.
-        cellCount += index + 1 - row.length;
+        // must not allocate millions of empties under the cap. Out-of-order
+        // references must never make the running total go down.
+        cellCount += Math.max(0, index + 1 - row.length);
         if (cellCount > MAX_CELLS) throw new Error(TOO_LARGE);
         while (row.length <= index) row.push("");
         const type = cellElement.getAttribute("t");

@@ -11,7 +11,7 @@ import { createStreamingHash, HASH_ALGORITHMS, parseDigestInput, type HashAlgori
 import { formatBytes } from "@/lib/utils";
 
 export default function FileHashVerifierTool() {
-  const queue = useFileQueue({ accept: [], multiple: false, maxFiles: 1, maxSizeMb: 500 });
+  const queue = useFileQueue({ accept: [], multiple: false, maxFiles: 1, maxSizeMb: 500, allowEmpty: true });
   const [algorithm, setAlgorithm] = useState<HashAlgorithm>("SHA-256");
   const [expected, setExpected] = useState("");
   const [computed, setComputed] = useState<string | null>(null);

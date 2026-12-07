@@ -11,6 +11,7 @@ import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, RangeInput, Select, TextInput } from "@/components/ui/form";
 import { baseName, suffixedName, type ResultFile } from "@/lib/utils";
+import { sanitize } from "./convert-core";
 import { loadPdf, savePdf, yieldToUi } from "./pdf-core";
 
 type Position = "center" | "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -44,7 +45,7 @@ export default function WatermarkPdfTool() {
         report(`Stamping “${source.name}”…`, (fileIndex + 0.2) / sources.length);
         const doc = await loadPdf(source);
         const font = await doc.embedFont(StandardFonts.HelveticaBold);
-        const stamp = text.trim() || "WATERMARK";
+        const stamp = sanitize(text.trim() || "WATERMARK");
         for (const page of doc.getPages()) {
           const { width, height } = page.getSize();
           const textWidth = font.widthOfTextAtSize(stamp, size);

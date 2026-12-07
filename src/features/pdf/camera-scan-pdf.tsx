@@ -42,6 +42,7 @@ export default function CameraScanPdfTool() {
   const [enhance, setEnhance] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const mountedRef = useRef(true);
 
   const stopCamera = useCallback(() => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -50,7 +51,13 @@ export default function CameraScanPdfTool() {
     setPreviewReady(false);
   }, []);
 
-  useEffect(() => stopCamera, [stopCamera]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopCamera();
+    };
+  }, [stopCamera]);
 
   async function startCamera() {
     setCameraError(null);
@@ -59,6 +66,11 @@ export default function CameraScanPdfTool() {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "environment", width: { ideal: 2560 }, height: { ideal: 1440 } },
       });
+      if (!mountedRef.current) {
+        // The permission prompt can outlive the tool; never keep the camera on.
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
       setCameraOn(true);
     } catch {

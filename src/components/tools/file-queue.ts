@@ -11,6 +11,8 @@ export interface FileQueueOptions {
   maxSizeMb: number;
   /** Optional aggregate limit for one in-memory processing batch. */
   maxTotalSizeMb?: number;
+  /** Accept zero-byte files (e.g. hashing an empty file is legitimate). */
+  allowEmpty?: boolean;
 }
 
 export const DEFAULT_MAX_TOTAL_SIZE_MB = 500;
@@ -57,7 +59,7 @@ export function validateFiles(
       );
       continue;
     }
-    if (file.size === 0) {
+    if (file.size === 0 && !options.allowEmpty) {
       errors.push(`“${file.name}” is empty.`);
       continue;
     }

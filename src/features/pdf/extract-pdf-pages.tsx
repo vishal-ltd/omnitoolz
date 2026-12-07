@@ -22,7 +22,18 @@ export default function ExtractPagesTool() {
   const [pagesInput, setPagesInput] = useState("");
 
   const file = queue.files[0];
-  const valid = Boolean(file) && /^\s*\d+([-\s,]+\d+)*\s*$/.test(pagesInput) && pagesInput.trim().length > 0;
+  // Validate the syntax up front with the same parser the job uses; the page
+  // count is only known after the file is read, so a huge dummy count is used
+  // to check the expression itself ("1 2" and "1-2-3" are rejected here).
+  const valid = Boolean(file) && (() => {
+    if (!pagesInput.trim()) return false;
+    try {
+      parsePageRanges(pagesInput, 1_000_000);
+      return true;
+    } catch {
+      return false;
+    }
+  })();
 
   async function extract() {
     const source = file!;

@@ -11,6 +11,7 @@ import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, RangeInput, TextInput } from "@/components/ui/form";
 import { suffixedName } from "@/lib/utils";
+import { sanitize } from "./convert-core";
 import { loadPdf, savePdf } from "./pdf-core";
 
 /**
@@ -61,7 +62,7 @@ export default function HeaderFooterPdfTool() {
           [footerLeft, "left", "bottom"], [footerCenter, "center", "bottom"], [footerRight, "right", "bottom"],
         ];
         for (const [template, align, edge] of lines) {
-          const text = fillTemplate(template, pageNumber, total);
+          const text = sanitize(fillTemplate(template, pageNumber, total));
           if (!text) continue;
           const textWidth = font.widthOfTextAtSize(text, fontSize);
           const x = align === "left" ? margin : align === "right" ? width - margin - textWidth : (width - textWidth) / 2;

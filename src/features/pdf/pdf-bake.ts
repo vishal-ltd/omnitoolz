@@ -71,13 +71,24 @@ async function standardFontFor(
   return font;
 }
 
-/** drawText, tolerating characters outside the standard fonts' WinAnsi set. */
-function drawTextSafe(page: PDFPage, text: string, options: Parameters<PDFPage["drawText"]>[1]) {
-  try {
-    page.drawText(text, options);
-  } catch {
-    // WinAnsi-safe fallback, not Latin-1: € ‘ ’ “ ” – — survive intact.
-    page.drawText(sanitize(text), options);
+/** drawText, tolerating multi-line text and characters outside the standard fonts' WinAnsi set. */
+function drawTextSafe(
+  page: PDFPage,
+  text: string,
+  options: NonNullable<Parameters<PDFPage["drawText"]>[1]>,
+) {
+  // WinAnsi has no mapping for newlines: draw each line on its own baseline.
+  const lines = text.split(/\r?\n/);
+  const lineHeight = (options.size ?? 12) * 1.25;
+  let y = options.y ?? 0;
+  for (const line of lines) {
+    try {
+      page.drawText(line, { ...options, y });
+    } catch {
+      // WinAnsi-safe fallback, not Latin-1: € ‘ ’ “ ” – — survive intact.
+      page.drawText(sanitize(line), { ...options, y });
+    }
+    y -= lineHeight;
   }
 }
 

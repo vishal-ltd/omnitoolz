@@ -33,6 +33,7 @@ export default function ScreenRecorderTool() {
   const timerRef = useRef<number | null>(null);
   const startedAt = useRef(0);
   const startingRef = useRef(false);
+  const mountedRef = useRef(true);
   const recordingsRef = useRef<Recording[]>([]);
 
   useEffect(() => {
@@ -62,6 +63,10 @@ export default function ScreenRecorderTool() {
     setRecording(false);
   }
 
+  useEffect(() => () => {
+    mountedRef.current = false;
+  }, []);
+
   async function start() {
     // The permission prompt is async — a second click must not open a second stream.
     if (startingRef.current || recorderRef.current) return;
@@ -79,6 +84,11 @@ export default function ScreenRecorderTool() {
         } catch {
           setError("Microphone unavailable — recording screen audio only.");
         }
+      }
+      if (!mountedRef.current) {
+        // The permission prompt can outlive the tool; never keep capture on.
+        stream.getTracks().forEach((track) => track.stop());
+        return;
       }
       streamRef.current = stream;
       chunksRef.current = [];

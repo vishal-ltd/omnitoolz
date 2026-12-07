@@ -180,6 +180,9 @@ export default function VerifyPdfSignatureTool() {
               “{file?.name}” ({formatBytes(file?.size ?? 0)}) carries no signature fields — nothing
               to verify. That&apos;s normal for most everyday PDFs.
             </p>
+            <Button variant="secondary" className="mt-3" onClick={startOver}>
+              Choose another file
+            </Button>
           </div>
         )}
 

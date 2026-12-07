@@ -78,19 +78,24 @@ export default function CropPdfTool() {
           );
           if (!bounds) continue; // blank page — leave its box alone
 
-          // Ink box in PDF coordinates (canvas y grows downward).
-          const scale = base.width / canvas.width;
-          const inkX0 = bounds.left * scale - pad;
-          const inkY0 = base.height - bounds.bottom * scale - pad;
-          const inkX1 = bounds.right * scale + pad;
-          const inkY1 = base.height - bounds.top * scale + pad;
+          // Ink box in PDF coordinates. convertToPdfPoint undoes the canvas
+          // y-flip and the page's /Rotate, so rotated pages and offset
+          // CropBoxes map to the right place (canvas y grows downward).
+          const [cornerAx, cornerAy] = viewport.convertToPdfPoint(bounds.left, bounds.top);
+          const [cornerBx, cornerBy] = viewport.convertToPdfPoint(bounds.right, bounds.bottom);
+          const inkX0 = Math.min(cornerAx, cornerBx) - pad;
+          const inkX1 = Math.max(cornerAx, cornerBx) + pad;
+          const inkY0 = Math.min(cornerAy, cornerBy) - pad;
+          const inkY1 = Math.max(cornerAy, cornerBy) + pad;
 
           const page = pages[index];
-          const media = page.getMediaBox();
-          const mediaLeft = media.x;
-          const mediaBottom = media.y;
-          const mediaRight = media.x + media.width;
-          const mediaTop = media.y + media.height;
+          // Trim what is actually visible: an existing CropBox (or the media
+          // box when there is none) is the rectangle the reader sees.
+          const box = page.getCropBox();
+          const mediaLeft = box.x;
+          const mediaBottom = box.y;
+          const mediaRight = box.x + box.width;
+          const mediaTop = box.y + box.height;
           // Window rules: stay inside the media box, keep at least 10pt
           // visible, and never trim more than the cap on a single side.
           const left = Math.max(
@@ -109,9 +114,10 @@ export default function CropPdfTool() {
             Math.max(clamp(inkY1, bottom + 10, mediaTop), mediaTop - maxTrim),
             mediaTop,
           );
-          if (media.width - (right - left) < 0.5 && media.height - (top - bottom) < 0.5) continue;
+          if (box.width - (right - left) < 0.5 && box.height - (top - bottom) < 0.5) continue;
 
-          page.setCropBox(left, bottom, right, top);
+          // setCropBox takes (x, y, width, height), not the far corner.
+          page.setCropBox(left, bottom, right - left, top - bottom);
           adjusted++;
         }
         await rendered.destroy();

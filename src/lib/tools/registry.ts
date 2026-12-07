@@ -89,7 +89,7 @@ export const tools: ToolDefinition[] = [
     faqs: [
       {
         q: "Is there a limit on how many PDFs I can merge?",
-        a: "You can merge up to 20 files at once, with each file up to 100 MB. Larger batches are possible but may be slow on mobile devices.",
+        a: "You can merge up to 20 files at once, with each file up to 100 MB and the whole batch capped at 500 MB. Larger batches are possible but may be slow on mobile devices.",
       },
       {
         q: "Will bookmarks and form fields survive the merge?",

@@ -56,6 +56,8 @@ export default function ReadPdfTool() {
   const loadRef = useRef<AbortController | null>(null);
   const paintedRef = useRef<Set<number>>(new Set());
   const cssWidthRef = useRef(760);
+  const zoomRef = useRef(Number(zoom));
+  zoomRef.current = Number(zoom);
   const file = queue.files[0];
 
   // ── Open the document; one live doc per load, destroyed on supersede ──
@@ -63,9 +65,11 @@ export default function ReadPdfTool() {
     if (!file) return;
     const controller = new AbortController();
     loadRef.current = controller;
-    // Zoom applies on mobile too — the control must never be a no-op.
+    // Zoom applies on mobile too — the control must never be a no-op. The
+    // current zoom is read through a ref so changing it repaints instead of
+    // reloading the document.
     const base = window.innerWidth < 640 ? window.innerWidth - 64 : 760;
-    cssWidthRef.current = Math.max(320, base * Number(zoom));
+    cssWidthRef.current = Math.max(320, base * zoomRef.current);
     paintedRef.current = new Set();
     setPainted(new Set());
     setCurrent(1);
@@ -102,7 +106,22 @@ export default function ReadPdfTool() {
       // may already have attached them.
       if (doc) void doc.destroy().catch(() => {});
     };
-  }, [file, zoom]);
+  }, [file]);
+
+  // ── Zoom: keep the open document, drop the painted bitmaps and let the
+  // paint observer below refill them at the new scale. ──
+  useEffect(() => {
+    if (phase !== "reading") return;
+    const base = window.innerWidth < 640 ? window.innerWidth - 64 : 760;
+    cssWidthRef.current = Math.max(320, base * Number(zoom));
+    paintedRef.current = new Set();
+    setPainted(new Set());
+    for (const canvas of canvasRefs.current) {
+      if (!canvas) continue;
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+  }, [zoom, phase]);
 
   // ── Lazy paint: only near-screen pages hold a bitmap; offscreen ones are
   // released and repainted on return. 150 full-res canvases would be GBs. ──

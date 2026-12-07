@@ -67,6 +67,10 @@ export function FileDropZone({
   /** Once files are queued the zone shrinks so the action stays on screen. */
   const compact = existingCount > 0;
 
+  // A single-file tool already has its file: "add more" would be rejected, so
+  // the file list (with remove/undo) is the only control shown.
+  if (!multiple && existingCount > 0) return null;
+
   return (
     <div>
       <div

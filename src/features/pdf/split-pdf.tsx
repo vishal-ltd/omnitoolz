@@ -59,12 +59,17 @@ export default function SplitPdfTool() {
       const pageCount = doc.getPageCount();
       const groups = computeSplitGroups(mode, spec, pageCount);
       const results = [];
+      const usedLabels = new Set<string>();
       for (const [index, group] of groups.entries()) {
         report(`Building ${group.label} (${index + 1}/${groups.length})…`, (index + 0.5) / groups.length);
         const out = await PDFDocument.create();
         const copied = await out.copyPages(doc, group.pages);
         for (const page of copied) out.addPage(page);
-        results.push(await savePdf(out, `${outputBaseName(source)}-${group.label}.pdf`));
+        // "1-3, 1-3" must not emit two files with the same name.
+        let label = group.label;
+        for (let n = 2; usedLabels.has(label); n++) label = `${group.label}-${n}`;
+        usedLabels.add(label);
+        results.push(await savePdf(out, `${outputBaseName(source)}-${label}.pdf`));
       }
       return results;
     }, "Splitting the PDF…");
