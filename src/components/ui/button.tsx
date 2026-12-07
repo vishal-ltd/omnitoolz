@@ -40,15 +40,17 @@ export function Button({
   className,
   disabled,
   children,
+  type = "button",
   ...rest
 }: ButtonProps) {
   return (
     <button
+      type={type}
       className={cn(
         "inline-flex items-center justify-center border-[3px] font-display uppercase tracking-wide",
-        "shadow-[3px_3px_0_0_var(--color-shadow)]",
+        "shadow-pixel-sm",
         "transition-[transform,box-shadow,background-color,color] duration-100",
-        "hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_var(--color-shadow)]",
+        "hover:-translate-x-px hover:-translate-y-px hover:shadow-pixel",
         "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
         "disabled:pointer-events-none disabled:border-line disabled:bg-canvas disabled:text-ink-soft disabled:shadow-none",
         variantClasses[variant],

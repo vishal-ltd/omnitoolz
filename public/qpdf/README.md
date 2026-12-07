@@ -10,10 +10,13 @@
 
 ## Updating
 
-1. Bump `@jspawn/qpdf-wasm` in `package.json` and `npm install`.
-2. Copy `node_modules/@jspawn/qpdf-wasm/qpdf.js` and `qpdf.wasm` into this
-   directory, and its `LICENSE` over `LICENSE`.
-3. Update the version and SHA-256 values above.
+1. Fetch the release into a scratch directory, e.g.
+   `npm pack @jspawn/qpdf-wasm@<version>` (the package is deliberately not a
+   runtime dependency).
+2. Copy `qpdf.js` and `qpdf.wasm` from the tarball into this directory, and
+   its `LICENSE` over `LICENSE`.
+3. Update the version and SHA-256 values above (e.g. `Get-FileHash` on
+   Windows or `sha256sum` elsewhere).
 4. Run `npm test && npm run build` and verify the Compress PDF tool in a browser.
 
 The copies are byte-identical to the pinned npm package; keep them in sync when

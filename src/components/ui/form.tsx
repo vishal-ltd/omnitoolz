@@ -29,6 +29,31 @@ export function Field({
   );
 }
 
+/**
+ * Same look as Field, but for grouped controls (checkbox clusters, radio
+ * groups, button rows) where wrapping everything in a <label> would nest
+ * labels and label the wrong control.
+ */
+export function FieldGroup({
+  label,
+  hint,
+  children,
+  className,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <span className="font-display text-display-xs tracking-wide text-ink uppercase">{label}</span>
+      {children}
+      {hint && <span className="text-xs leading-snug text-ink-soft">{hint}</span>}
+    </div>
+  );
+}
+
 const controlClasses =
   "w-full h-11 border-[3px] border-edge bg-card px-3 font-body text-lg text-ink " +
   "placeholder:text-ink-soft focus:border-brand focus:outline-none " +
@@ -145,7 +170,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className="inline-flex flex-wrap border-[3px] border-edge bg-canvas p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+      className="inline-flex flex-wrap border-[3px] border-edge bg-canvas p-1 shadow-pixel-sm"
     >
       {options.map((option) => {
         const active = option.value === value;

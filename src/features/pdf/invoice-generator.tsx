@@ -349,7 +349,7 @@ export default function InvoiceGeneratorTool() {
             <Field label="Notes" className="sm:col-span-2">
               <TextInput value={notes} onChange={(event) => setNotes(event.target.value)} aria-label="Notes" />
             </Field>
-            <div className="border-[3px] border-edge bg-card p-3 text-right font-body text-lg text-ink shadow-[3px_3px_0_0_var(--color-shadow)] sm:col-span-2">
+            <div className="border-[3px] border-edge bg-card p-3 text-right font-body text-lg text-ink shadow-pixel-sm sm:col-span-2">
               <p className="text-ink-soft">Subtotal {formatMoney(totals.subtotal, currency)}</p>
               {taxPercent > 0 && <p className="text-ink-soft">Tax {formatMoney(totals.tax, currency)}</p>}
               <p className="mt-1 font-display text-display-sm text-ink uppercase">Total {formatMoney(totals.total, currency)}</p>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -14,13 +14,13 @@ export default function PrivacyPage() {
       <h1 className="text-display-lg font-bold tracking-tight text-ink">Privacy Policy</h1>
       <p className="mt-2 text-sm text-ink-soft">Last updated: November 23, 2026</p>
 
-      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-ink-soft">
+      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-soft">
         <section className="border-[3px] border-ok bg-ok-soft p-4">
           <p className="font-body text-lg text-ink">
             <strong className="font-semibold">The short version:</strong> every tool on this site
             runs entirely inside your web browser. Your files and text are processed on your own
             device and are never uploaded, received, read, stored or shared by us. We couldn&apos;t
-            look at your data if we wanted to — it never reaches any server we control.
+            look at your data if we wanted to â€” it never reaches any server we control.
           </p>
         </section>
 
@@ -30,9 +30,9 @@ export default function PrivacyPage() {
             Files you select, text you type, passwords you generate and results you download are
             handled by client-side JavaScript running in your browser. When a tool says &ldquo;runs
             in your browser&rdquo;, that is a technical statement, not a slogan: no network request
-            carries your content anywhere. You can verify this yourself — open your browser&apos;s
+            carries your content anywhere. You can verify this yourself â€” open your browser&apos;s
             developer tools, watch the network tab, and run any tool. The only requests are the
-            site&apos;s own app files and the public engine downloads described in section 4 —
+            site&apos;s own app files and the public engine downloads described in section 4 â€”
             none of them carry your content.
           </p>
         </section>
@@ -55,9 +55,9 @@ export default function PrivacyPage() {
             control and can delete at any time from your browser settings:
           </p>
           <ul className="list-disc space-y-1.5 pl-5">
-            <li><strong className="text-ink">Recently used tools</strong> — tool names only, never file names or contents. Clear it with the “Clear” button on the homepage list.</li>
-            <li><strong className="text-ink">Theme choice</strong> — light, dark or system.</li>
-            <li><strong className="text-ink">Accent color</strong> — which color palette you picked.</li>
+            <li><strong className="text-ink">Recently used tools</strong> â€” tool names only, never file names or contents. Clear it with the â€œClearâ€ button on the homepage list.</li>
+            <li><strong className="text-ink">Theme choice</strong> â€” light, dark or system.</li>
+            <li><strong className="text-ink">Accent color</strong> â€” which color palette you picked.</li>
           </ul>
           <p>
             This data never leaves your browser and is not transmitted to us. It is not shared
@@ -72,8 +72,8 @@ export default function PrivacyPage() {
             (Tesseract) comes from the jsDelivr CDN. The HEIF codec, the qpdf compressor and the
             PDF rendering worker are served from this site&apos;s own static files. These downloads
             contain only code and model weights. Your files are never attached to these requests,
-            and the CDN sees only that an engine was downloaded — never what you process with it.
-            OmniToolz keeps no offline copy of itself — every visit loads fresh from the network.
+            and the CDN sees only that an engine was downloaded â€” never what you process with it.
+            OmniToolz keeps no offline copy of itself â€” every visit loads fresh from the network.
           </p>
         </section>
 
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
           <h2 className="text-display-sm font-semibold text-ink">5. No service worker</h2>
           <p>
             OmniToolz does not install a service worker and does not keep an offline cache of
-            itself. If this site were ever unreachable, the tools would be too — by design, so you
+            itself. If this site were ever unreachable, the tools would be too â€” by design, so you
             always run the latest version. Your browser&apos;s ordinary HTTP cache may hold static
             files (as it does for any website), and your saved preferences are limited to the
             settings listed in section 3.
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-display-sm font-semibold text-ink">7. Children&apos;s privacy</h2>
           <p>
-            The service collects no personal information from anyone, of any age — there is
+            The service collects no personal information from anyone, of any age â€” there is
             nothing to disclose under children&apos;s privacy rules because there is no data.
           </p>
         </section>
@@ -121,7 +121,7 @@ export default function PrivacyPage() {
           <p>
             Some future capabilities (pixel-perfect document conversion, for example) may require
             server processing. Before any such tool ships, this policy will be updated to disclose
-            it clearly — what is transmitted, how long it is retained, and how it is deleted — and
+            it clearly â€” what is transmitted, how long it is retained, and how it is deleted â€” and
             the tool page itself will state where processing happens. Browser-only tools will
             remain browser-only, and every page will keep its honest label.
           </p>
@@ -146,3 +146,4 @@ export default function PrivacyPage() {
     </article>
   );
 }
+

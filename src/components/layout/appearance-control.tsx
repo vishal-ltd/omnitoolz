@@ -44,7 +44,7 @@ export function AppearanceControl() {
         aria-controls={open ? "appearance-panel" : undefined}
         aria-label="Appearance"
         title="Screen and palette"
-        className="flex size-11 items-center justify-center border-[3px] border-edge bg-card text-ink shadow-[3px_3px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:text-brand hover:shadow-[4px_4px_0_0_var(--color-shadow)] active:translate-y-0.5 active:shadow-none aria-expanded:bg-brand-soft"
+        className="flex size-11 items-center justify-center border-[3px] border-edge bg-card text-ink shadow-pixel-sm transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:text-brand hover:shadow-pixel active:translate-y-0.5 active:shadow-none aria-expanded:bg-brand-soft"
       >
         <PixelContrastIcon aria-hidden />
       </button>
@@ -52,7 +52,7 @@ export function AppearanceControl() {
       {open && (
         <div
           id="appearance-panel"
-          className="absolute right-0 top-[calc(100%+10px)] z-50 flex flex-col gap-3 border-[3px] border-edge bg-card p-3 shadow-[5px_5px_0_0_var(--color-shadow)]"
+          className="absolute right-0 top-[calc(100%+10px)] z-50 flex max-h-[calc(100vh-90px)] flex-col gap-3 overflow-y-auto border-[3px] border-edge bg-card p-3 shadow-[5px_5px_0_0_var(--color-shadow)] max-sm:fixed max-sm:left-2 max-sm:right-auto max-sm:top-[70px]"
         >
           <div className="flex flex-col gap-1.5">
             <span className="font-display text-display-xs tracking-wide text-ink-soft uppercase" aria-hidden>

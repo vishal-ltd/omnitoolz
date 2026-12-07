@@ -12,6 +12,9 @@ export function DropGuard() {
     const prevent = (event: DragEvent) => {
       const target = event.target as Element | null;
       if (target?.closest?.("[data-dropzone]")) return;
+      // Only stray FILE drops navigate the tab away; text/element drags
+      // (e.g. dropping a selection into a textarea) must keep working.
+      if (!event.dataTransfer?.types?.includes("Files")) return;
       event.preventDefault();
     };
     window.addEventListener("dragover", prevent);

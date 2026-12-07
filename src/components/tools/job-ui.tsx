@@ -12,7 +12,7 @@ export function ToolWidget({ children, className }: { children: ReactNode; class
   return (
     <section
       className={cn(
-        "animate-pixel-in border-[3px] border-edge bg-card p-5 shadow-[6px_6px_0_0_var(--color-shadow)] sm:p-6",
+        "animate-pixel-in border-[3px] border-edge bg-card p-5 shadow-pixel-lg sm:p-6",
         className,
       )}
       aria-label="Tool workspace"
@@ -97,7 +97,7 @@ export function JobError({
   return (
     <div
       role="alert"
-      className="border-[3px] border-err bg-err-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]"
+      className="border-[3px] border-err bg-err-soft p-4 shadow-pixel"
     >
       <p className="flex items-center gap-2.5 font-display text-display-xs uppercase text-ink">
         <ChromeIcon name="alert" className="size-4 shrink-0 text-err" />

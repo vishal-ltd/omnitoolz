@@ -61,7 +61,7 @@ export default function UuidGeneratorTool() {
 
         {uuids.length > 0 && (
           <>
-            <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
               {uuids.map((uuid) => (
                 <li key={uuid} className="px-4 py-2.5 font-body text-lg break-all text-ink">
                   {uuid}

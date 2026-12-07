@@ -67,7 +67,7 @@ export default function HashGeneratorTool() {
         {error && <p className="border-[3px] border-err bg-err-soft p-3 font-body text-lg text-ink">{error}</p>}
 
         {rows.length > 0 && (
-          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
             {rows.map(([algorithm, value]) => (
               <li key={algorithm} className="flex items-center gap-3 px-4 py-3">
                 <span className="w-20 shrink-0 font-display text-display-xs text-ink-soft uppercase">{algorithm}</span>

@@ -72,11 +72,13 @@ export interface Peak {
 export function computePeaks(samples: Float32Array, buckets: number): Peak[] {
   if (buckets <= 0 || samples.length === 0) return [];
   const peaks: Peak[] = [];
-  const bucketSize = Math.max(1, Math.floor(samples.length / buckets));
-  for (let bucket = 0; bucket < buckets; bucket++) {
-    const start = bucket * bucketSize;
-    if (start >= samples.length) break;
-    const end = Math.min(samples.length, start + bucketSize);
+  // Proportional bucket boundaries cover every sample, including the tail
+  // that integer bucket sizes would drop. More buckets than samples is
+  // pointless, so cap the count at the sample length.
+  const count = Math.min(buckets, samples.length);
+  for (let bucket = 0; bucket < count; bucket++) {
+    const start = Math.floor((bucket * samples.length) / count);
+    const end = Math.floor(((bucket + 1) * samples.length) / count);
     let min = 0;
     let max = 0;
     for (let i = start; i < end; i++) {

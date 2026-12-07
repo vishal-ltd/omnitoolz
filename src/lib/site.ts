@@ -40,7 +40,3 @@ export const site = {
     issuesUrl: `${githubUrl}/issues`,
   },
 } as const;
-
-export function absoluteUrl(path: string): string {
-  return `${site.url.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
-}

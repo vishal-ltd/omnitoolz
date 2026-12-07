@@ -198,7 +198,7 @@ export default function ReadPdfTool() {
         </div>
       ) : phase === "error" ? (
         <div className="space-y-4">
-          <div className="border-[3px] border-err bg-err-soft p-4 font-body text-lg text-ink shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-err bg-err-soft p-4 font-body text-lg text-ink shadow-pixel">
             {error}
           </div>
           <Button variant="secondary" onClick={startOver}>
@@ -207,7 +207,7 @@ export default function ReadPdfTool() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-[3px] border-edge bg-card p-3 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-[3px] border-edge bg-card p-3 shadow-pixel">
             <p className="min-w-0 truncate font-display text-display-xs text-ink uppercase">
               {file?.name} — page {current} of {pageCount}
             </p>
@@ -229,7 +229,7 @@ export default function ReadPdfTool() {
           </div>
 
           {(phase === "opening" || painted.size < limit) && (
-            <div className="border-[3px] border-edge bg-card p-3 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="border-[3px] border-edge bg-card p-3 shadow-pixel">
               <p className="font-display text-display-xs text-ink-soft uppercase">
                 {phase === "opening"
                   ? "Opening document…"
@@ -251,7 +251,7 @@ export default function ReadPdfTool() {
                   ref={(canvas) => {
                     canvasRefs.current[index] = canvas;
                   }}
-                  className="block w-full border-[3px] border-edge bg-white shadow-[4px_4px_0_0_var(--color-shadow)]"
+                  className="block w-full border-[3px] border-edge bg-white shadow-pixel"
                 />
                 {!painted.has(index + 1) && (
                   <span className="absolute inset-0 flex items-center justify-center border-[3px] border-edge bg-canvas font-display text-display-xs text-ink-soft">
@@ -269,7 +269,7 @@ export default function ReadPdfTool() {
             </p>
           )}
 
-          <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
             <p className="font-display text-display-xs text-ink uppercase">Continue with…</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {QUICK_TARGETS.map((id) => (

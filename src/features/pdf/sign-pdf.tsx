@@ -238,7 +238,7 @@ export default function SignPdfTool() {
                       type="button"
                       aria-pressed={sigMode === mode}
                       onClick={() => setSigMode(mode)}
-                      className={`flex items-center gap-2 border-[3px] border-edge px-4 py-2 font-display text-display-xs uppercase shadow-[3px_3px_0_0_var(--color-shadow)] ${
+                      className={`flex items-center gap-2 border-[3px] border-edge px-4 py-2 font-display text-display-xs uppercase shadow-pixel-sm ${
                         sigMode === mode ? "bg-brand text-on-brand" : "bg-card text-ink-soft"
                       }`}
                     >
@@ -266,7 +266,7 @@ export default function SignPdfTool() {
                     onPointerMove={pointerMove}
                     onPointerUp={pointerUp}
                     onPointerCancel={pointerUp}
-                    className="w-full touch-none border-[3px] border-edge bg-white shadow-[4px_4px_0_0_var(--color-shadow)]"
+                    className="w-full touch-none border-[3px] border-edge bg-white shadow-pixel"
                     aria-label="Signature canvas"
                   />
                   {sigMode === "draw" && (
@@ -283,7 +283,7 @@ export default function SignPdfTool() {
                 </div>
               </OptionsPanel>
 
-              <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+              <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
                 <p className="font-display text-display-xs text-ink uppercase">
                   Tap where the signature should go
                   {placement && !everyPage && ` — page ${placement.pageIndex + 1}`}
@@ -299,7 +299,7 @@ export default function SignPdfTool() {
                       <img
                         src={page.dataUrl}
                         alt={`Page ${page.pageNumber}`}
-                        className={`block w-full cursor-crosshair border-[3px] border-edge bg-white shadow-[3px_3px_0_0_var(--color-shadow)] ${
+                        className={`block w-full cursor-crosshair border-[3px] border-edge bg-white shadow-pixel-sm ${
                           placement?.pageIndex === page.pageNumber - 1 && !everyPage ? "outline outline-[3px] outline-brand" : ""
                         }`}
                         onPointerDown={(event) => placeOnPage(event, page.pageNumber - 1)}

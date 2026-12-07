@@ -144,7 +144,7 @@ export default function CompressImageTool() {
         <div className="space-y-4">
           <JobProgress state={state} />
           {perFileStatus && (
-            <p className="border-[3px] border-edge bg-card p-3 font-body text-lg text-ink-soft shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <p className="border-[3px] border-edge bg-card p-3 font-body text-lg text-ink-soft shadow-pixel-sm">
               {perFileStatus}
             </p>
           )}

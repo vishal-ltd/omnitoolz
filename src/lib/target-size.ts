@@ -104,7 +104,13 @@ export async function findScaleForTarget(
     if (!closest || search.sizeBytes < closest.search.sizeBytes) {
       closest = { search, scale };
     }
+    const previous = scale;
     scale = Math.round((scale - step) * 100) / 100;
+    if (scale >= previous) {
+      // Rounding to 2 decimals must always make progress; a tiny step would
+      // otherwise leave scale unchanged and spin forever.
+      throw new Error("Scale step is too small to make progress.");
+    }
   }
   return closest;
 }

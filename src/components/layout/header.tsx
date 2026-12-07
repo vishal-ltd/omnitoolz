@@ -53,7 +53,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => openSearch()}
-            className="flex h-11 items-center gap-2 border-[3px] border-edge bg-card px-2.5 font-display text-display-xs text-ink-soft uppercase shadow-[3px_3px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:text-ink hover:shadow-[4px_4px_0_0_var(--color-shadow)] active:translate-y-0.5 active:shadow-none sm:px-3"
+            className="flex h-11 items-center gap-2 border-[3px] border-edge bg-card px-2.5 font-display text-display-xs text-ink-soft uppercase shadow-pixel-sm transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:text-ink hover:shadow-pixel active:translate-y-0.5 active:shadow-none sm:px-3"
             aria-label="Search tools"
           >
             <ChromeIcon name="search" className="size-4" />
@@ -69,7 +69,7 @@ export function Header() {
 
           <button
             type="button"
-            className="flex size-11 items-center justify-center border-[3px] border-edge bg-card shadow-[3px_3px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color,border-color,color] active:translate-y-0.5 active:shadow-none xl:hidden"
+            className="flex size-11 items-center justify-center border-[3px] border-edge bg-card shadow-pixel-sm transition-[transform,box-shadow,background-color,border-color,color] active:translate-y-0.5 active:shadow-none xl:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}

@@ -120,14 +120,14 @@ export default function FileHashVerifierTool() {
 
             {computed && (
               <div className="space-y-3">
-                <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+                <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
                   <p className="font-display text-display-xs text-ink-soft uppercase">{algorithm} of {file.name}</p>
                   <p className="mt-1.5 break-all font-mono text-sm text-ink">{computed}</p>
                 </div>
 
                 {match && (
                   <div
-                    className={`border-[3px] p-4 shadow-[4px_4px_0_0_var(--color-shadow)] ${
+                    className={`border-[3px] p-4 shadow-pixel ${
                       match === "match" ? "border-ok bg-ok-soft" : "border-err bg-err-soft"
                     }`}
                     role="status"

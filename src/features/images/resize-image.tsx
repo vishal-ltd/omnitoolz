@@ -134,7 +134,7 @@ export default function ResizeImageTool() {
             <OptionsPanel title="New size">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <span className="text-sm font-medium text-ink">Resize by</span>
-                <div className="inline-flex flex-wrap rounded-xl border border-line bg-canvas p-1">
+                <div className="inline-flex flex-wrap border-[3px] border-edge bg-canvas p-1 shadow-pixel-sm">
                   {(
                     [
                       { value: "percent", label: "Percentage" },
@@ -146,8 +146,8 @@ export default function ResizeImageTool() {
                       type="button"
                       aria-pressed={mode === option.value}
                       onClick={() => setMode(option.value)}
-                      className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                        mode === option.value ? "bg-card text-brand shadow-card" : "text-ink-soft hover:text-ink"
+                      className={`px-3 py-1.5 font-display text-display-xs uppercase transition-colors ${
+                        mode === option.value ? "bg-brand text-on-brand shadow-pixel-sm" : "text-ink-soft hover:bg-brand-soft hover:text-brand"
                       }`}
                     >
                       {option.label}

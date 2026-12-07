@@ -350,24 +350,28 @@ function decodeOid(content: Uint8Array): string {
 
 // ── Certificate inspection (best-effort display) ───────────────────
 
-/** Extract the Subject CN (or first UTF8 RDN value) from a certificate DER. */
+/** Extract the Subject CN from a certificate DER (best-effort display). */
 export function certificateCommonName(certDer: Uint8Array): string | null {
   try {
     const cert = readDerNode(certDer, 0);
     const tbs = derChildren(certDer, cert)[0];
     const tbsChildren = derChildren(certDer, tbs);
-    // Find the subject: the SEQ after validity, or scan for the CN OID.
-    for (const child of tbsChildren) {
-      if (child.tag !== 0x30) continue;
-      const rdns = derChildren(certDer, child);
-      if (rdns.length === 0 || rdns[0].tag !== 0x31) continue;
-      for (const rdn of rdns) {
-        const atvs = derChildren(certDer, rdn);
-        for (const atv of atvs) {
-          const parts = derChildren(certDer, atv);
-          if (parts.length === 2 && contentMatches(certDer, parts[0], oidContent("2.5.4.3"))) {
-            return new TextDecoder().decode(derContentBytes(certDer, parts[1]));
-          }
+    // A Name is a SEQUENCE whose first child is a SET of RDNs. TBSCertificate
+    // carries the issuer Name before the subject Name, so take the second —
+    // scanning for the first CN would report the CA's name, not the signer's.
+    const names = tbsChildren.filter((child) => {
+      if (child.tag !== 0x30) return false;
+      const kids = derChildren(certDer, child);
+      return kids.length > 0 && kids[0].tag === 0x31;
+    });
+    const subject = names[1] ?? names[0];
+    if (!subject) return null;
+    for (const rdn of derChildren(certDer, subject)) {
+      const atvs = derChildren(certDer, rdn);
+      for (const atv of atvs) {
+        const parts = derChildren(certDer, atv);
+        if (parts.length === 2 && contentMatches(certDer, parts[0], oidContent("2.5.4.3"))) {
+          return new TextDecoder().decode(derContentBytes(certDer, parts[1]));
         }
       }
     }
@@ -461,7 +465,13 @@ export async function inspectSignatures(
         // ByteRange must span the whole file minus the Contents gap, or
         // appended content outside the covered ranges goes unchecked.
         const [b1, l1, b2, l2] = span.byteRange;
-        if (!(b1 === 0 && b2 + l2 === bytes.length && b1 + l1 <= span.contentsStart && b2 >= span.contentsEnd)) {
+        // ByteRange must span the whole file minus the Contents gap, or
+        // appended content outside the covered ranges goes unchecked. The
+        // gap is the hex delimiters around Contents, so allow exactly 1 byte
+        // on each side; anything larger is unprotected content.
+        const gapBefore = span.contentsStart - (b1 + l1);
+        const gapAfter = b2 - span.contentsEnd;
+        if (!(b1 === 0 && b2 + l2 === bytes.length && gapBefore >= 0 && gapBefore <= 1 && gapAfter >= 0 && gapAfter <= 1)) {
           report.detail =
             "ByteRange doesn't span the whole file — content outside the covered ranges isn't checked.";
         }

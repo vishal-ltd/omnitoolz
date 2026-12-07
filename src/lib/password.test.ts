@@ -90,6 +90,12 @@ describe("generatePassword", () => {
       generatePassword({ ...options, uppercase: false, lowercase: false, digits: false, symbols: false }),
     ).toThrow(/at least one/i);
   });
+
+  it("rejects a non-finite length instead of returning an empty password", () => {
+    expect(() => generatePassword({ ...options, length: Number.NaN })).toThrow(/length must be a number/i);
+    expect(() => generatePassword({ ...options, length: Infinity })).toThrow(/length must be a number/i);
+    expect(() => generatePassword({ ...options, length: 3 })).toThrow(/at least 4/i);
+  });
 });
 
 describe("entropy and strength", () => {

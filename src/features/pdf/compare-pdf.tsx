@@ -142,7 +142,7 @@ export default function ComparePdfTool() {
       ) : report ? (
         <div className="animate-pixel-in space-y-4">
           <div
-            className={`border-[3px] p-4 shadow-[4px_4px_0_0_var(--color-shadow)] ${
+            className={`border-[3px] p-4 shadow-pixel ${
               differentCount === 0 && report.samePageCount
                 ? "border-ok bg-ok-soft"
                 : "border-warn bg-warn-soft"
@@ -163,7 +163,7 @@ export default function ComparePdfTool() {
             </p>
           </div>
 
-          <div className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
             <Row label="File" a={`${report.aName} · ${formatBytes(report.aSize)}`} b={`${report.bName} · ${formatBytes(report.bSize)}`} />
             <Row label="Pages" a={String(report.aPages)} b={String(report.bPages)} />
             <Row label="Title" a={report.aTitle} b={report.bTitle} />
@@ -171,7 +171,7 @@ export default function ComparePdfTool() {
           </div>
 
           {differentCount > 0 && (
-            <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
               <p className="font-display text-display-xs text-ink-soft uppercase">Pages with different text</p>
               <p className="mt-2 font-body text-lg text-ink">
                 {shownDiffs.join(", ")}

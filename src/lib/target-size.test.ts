@@ -94,6 +94,11 @@ describe("findScaleForTarget", () => {
     await expect(findScaleForTarget(encode, 80_000, { scaleStep: -0.2 })).rejects.toThrow(/positive/);
     await expect(findScaleForTarget(encode, 80_000, { minScale: 0 })).rejects.toThrow(/positive/);
   });
+
+  it("rejects a step too small to change the rounded scale", async () => {
+    const encode = async (quality: number) => await mockEncode()(quality);
+    await expect(findScaleForTarget(encode, 80_000, { scaleStep: 0.004 })).rejects.toThrow(/too small/);
+  });
 });
 
 describe("parseTargetSize", () => {

@@ -55,6 +55,11 @@ describe("decodeJwt", () => {
     expect(decoded.problems.some((p) => /No expiry/.test(p))).toBe(true);
   });
 
+  it("flags an exp claim that is not a representable date", () => {
+    const decoded = decodeJwt(token({ alg: "HS256" }, { exp: 1e20 }));
+    expect(decoded.problems.some((p) => /exp claim is not a valid date/i.test(p))).toBe(true);
+  });
+
   it("treats __proto__ as data without polluting Object.prototype", () => {
     const payloadJson = '{"__proto__":{"polluted":true},"sub":"x"}';
     const raw = `${b64u(JSON.stringify({ alg: "HS256" }))}.${b64u(payloadJson)}.sig`;

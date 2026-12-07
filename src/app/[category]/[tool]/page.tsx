@@ -37,6 +37,17 @@ export async function generateMetadata({
       title: `${tool.name} | ${resolved.category.name}`,
       description: tool.description,
       url: tool.route,
+      // The root layout's openGraph is replaced, not merged, so the shared
+      // type/site name/image must be repeated here or tool pages lose them.
+      type: "website",
+      siteName: site.name,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${tool.name} | ${resolved.category.name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${tool.name} | ${resolved.category.name}`,
+      description: tool.description,
+      images: ["/og.png"],
     },
   };
 }

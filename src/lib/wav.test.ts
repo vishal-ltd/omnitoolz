@@ -114,4 +114,12 @@ describe("computePeaks", () => {
     expect(peaks[0].max).toBeCloseTo(0.4);
     expect(peaks[1].min).toBeCloseTo(-0.4);
   });
+
+  it("covers the tail samples with proportional buckets", () => {
+    const samples = new Float32Array([0, 0, 0, 0, 0, 0, 1]);
+    const peaks = computePeaks(samples, 4);
+    expect(peaks.length).toBe(4);
+    // The old fixed bucket size dropped the last 3 samples, losing this 1.
+    expect(peaks.at(-1)!.max).toBe(1);
+  });
 });

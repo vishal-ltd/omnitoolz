@@ -74,7 +74,7 @@ function VerdictCard({ report, fileName }: { report: SignatureReport; fileName: 
   const crypto = report.signatureValid;
   return (
     <div
-      className={`space-y-3 border-[3px] p-4 shadow-[4px_4px_0_0_var(--color-shadow)] ${
+      className={`space-y-3 border-[3px] p-4 shadow-pixel ${
         integrity === false ? "border-err bg-err-soft" : "border-edge bg-card"
       }`}
     >
@@ -174,7 +174,7 @@ export default function VerifyPdfSignatureTool() {
         )}
 
         {reports && reports.length === 0 && (
-          <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
             <p className="font-display text-display-xs text-ink uppercase">No digital signatures</p>
             <p className="mt-2 font-body text-lg text-ink-soft">
               “{file?.name}” ({formatBytes(file?.size ?? 0)}) carries no signature fields — nothing

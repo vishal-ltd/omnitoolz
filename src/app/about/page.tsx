@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { liveTools } from "@/lib/tools/registry";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    `OmniToolz is ${liveTools().length} free, privacy-first tools that run entirely in your browser — PDFs, images, text, developer, security and media. No accounts, no uploads, no tracking.`,
+    `OmniToolz is ${liveTools().length} free, privacy-first tools that run entirely in your browser â€” PDFs, images, text, developer, security and media. No accounts, no uploads, no tracking.`,
   alternates: { canonical: "/about" },
 };
 
@@ -14,7 +14,7 @@ export default function AboutPage() {
     <article className="max-w-3xl">
       <h1 className="text-display-lg font-bold tracking-tight text-ink">About OmniToolz</h1>
 
-      <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink-soft">
+      <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft">
         <p>
           OmniToolz is an all-in-one toolbox for the file tasks people actually run into: merging a
           PDF, protecting one with a password, signing a contract, shrinking a photo, trimming
@@ -30,13 +30,13 @@ export default function AboutPage() {
           work. That is a deliberate architecture, not a marketing line:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li><strong className="text-ink">Private by physics.</strong> Your contract, your IDs, your invoices never travel anywhere — not to us, not to anyone.</li>
+          <li><strong className="text-ink">Private by physics.</strong> Your contract, your IDs, your invoices never travel anywhere â€” not to us, not to anyone.</li>
           <li><strong className="text-ink">Fast.</strong> No upload queue, no processing queue. Files work at the speed of your own machine.</li>
           <li><strong className="text-ink">Free forever.</strong> Since we never touch your files, there are no storage or bandwidth costs to pass on. No account, no credits, no watermark.</li>
-          <li><strong className="text-ink">Installable.</strong> Add OmniToolz to your home screen from your browser&apos;s menu — it always loads the latest version straight from the network, with no offline cache in the way.</li>
+          <li><strong className="text-ink">Installable.</strong> Add OmniToolz to your home screen from your browser&apos;s menu â€” it always loads the latest version straight from the network, with no offline cache in the way.</li>
         </ul>
         <p>
-          Where a tool needs a heavyweight engine — OCR, the HEIF codec, the qpdf compressor —
+          Where a tool needs a heavyweight engine â€” OCR, the HEIF codec, the qpdf compressor â€”
           the engine is downloaded once (from a public CDN or this site&apos;s own files) and then
           runs entirely on your machine. Your files are never part of that download; the engine and
           your data never meet.
@@ -54,7 +54,7 @@ export default function AboutPage() {
 
         <h2 className="pt-2 text-display-sm font-semibold text-ink">The name</h2>
         <p>
-          OmniToolz — <em>omni</em> (every) + toolz (tools, with an arcade &ldquo;z&rdquo; because
+          OmniToolz â€” <em>omni</em> (every) + toolz (tools, with an arcade &ldquo;z&rdquo; because
           the whole interface is a love letter to 16-bit consoles).
         </p>
 
@@ -63,10 +63,11 @@ export default function AboutPage() {
           <Link href="/" className="font-medium text-brand hover:underline">
             full catalog on the homepage
           </Link>{" "}
-          — and if a tool you need is missing, it&apos;s probably on the roadmap: deeper document
+          â€” and if a tool you need is missing, it&apos;s probably on the roadmap: deeper document
           conversion fidelity and more OCR languages are next.
         </p>
       </div>
     </article>
   );
 }
+

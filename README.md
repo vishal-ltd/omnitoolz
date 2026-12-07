@@ -8,7 +8,7 @@ processing, no accounts and no tracking.
 **▸ Try it live: [omnitoolz.vercel.app](https://omnitoolz.vercel.app)**
 
 Built with Next.js 15, React 19, TypeScript and Tailwind CSS v4, in a
-16-bit pixel-art UI. 62 tools · 263 unit tests · 82 statically generated
+16-bit pixel-art UI. 62 tools · 290 unit tests · 82 statically generated
 pages · shared first-load JS ~104 kB.
 
 ## Quick start
@@ -23,8 +23,12 @@ Other scripts:
 ```bash
 npm run build      # production build (82 static pages)
 npm run start      # serve the production build
-npm test           # vitest unit tests (263)
+npm test           # vitest unit tests (290)
+npm run test:watch # vitest in watch mode
 npm run lint       # eslint (clean)
+npm run test:smoke # every sitemap route + security headers (boots its own server)
+npm run test:render# Puppeteer mounts every tool widget (needs a browser)
+npm run sync:worker# copy the pdf.js worker matching the installed pdfjs-dist
 ```
 
 ## Deploying
@@ -58,8 +62,8 @@ src/
 │   ├── page.tsx             Homepage (hero, ticker, recent tools, level-select)
 │   ├── [category]/          Category listing (SSG from the registry)
 │   │   └── [tool]/          Tool page → ToolShell + lazy tool widget
-│   ├── about|privacy|terms/ Content pages
-│   └── sitemap.ts robots.ts SEO (+ JSON-LD)
+│   ├── about|privacy|terms|contact|security|accessibility/   Content pages
+│   └── sitemap.ts robots.ts manifest.ts SEO (+ JSON-LD)
 ├── components/
 │   ├── layout/              Header, search dialog, theme/accent pickers, footer
 │   ├── tools/               Shared tool UX: drop zone, file list, queue,
@@ -69,6 +73,7 @@ src/
 │   ├── tool-loaders.ts      id → lazy component (code-split per tool)
 │   ├── pdf/                 pdf-lib / pdf.js / qpdf / conversion cores
 │   ├── images/              canvas core + HEIC tool
+│   ├── text|developer|security/  Tool widgets by category
 │   └── media/               capture tools
 └── lib/
     ├── tools/registry.ts    THE registry — nav, search, cards, sitemap,
@@ -79,7 +84,7 @@ src/
                              base32/totp, diff, password, hash, jwt, ico)
 
 public/                      pdf.js worker, libheif + qpdf WASM engines,
-                             PWA manifest, icons, og image
+                             self-hosted pixel fonts, PWA icons, og image
 ```
 
 ### Key design decisions
@@ -117,7 +122,7 @@ hook dependency rules.
 
 ## Testing
 
-`npm test` — 263 unit tests covering page-range parsing, split modes,
+`npm test` — 290 unit tests covering page-range parsing, split modes,
 password generation/auditing, case conversion, JSON tools, search ranking,
 byte formatting, invoice math, page pixel analysis, ICO packing, WAV
 encoding, base32/TOTP (cross-checked against node:crypto), line diff, color
@@ -146,9 +151,12 @@ locally against `npm run build && npm run start` to reproduce.
 [MIT](LICENSE). The third-party engines bundled or fetched by the tools keep
 their own licenses: Next.js (MIT), React (MIT), Tailwind (MIT), pdf-lib
 (MIT), @cantoo/pdf-lib (MIT), pdf.js (Apache-2.0), qpdf-wasm (Apache-2.0),
-libheif (LGPL-3.0), tesseract.js (Apache-2.0), qrcode (MIT), fflate (MIT),
-docx (MIT), mammoth (BSD-2), lucide-react (ISC). License texts for the
-vendored engines ship alongside them: `public/LICENSE-pdfjs.txt`,
-`public/qpdf/LICENSE`, `public/libheif/LICENSE` (each directory's README
-records the exact upstream version and hash). Review before commercial
-deployment.
+libheif (LGPL-3.0), tesseract.js (Apache-2.0), qrcode (MIT), jsQR
+(Apache-2.0), fflate (MIT), docx (MIT), mammoth (BSD-2), lucide-react (ISC),
+and the Press Start 2P / VT323 fonts (SIL OFL-1.1). License texts for the
+vendored engines and fonts ship alongside them: `public/LICENSE-pdfjs.txt`,
+`public/qpdf/LICENSE`, `public/libheif/LICENSE`, `public/fonts/LICENSE-*`.
+The qpdf and libheif directories' READMEs record the exact upstream version
+and hash; the pdf.js worker is kept in lockstep with the installed
+`pdfjs-dist` by `npm run sync:worker` and byte-checked by a unit test.
+Review before commercial deployment.

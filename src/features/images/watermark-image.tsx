@@ -138,7 +138,7 @@ export default function WatermarkImageTool() {
                   type="color"
                   value={color}
                   onChange={(event) => setColor(event.target.value)}
-                  className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+                  className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-pixel-sm"
                   aria-label="Watermark color"
                 />
               </Field>

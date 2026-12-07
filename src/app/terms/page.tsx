@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function TermsPage() {
       <h1 className="text-display-lg font-bold tracking-tight text-ink">Terms of Use</h1>
       <p className="mt-2 text-sm text-ink-soft">Last updated: October 25, 2026</p>
 
-      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-ink-soft">
+      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-soft">
         <section>
           <h2 className="text-display-sm font-semibold text-ink">1. Acceptance</h2>
           <p>
@@ -39,7 +39,7 @@ export default function TermsPage() {
             <li>
               <strong className="text-ink">You keep every right.</strong> We claim no ownership or
               license over files you process, text you type, or results you download. We never see
-              them — they are processed on your device and remain yours.
+              them â€” they are processed on your device and remain yours.
             </li>
             <li>
               <strong className="text-ink">You are responsible for what you process.</strong> Use
@@ -55,7 +55,7 @@ export default function TermsPage() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Don&apos;t abuse the service: no automated bulk scraping of the site, no attempts to break or overload it, no interference with its operation.</li>
             <li>Don&apos;t redistribute or resell the site itself as your own service without permission.</li>
-            <li>Don&apos;t misrepresent outputs of tools like signatures or invoices in a way that violates law or others&apos; rights. Signature placement, for example, places your own mark on a document — the legal validity of any signed document depends on your jurisdiction and the agreement involved, not on us.</li>
+            <li>Don&apos;t misrepresent outputs of tools like signatures or invoices in a way that violates law or others&apos; rights. Signature placement, for example, places your own mark on a document â€” the legal validity of any signed document depends on your jurisdiction and the agreement involved, not on us.</li>
           </ul>
         </section>
 
@@ -63,15 +63,15 @@ export default function TermsPage() {
           <h2 className="text-display-sm font-semibold text-ink">5. No warranty</h2>
           <p>
             The service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without
-            warranties of any kind, express or implied — including fitness for a particular
+            warranties of any kind, express or implied â€” including fitness for a particular
             purpose, accuracy, or uninterrupted availability. File processing is performed by
             your browser using third-party open-source engines (pdf-lib, pdf.js, qpdf, libheif,
             Tesseract and others, each under its own open-source license); results may vary with
             your device, browser and input files.
           </p>
           <p>
-            Tools that state limits — text-only document conversion, JPEG-only image extraction,
-            text-level PDF comparison — mean them. Check important output before relying on it,
+            Tools that state limits â€” text-only document conversion, JPEG-only image extraction,
+            text-level PDF comparison â€” mean them. Check important output before relying on it,
             and keep your originals.
           </p>
         </section>
@@ -124,3 +124,4 @@ export default function TermsPage() {
     </article>
   );
 }
+

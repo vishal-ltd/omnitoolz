@@ -3,8 +3,10 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SearchDialog } from "@/components/layout/search-dialog";
 import { ServiceWorkerCleanup } from "@/components/layout/sw-cleanup";
+import { ThemeSync } from "@/components/layout/theme-sync";
 import { DropGuard } from "@/components/layout/drop-guard";
 import { site } from "@/lib/site";
+import { ACCENTS, ACCENT_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -55,8 +57,9 @@ export const viewport: Viewport = {
 /**
  * Runs before first paint: applies the stored (or system) theme and color
  * palette so the page never flashes the wrong scheme. Kept tiny and inline.
+ * The storage keys and accent ids come from lib/theme so the two cannot drift.
  */
-const themeInitScript = `(function(){try{var t=localStorage.getItem('omnitoolz:theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var p=localStorage.getItem('omnitoolz:accent');if(p==='gameboy'||p==='synthwave'||p==='amber'||p==='mono'){document.documentElement.dataset.accent=p;}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var p=localStorage.getItem(${JSON.stringify(ACCENT_STORAGE_KEY)});if(${JSON.stringify(ACCENTS.map((accent) => accent.id))}.indexOf(p)>-1){document.documentElement.dataset.accent=p;}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -91,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <SearchDialog />
+        <ThemeSync />
         <ServiceWorkerCleanup />
         <DropGuard />
       </body>

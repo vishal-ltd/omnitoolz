@@ -16,7 +16,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <LogoMark className="size-8" />
-            <span className="font-display text-xs text-ink">
+            <span className="font-display text-display-sm text-ink">
               OMNI<span className="text-brand">TOOLZ</span>
             </span>
           </div>

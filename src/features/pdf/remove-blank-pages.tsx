@@ -9,7 +9,7 @@ import { JobError, JobProgress, OptionsPanel, ToolWidget } from "@/components/to
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
-import { Field, SegmentedControl } from "@/components/ui/form";
+import { FieldGroup, SegmentedControl } from "@/components/ui/form";
 import { suffixedName } from "@/lib/utils";
 import { loadPdf, savePdf } from "./pdf-core";
 import { inkRatio, isBlankPage, type BlankSensitivity } from "./page-analysis";
@@ -100,7 +100,7 @@ export default function RemoveBlankPagesTool() {
 
           {file && (
             <OptionsPanel title="Detection">
-              <Field label="Sensitivity" hint="Normal = essentially pure white. Aggressive also catches faint marks." className="sm:col-span-2">
+              <FieldGroup label="Sensitivity" hint="Normal = essentially pure white. Aggressive also catches faint marks." className="sm:col-span-2">
                 <SegmentedControl
                   ariaLabel="Blank detection sensitivity"
                   value={sensitivity}
@@ -110,7 +110,7 @@ export default function RemoveBlankPagesTool() {
                     { value: "aggressive", label: "Aggressive" },
                   ]}
                 />
-              </Field>
+              </FieldGroup>
             </OptionsPanel>
           )}
 

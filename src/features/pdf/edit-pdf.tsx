@@ -28,7 +28,7 @@ import { JobError, JobProgress, ToolWidget } from "@/components/tools/job-ui";
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
-import { Field, RangeInput, Select } from "@/components/ui/form";
+import { Field, FieldGroup, RangeInput, Select } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
 import {
   displayDeltaToUserSpace,
@@ -878,13 +878,13 @@ export default function EditPdfTool() {
       ) : state.phase === "running" ? (
         <JobProgress state={state} />
       ) : phase === "loading" ? (
-        <div className="border-[3px] border-edge bg-card p-4 font-display text-display-xs text-ink uppercase shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <div className="border-[3px] border-edge bg-card p-4 font-display text-display-xs text-ink uppercase shadow-pixel">
           Opening document…
         </div>
       ) : phase === "editing" && file ? (
         <div className="space-y-4">
           {/* Header: close · title · undo/redo/delete · save */}
-          <div className="flex flex-wrap items-center gap-2 border-[3px] border-edge bg-card p-2 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="flex flex-wrap items-center gap-2 border-[3px] border-edge bg-card p-2 shadow-pixel">
             <Button variant="ghost" size="sm" onClick={startOver} aria-label="Start over">
               <X className="size-4" aria-hidden />
             </Button>
@@ -908,7 +908,7 @@ export default function EditPdfTool() {
           </div>
 
           {/* Tool selector */}
-          <div className="flex flex-wrap items-center gap-2 border-[3px] border-edge bg-card p-2 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="flex flex-wrap items-center gap-2 border-[3px] border-edge bg-card p-2 shadow-pixel">
             {TOOLS.map((entry) => (
               <button
                 key={entry.id}
@@ -936,7 +936,7 @@ export default function EditPdfTool() {
 
           {/* Tool options, or the existing-text edit sheet */}
           {sheet ? (
-            <div className="space-y-3 border-[3px] border-edge bg-card p-3 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="space-y-3 border-[3px] border-edge bg-card p-3 shadow-pixel">
               <div className="flex items-center justify-between gap-2">
                 <p className="font-display text-display-xs tracking-wide text-ink uppercase">
                   Edit existing text
@@ -1010,7 +1010,7 @@ export default function EditPdfTool() {
                     className="h-11 w-14 cursor-pointer border-[3px] border-edge bg-card p-1"
                   />
                 </Field>
-                <Field label="Size">
+                <FieldGroup label="Size">
                   <div className="flex items-center gap-1.5">
                     <Button
                       variant="secondary"
@@ -1043,7 +1043,7 @@ export default function EditPdfTool() {
                     </Button>
                     <span className="font-display text-display-xs tracking-wide text-ink-soft uppercase">pt</span>
                   </div>
-                </Field>
+                </FieldGroup>
                 <Button onClick={commitSheet} className="ml-auto">
                   <Check className="size-4" aria-hidden />
                   Done
@@ -1178,7 +1178,7 @@ export default function EditPdfTool() {
 
           {/* Page + zoom navigation */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div className="flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-pixel-sm">
               <Button
                 variant="ghost"
                 size="sm"
@@ -1209,7 +1209,7 @@ export default function EditPdfTool() {
                 <ChevronRight className="size-4" aria-hidden />
               </Button>
             </div>
-            <div className="flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]">
+            <div className="flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-pixel-sm">
               <Button variant="ghost" size="sm" onClick={() => setZoom((z) => clampZoom(z - 0.1))} aria-label="Zoom out">
                 <Minus className="size-4" aria-hidden />
               </Button>
@@ -1264,7 +1264,7 @@ export default function EditPdfTool() {
                 >
                   <canvas
                     ref={pageCanvasRef}
-                    className="block w-full border-[3px] border-edge bg-white shadow-[4px_4px_0_0_var(--color-shadow)]"
+                    className="block w-full border-[3px] border-edge bg-white shadow-pixel"
                   />
                   <canvas
                     ref={inkCanvasRef}

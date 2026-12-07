@@ -68,6 +68,15 @@ describe("mergeLineItems", () => {
     expect(merged[0].fontLabel).toBe("SourceSansPro-Regular");
   });
 
+  it("never shrinks the merged width when runs overlap", () => {
+    const merged = mergeLineItems([
+      item({ str: "over", x: 100, width: 50 }),
+      item({ str: "lap", x: 120, width: 10 }),
+    ]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].width).toBeCloseTo(50, 5);
+  });
+
   it("returns items unchanged for single or empty input", () => {
     const single = [item({ str: "solo", x: 10 })];
     expect(mergeLineItems(single)).toEqual(single);

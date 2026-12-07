@@ -40,7 +40,7 @@ export function ToolCatalog({
 
   return (
     <div className="mt-8">
-      <div className="flex flex-col gap-3 border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)] sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 border-[3px] border-edge bg-card p-4 shadow-pixel sm:flex-row sm:items-center">
         <label className="flex flex-1 items-center gap-2">
           <span className="sr-only">Filter tools</span>
           <input
@@ -78,7 +78,7 @@ export function ToolCatalog({
       </p>
 
       {shown === 0 && (
-        <div className="mt-6 border-[3px] border-edge bg-canvas p-6 text-center shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <div className="mt-6 border-[3px] border-edge bg-canvas p-6 text-center shadow-pixel">
           <p className="font-display text-display-sm text-ink">Nothing matches that</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
             Try a plainer word — “pdf”, “image”, “merge” — or clear the filters and browse the groups.
@@ -89,7 +89,7 @@ export function ToolCatalog({
               setQuery("");
               setIntent(null);
             }}
-            className="mt-4 h-11 border-[3px] border-edge bg-brand px-4 font-display text-display-xs text-on-brand uppercase shadow-[3px_3px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-shadow)]"
+            className="mt-4 h-11 border-[3px] border-edge bg-brand px-4 font-display text-display-xs text-on-brand uppercase shadow-pixel-sm transition-[transform,box-shadow,background-color,border-color,color] hover:-translate-y-0.5 hover:shadow-pixel"
           >
             Clear filters
           </button>

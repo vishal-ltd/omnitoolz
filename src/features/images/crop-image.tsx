@@ -201,7 +201,7 @@ export default function CropImageTool() {
 
           {file && imageSize && crop && (
             <>
-              <div className="overflow-hidden border-[3px] border-edge bg-canvas shadow-[4px_4px_0_0_var(--color-shadow)]">
+              <div className="overflow-hidden border-[3px] border-edge bg-canvas shadow-pixel">
                 <canvas ref={previewRef} className="block w-full" aria-label="Crop preview" />
               </div>
 

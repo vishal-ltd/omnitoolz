@@ -245,7 +245,7 @@ export default function CameraScanPdfTool() {
           )}
 
           {cameraError && (
-            <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-pixel">
               <p className="font-body text-lg text-ink">{cameraError}</p>
             </div>
           )}
@@ -254,7 +254,7 @@ export default function CameraScanPdfTool() {
             <div className="space-y-3">
               <video
                 ref={videoRef}
-                className="w-full border-[3px] border-edge bg-black shadow-[4px_4px_0_0_var(--color-shadow)]"
+                className="w-full border-[3px] border-edge bg-black shadow-pixel"
                 playsInline
                 muted
                 onPlaying={() => setPreviewReady(previewIsLive(videoRef.current))}
@@ -278,7 +278,7 @@ export default function CameraScanPdfTool() {
               </p>
               <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
                 {shots.map((shot, index) => (
-                  <li key={shot.url} className="relative animate-pixel-in border-[3px] border-edge bg-white shadow-[3px_3px_0_0_var(--color-shadow)]">
+                  <li key={shot.url} className="relative animate-pixel-in border-[3px] border-edge bg-white shadow-pixel-sm">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={shot.url} alt={`Shot ${index + 1}`} className="w-full" />
                     <span className="absolute -top-2 -left-2 border-[3px] border-edge bg-brand px-1.5 py-0.5 font-display text-display-xs text-on-brand">

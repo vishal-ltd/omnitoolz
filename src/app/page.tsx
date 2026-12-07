@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
 import { PixelIcon, ToolIcon } from "@/components/icons";
 import { GitHubStarBanner } from "@/components/layout/github-star";
@@ -7,6 +8,10 @@ import { RecentTools } from "@/components/tools/recent-tools";
 import { IconBox } from "@/components/ui/icon-box";
 import { site } from "@/lib/site";
 import { activeCategories, liveTools, toolsInCategory } from "@/lib/tools/registry";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const HERO_CHIPS = ["FREE", "NO SIGN-UP", "100% IN-BROWSER"];
 
@@ -29,12 +34,12 @@ export default function HomePage() {
         }}
       />
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative mt-2 overflow-hidden border-[3px] border-edge bg-dither px-4 pt-10 pb-8 text-center shadow-[6px_6px_0_0_var(--color-shadow)] sm:pt-12">
+      <section className="relative mt-2 overflow-hidden border-[3px] border-edge bg-dither px-4 pt-10 pb-8 text-center shadow-pixel-lg sm:pt-12">
         {/* floating pixel decorations */}
-        <span className="absolute left-[8%] top-10 hidden size-3 border-2 border-edge bg-brand sm:block" aria-hidden style={{ animationDelay: "0s" }} />
-        <span className="absolute right-[10%] top-16 hidden size-3 border-2 border-edge bg-gold sm:block" aria-hidden style={{ animationDelay: "0.4s" }} />
-        <span className="absolute bottom-10 left-[16%] hidden size-2.5 border-2 border-edge bg-ok sm:block" aria-hidden style={{ animationDelay: "0.8s" }} />
-        <span className="absolute bottom-16 right-[14%] hidden size-2.5 border-2 border-edge bg-err sm:block" aria-hidden style={{ animationDelay: "0.2s" }} />
+        <span className="absolute left-[8%] top-10 hidden size-3 border-2 border-edge bg-brand sm:block" aria-hidden />
+        <span className="absolute right-[10%] top-16 hidden size-3 border-2 border-edge bg-gold sm:block" aria-hidden />
+        <span className="absolute bottom-10 left-[16%] hidden size-2.5 border-2 border-edge bg-ok sm:block" aria-hidden />
+        <span className="absolute bottom-16 right-[14%] hidden size-2.5 border-2 border-edge bg-err sm:block" aria-hidden />
 
         <div className="flex flex-wrap justify-center gap-2">
           {HERO_CHIPS.map((chip) => (
@@ -63,7 +68,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Retro ticker ─────────────────────────────────────────── */}
-      <div className="mt-6 overflow-hidden border-[3px] border-edge bg-brand py-2 shadow-[4px_4px_0_0_var(--color-shadow)]" aria-hidden>
+      <div className="mt-6 overflow-hidden border-[3px] border-edge bg-brand py-2 shadow-pixel" aria-hidden>
         <div className="ticker-mask overflow-hidden">
           <div className="flex w-max animate-ticker gap-0">
             {ticker.map((tool, index) => (
@@ -92,7 +97,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <ul className="mt-5 divide-y-[3px] divide-line border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <ul className="mt-5 divide-y-[3px] divide-line border-[3px] border-edge bg-card shadow-pixel">
           {categories.map((category) => {
             const categoryTools = toolsInCategory(category.id);
             return (

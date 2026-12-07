@@ -53,7 +53,7 @@ function formatDate(date: Date | null): string {
 function InfoTile({ label, value, wide }: { label: string; value: string; wide?: boolean }) {
   return (
     <div
-      className={`border-[3px] border-edge bg-card p-3 shadow-[3px_3px_0_0_var(--color-shadow)] ${wide ? "sm:col-span-2" : ""}`}
+      className={`border-[3px] border-edge bg-card p-3 shadow-pixel-sm ${wide ? "sm:col-span-2" : ""}`}
     >
       <p className="font-display text-display-xs text-ink-soft uppercase">{label}</p>
       <p className="mt-1.5 break-words font-body text-lg leading-snug text-ink">{value || "—"}</p>
@@ -139,12 +139,12 @@ export default function PdfInformationTool() {
   return (
     <ToolWidget>
       {state.phase === "running" ? (
-        <div className="border-[3px] border-edge bg-card p-4 font-body text-lg text-ink-soft shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <div className="border-[3px] border-edge bg-card p-4 font-body text-lg text-ink-soft shadow-pixel">
           Reading document…
         </div>
       ) : state.phase === "error" ? (
         <div className="space-y-4">
-          <div className="border-[3px] border-err bg-err-soft p-4 font-body text-lg text-ink shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-err bg-err-soft p-4 font-body text-lg text-ink shadow-pixel">
             {state.error}
           </div>
           <button
@@ -159,7 +159,7 @@ export default function PdfInformationTool() {
         </div>
       ) : encrypted ? (
         <div className="space-y-4">
-          <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-pixel">
             <p className="font-display text-display-xs text-warn uppercase">Password-protected</p>
             <p className="mt-2 font-body text-lg text-ink">
               “{file?.name}” is encrypted, so its details can&apos;t be read. Unlock it first — the

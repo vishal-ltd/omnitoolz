@@ -102,7 +102,7 @@ export default function JsonFormatterTool() {
         </div>
 
         {status.kind === "valid" && (
-          <p className="flex items-center gap-2 rounded-xl border border-ok/30 bg-ok-soft px-4 py-2.5 text-sm text-ok">
+          <p className="flex items-center gap-2 border-[3px] border-ok bg-ok-soft px-4 py-2.5 font-body text-lg text-ink shadow-pixel-sm">
             <CircleCheck className="size-4 shrink-0" aria-hidden />
             {status.message}
           </p>
@@ -110,7 +110,7 @@ export default function JsonFormatterTool() {
         {status.kind === "error" && (
           <p
             className={cn(
-              "rounded-xl border border-err/30 bg-err-soft px-4 py-2.5 text-sm text-err",
+              "border-[3px] border-err bg-err-soft px-4 py-2.5 font-body text-lg text-ink shadow-pixel-sm",
               "code-area",
             )}
             role="alert"

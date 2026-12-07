@@ -7,6 +7,7 @@ import {
   collectRegexMatches,
   extensionOf,
   formatBytes,
+  formatDuration,
   minutesLabel,
   regexWorkerSource,
   suffixedName,
@@ -26,6 +27,24 @@ describe("formatBytes", () => {
   it("handles invalid input", () => {
     expect(formatBytes(Number.NaN)).toBe("—");
     expect(formatBytes(-5)).toBe("—");
+  });
+
+  it("keeps sub-byte sizes readable instead of indexing off the unit list", () => {
+    expect(formatBytes(0.5)).toBe("0.5 B");
+  });
+});
+
+describe("formatDuration", () => {
+  it("rounds before choosing the unit", () => {
+    expect(formatDuration(0)).toBe("0 ms");
+    expect(formatDuration(999)).toBe("999 ms");
+    expect(formatDuration(999.6)).toBe("1.0 s");
+    expect(formatDuration(1500)).toBe("1.5 s");
+  });
+
+  it("handles invalid input", () => {
+    expect(formatDuration(Number.NaN)).toBe("—");
+    expect(formatDuration(-1)).toBe("—");
   });
 });
 
@@ -174,6 +193,12 @@ describe("analyzeText", () => {
     expect(stats.characters).toBe(0);
     expect(stats.lines).toBe(0);
     expect(stats.topKeywords).toEqual([]);
+  });
+
+  it("does not count standalone punctuation as words", () => {
+    expect(analyzeText("hello - world").words).toBe(2);
+    expect(analyzeText("---").words).toBe(0);
+    expect(analyzeText("don't").words).toBe(1);
   });
 });
 

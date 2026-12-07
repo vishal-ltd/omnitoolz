@@ -294,7 +294,7 @@ export default function AudioTrimmerTool() {
 
         {audioBuffer && peaks.length > 0 && (
           <>
-            <div className="border-[3px] border-edge bg-card p-3 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="border-[3px] border-edge bg-card p-3 shadow-pixel">
               <p className="font-display text-display-xs text-ink-soft uppercase">
                 Waveform — {formatBytes(file?.size ?? 0)} · {clock(duration)} total
               </p>

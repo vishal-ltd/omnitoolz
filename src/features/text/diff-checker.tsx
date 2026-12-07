@@ -54,7 +54,7 @@ export default function DiffCheckerTool() {
         </div>
 
         {hasDiff && (
-          <div className="border-[3px] border-edge bg-card p-3 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-card p-3 shadow-pixel">
             <p className="font-display text-display-xs uppercase">
               <span className="text-ok">+{stats.added}</span> <span className="text-ink-soft">added ·</span>{" "}
               <span className="text-err">-{stats.removed}</span> <span className="text-ink-soft">removed</span>
@@ -63,7 +63,7 @@ export default function DiffCheckerTool() {
         )}
 
         {hasDiff && (
-          <div className="max-h-96 overflow-auto border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="max-h-96 overflow-auto border-[3px] border-edge bg-card shadow-pixel">
             {ops.map((op, index) => (
               <pre
                 key={index}

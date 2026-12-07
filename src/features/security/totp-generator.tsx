@@ -89,7 +89,7 @@ export default function TotpGeneratorTool() {
         {error && <p className="border-[3px] border-err bg-err-soft p-3 font-body text-lg text-ink">{error}</p>}
 
         {code && (
-          <div className="border-[3px] border-edge bg-card p-6 text-center shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-card p-6 text-center shadow-pixel">
             <p className="font-display text-display-lg tracking-[0.2em] text-ink">
               {code.slice(0, 3)} {code.slice(3)}
             </p>

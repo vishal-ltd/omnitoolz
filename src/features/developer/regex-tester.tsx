@@ -149,7 +149,7 @@ export default function RegexTesterTool() {
 
         {result.error && <p className="border-[3px] border-err bg-err-soft p-3 font-body text-lg text-ink">{result.error}</p>}
 
-        <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
           <p className="font-display text-display-xs text-ink-soft uppercase">
             {result.matches.length} {result.matches.length === 1 ? "match" : "matches"}
             {result.capped && ` · showing first ${MAX_MATCHES}`}

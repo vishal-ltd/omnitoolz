@@ -79,7 +79,7 @@ export default async function CategoryPage({
       </nav>
 
       <header className="mt-5">
-        <IconBox className="size-16 shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <IconBox className="size-16 shadow-pixel">
           <ToolIcon name={category.icon} className="size-8" />
         </IconBox>
         <h1 className="mt-4 text-display-md text-ink sm:text-display-lg">{category.name}</h1>

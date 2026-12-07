@@ -67,7 +67,7 @@ export default function ImageToTextTool() {
       {state.phase === "done" ? (
         <div className="space-y-4">
           {preview && (
-            <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+            <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
               <p className="font-display text-display-xs text-ink-soft uppercase">Preview</p>
               <pre className="mt-2 max-h-60 overflow-auto whitespace-pre-wrap font-body text-lg leading-snug text-ink">
                 {preview}

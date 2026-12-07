@@ -19,6 +19,22 @@ export function applyTheme(choice: ThemeChoice): void {
   if (typeof document === "undefined") return;
   const dark = choice === "dark" || (choice === "system" && systemPrefersDark());
   document.documentElement.classList.toggle("dark", dark);
+  syncThemeColor();
+}
+
+/**
+ * Keep the browser-chrome color in step with the applied theme. Next emits
+ * media-queried theme-color tags that only follow the OS, not a manual choice,
+ * so collapse them into one tag that matches what is actually rendered.
+ */
+function syncThemeColor(): void {
+  if (typeof document === "undefined") return;
+  const dark = document.documentElement.classList.contains("dark");
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove());
+  const meta = document.createElement("meta");
+  meta.name = "theme-color";
+  meta.content = dark ? "#12131F" : "#E9E4D3";
+  document.head.appendChild(meta);
 }
 
 export function persistTheme(choice: ThemeChoice): void {

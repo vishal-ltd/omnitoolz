@@ -159,7 +159,7 @@ export default function ScreenRecorderTool() {
         )}
 
         {recording && (
-          <div className="flex flex-wrap items-center gap-4 border-[3px] border-err bg-err-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="flex flex-wrap items-center gap-4 border-[3px] border-err bg-err-soft p-4 shadow-pixel">
             <span className="size-3 animate-blink bg-err" aria-hidden />
             <p className="font-display text-display-xs text-ink uppercase">Recording {formatClock(elapsed)}</p>
             <Button onClick={stop}>
@@ -170,13 +170,13 @@ export default function ScreenRecorderTool() {
         )}
 
         {error && (
-          <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-warn bg-warn-soft p-4 shadow-pixel">
             <p className="font-body text-lg text-ink">{error}</p>
           </div>
         )}
 
         {recordings.length > 0 && (
-          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
             {recordings.map((recordingItem, index) => (
               <li key={recordingItem.url} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <span className="font-display text-display-xs text-ink-soft uppercase">

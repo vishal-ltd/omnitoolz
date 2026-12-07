@@ -84,7 +84,7 @@ export function mergeLineItems(items: PdfTextItem[]): PdfTextItem[] {
         str: current.str + (gap > em * 0.25 ? " " : "") + next.str,
         x: current.x,
         y: current.y,
-        width: next.x + next.width - current.x,
+        width: Math.max(current.x + current.width, next.x + next.width) - current.x,
         fontSize: Math.max(current.fontSize, next.fontSize),
         ascent: Math.max(current.ascent, next.ascent),
         descent: Math.min(current.descent, next.descent),

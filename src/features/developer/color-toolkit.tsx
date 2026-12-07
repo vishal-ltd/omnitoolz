@@ -31,12 +31,12 @@ export default function ColorToolkitTool() {
           <>
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className="size-16 border-[3px] border-edge shadow-[4px_4px_0_0_var(--color-shadow)]"
+                className="size-16 border-[3px] border-edge shadow-pixel"
                 style={{ backgroundColor: hex }}
                 aria-hidden
               />
               <span
-                className="size-16 border-[3px] border-edge shadow-[4px_4px_0_0_var(--color-shadow)]"
+                className="size-16 border-[3px] border-edge shadow-pixel"
                 style={{ backgroundColor: otherHex }}
                 aria-hidden
               />
@@ -62,7 +62,7 @@ export default function ColorToolkitTool() {
 
             {ratio !== null && (
               <div
-                className={`border-[3px] p-4 shadow-[4px_4px_0_0_var(--color-shadow)] ${
+                className={`border-[3px] p-4 shadow-pixel ${
                   wcagGrade(ratio) === "Fail" ? "border-err bg-err-soft" : "border-ok bg-ok-soft"
                 }`}
               >

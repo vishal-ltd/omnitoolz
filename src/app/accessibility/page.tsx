@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function AccessibilityPage() {
   return (
     <article className="max-w-3xl">
-      <h1 className="text-display-lg font-bold tracking-tight text-ink">Accessibility</h1>
-      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-ink-soft">
+      <h1 className="text-display-sm font-bold tracking-tight text-ink break-words sm:text-display-lg">Accessibility</h1>
+      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-soft">
         <p>
           OmniToolz supports keyboard navigation, visible focus indicators, semantic headings, reduced
           motion preferences, and labelled controls throughout the shared interface.
@@ -32,3 +32,4 @@ export default function AccessibilityPage() {
     </article>
   );
 }
+

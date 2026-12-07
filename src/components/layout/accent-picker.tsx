@@ -32,7 +32,7 @@ export function AccentPicker() {
     <div
       role="radiogroup"
       aria-label="Accent color"
-      className="flex items-center gap-1.5 border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+      className="flex items-center gap-1.5 border-[3px] border-edge bg-card p-1 shadow-pixel-sm"
     >
       {ACCENTS.map((option) => {
         const active = accent === option.id;

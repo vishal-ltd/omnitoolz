@@ -8,7 +8,7 @@ import { recordRecentTool } from "./recent-tools";
 
 function WidgetSkeleton() {
   return (
-    <div className="flex h-72 animate-pixel-in flex-col items-center justify-center gap-4 border-[3px] border-edge bg-card shadow-[6px_6px_0_0_var(--color-shadow)]">
+    <div className="flex h-72 animate-pixel-in flex-col items-center justify-center gap-4 border-[3px] border-edge bg-card shadow-pixel-lg">
       <div className="flex gap-2" aria-hidden>
         <span className="size-4 animate-blink border-2 border-edge bg-brand" style={{ animationDelay: "0s" }} />
         <span className="size-4 animate-blink border-2 border-edge bg-gold" style={{ animationDelay: "0.2s" }} />

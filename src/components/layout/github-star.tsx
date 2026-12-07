@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const linkBase =
-  "items-center justify-center gap-2 border-[3px] border-edge font-display text-display-xs uppercase tracking-wide shadow-[3px_3px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color,border-color,color] duration-100 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-shadow)] active:translate-y-0.5 active:shadow-none";
+  "items-center justify-center gap-2 border-[3px] border-edge font-display text-display-xs uppercase tracking-wide shadow-pixel-sm transition-[transform,box-shadow,background-color,border-color,color] duration-100 hover:-translate-y-0.5 hover:shadow-pixel active:translate-y-0.5 active:shadow-none";
 
 /**
  * The one place that knows where the repository lives. Every star affordance
@@ -62,7 +62,7 @@ export function GitHubStarBanner({ className }: { className?: string }) {
   return (
     <aside
       className={cn(
-        "flex flex-col items-center gap-4 border-[3px] border-edge bg-card p-5 shadow-[4px_4px_0_0_var(--color-shadow)] sm:flex-row",
+        "flex flex-col items-center gap-4 border-[3px] border-edge bg-card p-5 shadow-pixel sm:flex-row",
         className,
       )}
     >

@@ -36,7 +36,7 @@ export default function WordCounterTool() {
           role="status"
           aria-live="polite"
           aria-label="Text counts"
-          className="grid grid-cols-2 gap-[3px] border-[3px] border-edge bg-line p-[3px] shadow-[3px_3px_0_0_var(--color-shadow)] sm:grid-cols-3 lg:grid-cols-6"
+          className="grid grid-cols-2 gap-[3px] border-[3px] border-edge bg-line p-[3px] shadow-pixel-sm sm:grid-cols-3 lg:grid-cols-6"
         >
           {cards.map((card) => (
             <div key={card.label} className="bg-canvas px-3 py-3 text-center">
@@ -47,12 +47,12 @@ export default function WordCounterTool() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="border-[3px] border-edge bg-canvas px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-canvas px-4 py-3 shadow-pixel-sm">
             <p className="font-display text-display-xs tracking-wide text-ink-soft uppercase">Reading time</p>
             <p className="mt-1 font-body text-2xl text-ink">{minutesLabel(stats.readingMinutes)}</p>
             <p className="font-body text-sm text-ink-soft">at 200 words per minute</p>
           </div>
-          <div className="border-[3px] border-edge bg-canvas px-4 py-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-canvas px-4 py-3 shadow-pixel-sm">
             <p className="font-display text-display-xs tracking-wide text-ink-soft uppercase">Speaking time</p>
             <p className="mt-1 font-body text-2xl text-ink">{minutesLabel(stats.speakingMinutes)}</p>
             <p className="font-body text-sm text-ink-soft">at 130 words per minute</p>

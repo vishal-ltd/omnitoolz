@@ -21,21 +21,15 @@ const OPTIONS: Array<{ value: ThemeChoice; label: string; icon: ChromeName }> = 
  * right class pre-paint; this component syncs from storage on mount, applies
  * changes immediately, and follows OS changes while in system mode.
  */
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
+export function ThemeToggle() {
   const [theme, setTheme] = useState<ThemeChoice>("system");
 
   useEffect(() => {
     setTheme(readStoredTheme());
   }, []);
 
-  // Follow OS preference changes live while using the system setting.
-  useEffect(() => {
-    if (theme !== "system") return;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyTheme("system");
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, [theme]);
+  // OS preference changes are handled globally by ThemeSync (it is mounted in
+  // the root layout), so this popover does not need its own listener.
 
   function choose(next: ThemeChoice) {
     setTheme(next);
@@ -47,7 +41,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     <div
       role="radiogroup"
       aria-label="Color theme"
-      className="inline-flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+      className="inline-flex items-center gap-1 border-[3px] border-edge bg-card p-1 shadow-pixel-sm"
     >
       {OPTIONS.map(({ value, label, icon }) => {
         const active = theme === value;
@@ -83,16 +77,13 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
             }}
             className={cn(
               "flex min-h-11 items-center gap-1.5 px-2 py-1.5 transition-colors",
-              compact && "px-1.5",
               active
                 ? "bg-brand text-on-brand"
                 : "text-ink-soft hover:bg-brand-soft hover:text-brand",
             )}
           >
             <ChromeIcon name={icon} className="size-4" />
-            {!compact && (
-              <span className="font-display text-display-xs uppercase">{label}</span>
-            )}
+            <span className="font-display text-display-xs uppercase">{label}</span>
           </button>
         );
       })}

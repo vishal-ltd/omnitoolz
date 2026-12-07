@@ -170,7 +170,7 @@ export default function QrScannerTool() {
 
         {cameraOn && (
           <div className="space-y-3">
-            <video ref={videoRef} className="w-full border-[3px] border-edge bg-black shadow-[4px_4px_0_0_var(--color-shadow)]" playsInline muted />
+            <video ref={videoRef} className="w-full border-[3px] border-edge bg-black shadow-pixel" playsInline muted />
             <p className="font-body text-lg text-ink-soft">Hold a QR code in view — it scans automatically.</p>
             <Button variant="secondary" onClick={stopCamera}>
               Stop camera
@@ -184,7 +184,7 @@ export default function QrScannerTool() {
         {error && <p className="border-[3px] border-err bg-err-soft p-3 font-body text-lg text-ink">{error}</p>}
 
         {results.length > 0 && (
-          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
             {results.map((result, index) => (
               <li key={`${result.at}-${index}`} className="px-4 py-3">
                 <p className="flex items-center gap-2 font-display text-display-xs text-ink-soft uppercase">

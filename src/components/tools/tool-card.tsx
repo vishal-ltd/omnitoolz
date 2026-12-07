@@ -14,10 +14,10 @@ export function ToolCard({
   return (
     <Link
       href={tool.route}
-      className="group flex flex-col gap-3 border-[3px] border-edge bg-card p-5 shadow-[4px_4px_0_0_var(--color-shadow)] transition-[transform,box-shadow,background-color] duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-soft/40 hover:shadow-[6px_6px_0_0_var(--color-shadow)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+      className="group flex flex-col gap-3 border-[3px] border-edge bg-card p-5 shadow-pixel transition-[transform,box-shadow,background-color] duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-soft/40 hover:shadow-pixel-lg active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
     >
       <div className="flex items-start justify-between">
-        <IconBox className="size-11 shadow-[3px_3px_0_0_var(--color-shadow)] transition-colors group-hover:bg-brand-softer">
+        <IconBox className="size-11 shadow-pixel-sm transition-colors group-hover:bg-brand-softer">
           <ToolIcon name={tool.icon} className="size-6" />
         </IconBox>
         <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>

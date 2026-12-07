@@ -32,6 +32,10 @@ describe("diffLines", () => {
     const types = ops.map((op) => op.type).join(",");
     expect(types).toContain("remove");
     expect(types).toContain("add");
-    expect(diffStats(ops).unchanged).toBeGreaterThanOrEqual(0);
+    // Reassembling the two sides from the ops must give back the inputs.
+    const oldSide = ops.filter((op) => op.type !== "add").map((op) => op.text).join("\n");
+    const newSide = ops.filter((op) => op.type !== "remove").map((op) => op.text).join("\n");
+    expect(oldSide).toBe("a\nb");
+    expect(newSide).toBe("b\na");
   });
 });

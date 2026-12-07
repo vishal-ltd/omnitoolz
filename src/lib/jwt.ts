@@ -51,7 +51,10 @@ export function decodeJwt(token: string): JwtParts {
   for (const key of numericDateKeys) {
     if (typeof payload[key] === "number") {
       const date = new Date(payload[key] as number * 1000);
-      if (Number.isNaN(date.getTime())) continue;
+      if (Number.isNaN(date.getTime())) {
+        if (key === "exp") problems.push("The exp claim is not a valid date.");
+        continue;
+      }
       if (key === "exp") {
         if (Date.now() > date.getTime()) problems.push(`Expired ${date.toLocaleString()}.`);
         else problems.push(`Valid until ${date.toLocaleString()}.`);

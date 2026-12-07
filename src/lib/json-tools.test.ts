@@ -60,8 +60,8 @@ describe("locateJsonError", () => {
       expect.unreachable();
     } catch (error) {
       const location = locateJsonError(error, '{\n  "a": 1,\n  oops\n}');
-      expect(location.line).toBeGreaterThan(1);
-      expect(location.column).toBeGreaterThan(0);
+      expect(location.line).toBe(3);
+      expect(location.column).toBe(3);
     }
   });
 
@@ -76,7 +76,7 @@ describe("locateJsonError", () => {
     } catch (error) {
       const location = locateJsonError(error, '{"a":1,');
       expect(location.line).toBe(1);
-      expect(location.column).toBeGreaterThan(0);
+      expect(location.column).toBe(8);
     }
   });
 

@@ -9,7 +9,7 @@ import { JobError, JobProgress, OptionsPanel, ToolWidget } from "@/components/to
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Field } from "@/components/ui/form";
+import { Checkbox, FieldGroup } from "@/components/ui/form";
 import { baseName, suffixedName, type ResultFile } from "@/lib/utils";
 import { loadPdf, savePdf, yieldToUi } from "./pdf-core";
 
@@ -115,15 +115,15 @@ export default function CleanPdfTool() {
 
           {queue.files.length > 0 && (
             <OptionsPanel title="What to remove">
-              <Field label="Hidden metadata" hint="Title, author, subject, keywords, creator, producer, dates">
+              <FieldGroup label="Hidden metadata" hint="Title, author, subject, keywords, creator, producer, dates">
                 <Checkbox checked={stripMetadata} onChange={setStripMetadata} label="Strip document metadata" />
-              </Field>
-              <Field label="Comments" hint="Highlights, sticky notes, drawn annotations — links and form fields stay">
+              </FieldGroup>
+              <FieldGroup label="Comments" hint="Highlights, sticky notes, drawn annotations — links and form fields stay">
                 <Checkbox checked={removeAnnotations} onChange={setRemoveAnnotations} label="Delete comments & annotations" />
-              </Field>
-              <Field label="Bookmarks" hint="The sidebar outline">
+              </FieldGroup>
+              <FieldGroup label="Bookmarks" hint="The sidebar outline">
                 <Checkbox checked={removeOutline} onChange={setRemoveOutline} label="Remove bookmark outline" />
-              </Field>
+              </FieldGroup>
             </OptionsPanel>
           )}
 

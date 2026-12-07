@@ -4,12 +4,15 @@ node_modules/
 # build output
 .next/
 out/
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 
 # env
-.env
-.env.local
-.env*.local
+.env*
+!.env.example
+
+# deployment & coverage artifacts
+.vercel/
+coverage/
 
 # logs & test artifacts
 *.log

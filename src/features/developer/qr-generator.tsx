@@ -103,7 +103,7 @@ export default function QrGeneratorTool() {
                 type="color"
                 value={dark}
                 onChange={(event) => setDark(event.target.value)}
-                className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+                className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-pixel-sm"
                 aria-label="Foreground color"
               />
             </Field>
@@ -112,7 +112,7 @@ export default function QrGeneratorTool() {
                 type="color"
                 value={light}
                 onChange={(event) => setLight(event.target.value)}
-                className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-[3px_3px_0_0_var(--color-shadow)]"
+                className="h-11 w-full cursor-pointer border-[3px] border-edge bg-card p-1 shadow-pixel-sm"
                 aria-label="Background color"
               />
             </Field>
@@ -130,7 +130,7 @@ export default function QrGeneratorTool() {
           </div>
 
           {error && (
-            <p className="rounded-xl border border-err/30 bg-err-soft px-4 py-2.5 text-sm text-err" role="alert">
+            <p className="border-[3px] border-err bg-err-soft px-4 py-2.5 font-body text-lg text-ink shadow-pixel-sm" role="alert">
               {error}
             </p>
           )}

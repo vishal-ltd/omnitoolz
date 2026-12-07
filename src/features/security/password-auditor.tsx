@@ -37,7 +37,7 @@ export default function PasswordAuditorTool() {
 
         {active && (
           <>
-            <div className={`border-[3px] p-4 shadow-[4px_4px_0_0_var(--color-shadow)] ${VERDICT_STYLE[audit.verdict]}`}>
+            <div className={`border-[3px] p-4 shadow-pixel ${VERDICT_STYLE[audit.verdict]}`}>
               <p className="font-display text-display-xs uppercase">{audit.verdict}</p>
               <div className="mt-3 h-4 border-[3px] border-edge bg-canvas">
                 <div
@@ -77,7 +77,7 @@ export default function PasswordAuditorTool() {
             )}
 
             {audit.advice.length > 0 && (
-              <ul className="space-y-1 border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+              <ul className="space-y-1 border-[3px] border-edge bg-card p-4 shadow-pixel">
                 {audit.advice.map((tip) => (
                   <li key={tip} className="font-body text-lg text-ink">
                     {tip}

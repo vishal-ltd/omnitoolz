@@ -74,6 +74,7 @@ export function entropyBits(length: number, poolSize: number): number {
 export function generatePassword(options: PasswordOptions): string {
   const pool = buildPool(options);
   if (!pool) throw new Error("Select at least one character set.");
+  if (!Number.isFinite(options.length)) throw new Error("Password length must be a number.");
   const length = Math.round(options.length);
   if (length < 4) throw new Error("Password length must be at least 4.");
 

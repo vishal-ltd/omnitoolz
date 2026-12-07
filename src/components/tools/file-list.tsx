@@ -61,7 +61,7 @@ export function FileList({
   return (
     <div className="space-y-2">
       {files.length > 0 && (
-        <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+        <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
       {files.map((file, index) => {
         const preview = previewUrls.get(file);
         return (
@@ -93,7 +93,7 @@ export function FileList({
                   onClick={() => onMove(index, -1)}
                   className="min-h-6 min-w-6 border-2 border-edge bg-card p-0.5 text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand disabled:opacity-30"
                 >
-                  <ChromeIcon name="arrow-up" className="size-3.5" />
+                  <ChromeIcon name="arrow-up" className="size-4" />
                 </button>
                 <button
                   type="button"
@@ -102,7 +102,7 @@ export function FileList({
                   onClick={() => onMove(index, 1)}
                   className="mt-0.5 min-h-6 min-w-6 border-2 border-edge bg-card p-0.5 text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand disabled:opacity-30"
                 >
-                  <ChromeIcon name="arrow-down" className="size-3.5" />
+                  <ChromeIcon name="arrow-down" className="size-4" />
                 </button>
               </div>
             )}

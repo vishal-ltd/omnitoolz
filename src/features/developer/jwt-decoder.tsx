@@ -47,7 +47,7 @@ export default function JwtDecoderTool() {
         {decoded && (
           <>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="border-[3px] border-edge bg-card p-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+              <div className="border-[3px] border-edge bg-card p-3 shadow-pixel-sm">
                 <p className="font-display text-display-xs text-ink-soft uppercase">Header</p>
                 <ul className="mt-2 space-y-1 font-body text-lg text-ink">
                   {Object.entries(decoded.header).map(([key, value]) => (
@@ -58,7 +58,7 @@ export default function JwtDecoderTool() {
                   ))}
                 </ul>
               </div>
-              <div className="border-[3px] border-edge bg-card p-3 shadow-[3px_3px_0_0_var(--color-shadow)]">
+              <div className="border-[3px] border-edge bg-card p-3 shadow-pixel-sm">
                 <p className="font-display text-display-xs text-ink-soft uppercase">Validity &amp; notes</p>
                 <ul className="mt-2 space-y-1 font-body text-lg text-ink">
                   {decoded.problems.map((problem) => (

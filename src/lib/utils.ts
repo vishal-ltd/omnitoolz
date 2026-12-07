@@ -8,14 +8,18 @@ export function formatBytes(bytes: number, decimals = 1): string {
   if (!Number.isFinite(bytes) || bytes < 0) return "—";
   if (bytes === 0) return "0 B";
   const units = ["B", "KB", "MB", "GB"];
-  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const i = Math.max(0, Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1));
   const value = bytes / 1024 ** i;
-  return `${value.toFixed(i === 0 ? 0 : decimals)} ${units[i]}`;
+  const digits = i === 0 && value >= 1 ? 0 : decimals;
+  return `${value.toFixed(digits)} ${units[i]}`;
 }
 
 export function formatDuration(ms: number): string {
-  if (ms < 1000) return `${Math.max(1, Math.round(ms))} ms`;
-  return `${(ms / 1000).toFixed(1)} s`;
+  if (!Number.isFinite(ms) || ms < 0) return "—";
+  // Round before choosing the unit, so 999.6 ms reads "1.0 s", not "1000 ms".
+  const rounded = Math.round(ms);
+  if (rounded < 1000) return `${rounded} ms`;
+  return `${(rounded / 1000).toFixed(1)} s`;
 }
 
 export function clamp(value: number, min: number, max: number): number {
@@ -167,7 +171,7 @@ export interface TextStats {
  * so an emoji isn't two.
  */
 export function analyzeText(text: string): TextStats {
-  const words = text.match(/[\p{L}\p{N}'’-]+/gu) ?? [];
+  const words = text.match(/[\p{L}\p{N}](?:[\p{L}\p{N}'’-]*[\p{L}\p{N}])?/gu) ?? [];
   const sentences = text.split(/[.!?]+(?:\s|$)/).filter((part) => part.trim().length > 0);
   const paragraphs = text.split(/\n\s*\n/).filter((part) => part.trim().length > 0);
 

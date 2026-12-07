@@ -100,13 +100,13 @@ export default function PasswordGeneratorTool() {
           </fieldset>
 
           {!canGenerate && (
-            <p className="rounded-xl border border-warn/40 bg-warn-soft px-4 py-2.5 text-sm text-warn" role="alert">
+            <p className="border-[3px] border-warn bg-warn-soft px-4 py-2.5 font-body text-lg text-ink shadow-pixel-sm" role="alert">
               Select at least one character set.
             </p>
           )}
 
           {error && (
-            <p className="rounded-xl border border-err/40 bg-err-soft px-4 py-2.5 text-sm text-err" role="alert">
+            <p className="border-[3px] border-err bg-err-soft px-4 py-2.5 font-body text-lg text-ink shadow-pixel-sm" role="alert">
               {error}
             </p>
           )}
@@ -118,7 +118,7 @@ export default function PasswordGeneratorTool() {
         </div>
 
         <div className="space-y-4">
-          <div className="border-[3px] border-edge bg-canvas p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-canvas p-4 shadow-pixel">
             <div className="flex items-baseline justify-between gap-2">
               <p className="font-display text-display-xs text-ink uppercase">Strength estimate</p>
               <p className={cn("font-display text-display-xs", strength === "weak" ? "text-err" : strength === "fair" ? "text-warn" : "text-ok")}>

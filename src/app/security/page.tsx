@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -10,7 +10,7 @@ export default function SecurityPage() {
   return (
     <article className="max-w-3xl">
       <h1 className="text-display-lg font-bold tracking-tight text-ink">Security</h1>
-      <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-ink-soft">
+      <div className="mt-8 space-y-6 text-base leading-relaxed text-ink-soft">
         <p>
           OmniToolz processes user files in the browser. If you discover a security vulnerability in
           the application or its dependencies, please report it privately through GitHub&apos;s security
@@ -20,9 +20,9 @@ export default function SecurityPage() {
           href="https://github.com/vishal-ltd/omnitoolz/security/advisories/new"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex border-[3px] border-edge bg-brand px-4 py-3 font-display text-display-xs text-on-brand shadow-[3px_3px_0_0_var(--color-shadow)]"
+          className="inline-flex border-[3px] border-edge bg-brand px-4 py-3 font-display text-display-xs text-on-brand shadow-pixel-sm"
         >
-          Submit a private report ↗
+          Submit a private report â†—
         </a>
         <section>
           <h2 className="text-display-sm font-semibold text-ink">What to include</h2>
@@ -40,3 +40,4 @@ export default function SecurityPage() {
     </article>
   );
 }
+

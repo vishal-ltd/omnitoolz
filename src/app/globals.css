@@ -167,7 +167,7 @@
   --color-shadow: #07070e;
   --color-brand: #8781ff;
   --color-brand-strong: #a29cff;
-  --color-brand-soft: #292655;
+  --color-brand-soft: #232046;
   --color-brand-softer: #3b3770;
   --color-ok: #45c883;
   --color-ok-soft: #16342a;
@@ -270,7 +270,7 @@
   --color-on-brand: #0a0a0a;
 }
 
-:root {
+:root:not(.dark) {
   color-scheme: light;
 }
 

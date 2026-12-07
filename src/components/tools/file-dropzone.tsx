@@ -97,9 +97,9 @@ export function FileDropZone({
         className={cn(
           "cursor-pointer border-[3px] border-dashed",
           "transition-[transform,box-shadow,background-color,border-color] duration-100",
-          "hover:-translate-y-0.5 hover:border-solid hover:shadow-[4px_4px_0_0_var(--color-shadow)]",
+          "hover:-translate-y-0.5 hover:border-solid hover:shadow-pixel",
           dragging
-            ? "border-brand border-solid bg-brand-soft shadow-[4px_4px_0_0_var(--color-shadow)]"
+            ? "border-brand border-solid bg-brand-soft shadow-pixel"
             : "border-line-strong bg-canvas/60",
           disabled && "pointer-events-none opacity-60",
           compact
@@ -109,7 +109,7 @@ export function FileDropZone({
       >
         <span
           className={cn(
-            "flex shrink-0 items-center justify-center border-[3px] border-edge bg-brand shadow-[3px_3px_0_0_var(--color-shadow)]",
+            "flex shrink-0 items-center justify-center border-[3px] border-edge bg-brand shadow-pixel-sm",
             compact ? "size-9" : "size-12",
           )}
         >

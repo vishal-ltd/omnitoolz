@@ -210,7 +210,7 @@ export default function OrganizePdfTool() {
         <JobProgress state={job} />
       ) : phase === "thumbs" ? (
         <div className="space-y-4">
-          <div className="border-[3px] border-edge bg-card p-4 shadow-[4px_4px_0_0_var(--color-shadow)]">
+          <div className="border-[3px] border-edge bg-card p-4 shadow-pixel">
             <p className="font-display text-display-xs text-ink uppercase">Drawing page thumbnails…</p>
             <div className="mt-3 h-5 border-[3px] border-edge bg-canvas">
               <div
@@ -231,7 +231,7 @@ export default function OrganizePdfTool() {
                 key={thumb.pageNumber}
                 src={thumb.dataUrl}
                 alt=""
-                className="animate-pixel-in border-[3px] border-edge bg-white shadow-[3px_3px_0_0_var(--color-shadow)]"
+                className="animate-pixel-in border-[3px] border-edge bg-white shadow-pixel-sm"
                 style={{ aspectRatio: `1 / ${thumb.aspect}` }}
               />
             ))}
@@ -269,7 +269,7 @@ export default function OrganizePdfTool() {
                   onPointerMove={pointerMove}
                   onPointerUp={pointerEnd}
                   onPointerCancel={pointerEnd}
-                  className={`group relative animate-pixel-in cursor-grab border-[3px] border-edge bg-white shadow-[3px_3px_0_0_var(--color-shadow)] select-none [-webkit-touch-callout:none] active:cursor-grabbing ${
+                  className={`group relative animate-pixel-in cursor-grab border-[3px] border-edge bg-white shadow-pixel-sm select-none [-webkit-touch-callout:none] active:cursor-grabbing ${
                     dragIndex === index ? "z-10 border-brand shadow-[0_0_0_3px_var(--color-brand)]" : ""
                   } ${dragIndex !== null ? "pointer-events-auto" : ""}`}
                   style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}

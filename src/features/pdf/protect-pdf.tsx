@@ -9,7 +9,7 @@ import { JobError, JobProgress, OptionsPanel, ToolWidget } from "@/components/to
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Field, TextInput } from "@/components/ui/form";
+import { Checkbox, Field, FieldGroup, TextInput } from "@/components/ui/form";
 import { bytesToBlob, suffixedName, type ResultFile } from "@/lib/utils";
 import { encryptAndSave, loadPdfForEncryption } from "./pdf-secure";
 
@@ -103,13 +103,13 @@ export default function ProtectPdfTool() {
                   autoComplete="new-password"
                 />
               </Field>
-              <Field label="Reader permissions" hint="Enforced with a separate random owner key — the open password can't lift them" className="sm:col-span-2">
+              <FieldGroup label="Reader permissions" hint="Enforced with a separate random owner key — the open password can't lift them" className="sm:col-span-2">
                 <div className="space-y-1.5">
                   <Checkbox checked={allowPrinting} onChange={setAllowPrinting} label="Allow printing" />
                   <Checkbox checked={allowCopying} onChange={setAllowCopying} label="Allow copying text" />
                   <Checkbox checked={allowModifying} onChange={setAllowModifying} label="Allow modifying the document" />
                 </div>
-              </Field>
+              </FieldGroup>
               {mismatch && (
                 <p className="text-sm text-err sm:col-span-2">The two passwords don&apos;t match.</p>
               )}

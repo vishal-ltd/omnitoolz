@@ -27,15 +27,12 @@ export function Results({ results, elapsedMs, zipBaseName = "omnitoolz", onReset
 
   // Object URLs are created in an effect (not during render) so discarded
   // renders and StrictMode double-invokes can't leak unrevokeable blobs.
-  const [previewUrls, setPreviewUrls] = useState<Map<string, string>>(() => new Map());
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   useEffect(() => {
-    const map = new Map<string, string>();
-    for (const file of results) {
-      if (isImageBlob(file.blob)) map.set(file.name, URL.createObjectURL(file.blob));
-    }
-    setPreviewUrls(map);
+    const urls = results.map((file) => (isImageBlob(file.blob) ? URL.createObjectURL(file.blob) : ""));
+    setPreviewUrls(urls);
     return () => {
-      for (const url of map.values()) URL.revokeObjectURL(url);
+      for (const url of urls) if (url) URL.revokeObjectURL(url);
     };
   }, [results]);
 
@@ -71,7 +68,7 @@ export function Results({ results, elapsedMs, zipBaseName = "omnitoolz", onReset
 
   return (
     <div className="animate-pixel-in space-y-4">
-      <div className="border-[3px] border-ok bg-ok-soft p-4 shadow-[4px_4px_0_0_var(--color-shadow)]" role="status">
+      <div className="border-[3px] border-ok bg-ok-soft p-4 shadow-pixel" role="status">
         <p className="flex items-center gap-2.5 font-display text-display-xs leading-relaxed text-ok uppercase">
           <ChromeIcon name="check" className="size-5 shrink-0" />
           Done — {results.length === 1 ? "file ready" : `${results.length} files ready`}
@@ -88,25 +85,25 @@ export function Results({ results, elapsedMs, zipBaseName = "omnitoolz", onReset
         {note && <p className="mt-1 font-body text-lg font-medium text-ok">{note}</p>}
       </div>
 
-      {results.length === 1 && previewUrls.size === 1 && (
+      {results.length === 1 && previewUrls[0] && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={previewUrls.values().next().value}
+          src={previewUrls[0]}
           alt={`Preview of ${results[0].name}`}
-          className="max-h-72 w-auto border-[3px] border-edge bg-[repeating-conic-gradient(var(--color-line)_0%_25%,var(--color-card)_0%_50%)] bg-[length:16px_16px] object-contain shadow-[4px_4px_0_0_var(--color-shadow)]"
+          className="max-h-72 w-auto border-[3px] border-edge bg-[repeating-conic-gradient(var(--color-line)_0%_25%,var(--color-card)_0%_50%)] bg-[length:16px_16px] object-contain shadow-pixel"
         />
       )}
 
-      <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-[4px_4px_0_0_var(--color-shadow)]">
+      <ul className="divide-y-[3px] divide-line overflow-hidden border-[3px] border-edge bg-card shadow-pixel">
         {results.map((file, index) => (
           <li
-            key={file.name}
+            key={`${file.name}-${index}`}
             className="flex animate-pixel-in items-center gap-3 px-4 py-3"
             style={{ animationDelay: `${Math.min(index, 6) * 50}ms` }}
           >
-            {previewUrls.has(file.name) ? (
+            {previewUrls[index] ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={previewUrls.get(file.name)} alt="" className="size-10 border-[3px] border-edge object-cover" />
+              <img src={previewUrls[index]} alt="" className="size-10 border-[3px] border-edge object-cover" />
             ) : (
               <span className="flex size-10 items-center justify-center border-[3px] border-edge bg-canvas font-display text-display-xs text-ink-soft">
                 {file.name.split(".").pop()?.slice(0, 4).toUpperCase()}
