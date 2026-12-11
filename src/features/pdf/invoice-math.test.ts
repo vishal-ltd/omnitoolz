@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  BUSINESS_DOC_META,
+  BUSINESS_DOC_TYPES,
+  categoryTotals,
+  documentTotals,
   formatMoney,
   invoiceTotals,
   lineTotal,
@@ -69,5 +73,57 @@ describe("invoice-math", () => {
   it("marks non-WinAnsi scripts and emoji instead of throwing", () => {
     expect(toWinAnsi("你好 🙂")).toBe("?? ??");
     expect(toWinAnsi("€ ‘quoted’ – — ™")).toBe("€ ‘quoted’ – — ™");
+  });
+});
+
+describe("business document helpers", () => {
+  it("has metadata for every type with a unique title", () => {
+    expect(BUSINESS_DOC_TYPES).toHaveLength(5);
+    for (const type of BUSINESS_DOC_TYPES) {
+      const meta = BUSINESS_DOC_META[type];
+      expect(meta.title.length).toBeGreaterThan(0);
+      expect(meta.numberLabel.length).toBeGreaterThan(0);
+      expect(meta.fromLabel.length).toBeGreaterThan(0);
+      expect(meta.toLabel.length).toBeGreaterThan(0);
+      expect(meta.itemPlaceholder.length).toBeGreaterThan(0);
+    }
+    const titles = BUSINESS_DOC_TYPES.map((type) => BUSINESS_DOC_META[type].title);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("gives each document type its own labels and extra fields", () => {
+    expect(BUSINESS_DOC_META.receipt.extraLabel).toBe("Payment method");
+    expect(BUSINESS_DOC_META.quote.dateLabel).toBe("Valid until");
+    expect(BUSINESS_DOC_META.bill.extraLabel).toBe("PO number");
+    expect(BUSINESS_DOC_META["packing-slip"].extraMultiline).toBe(true);
+    expect(BUSINESS_DOC_META["expense-report"].itemCategories).toBe(true);
+    expect(BUSINESS_DOC_META.receipt.dateLabel).toBeNull();
+  });
+
+  it("adds the item count to the shared invoice totals", () => {
+    const totals = documentTotals(
+      [
+        { description: "a", quantity: 2, unitPrice: 10 },
+        { description: "b", quantity: 1, unitPrice: 5 },
+      ],
+      10,
+    );
+    expect(totals).toEqual({ subtotal: 25, tax: 2.5, total: 27.5, itemCount: 2 });
+    expect(documentTotals([], 18)).toEqual({ subtotal: 0, tax: 0, total: 0, itemCount: 0 });
+  });
+
+  it("groups expense rows by category, biggest first", () => {
+    expect(
+      categoryTotals([
+        { description: "Taxi", quantity: 1, unitPrice: 20, category: "Travel" },
+        { description: "Lunch", quantity: 1, unitPrice: 12, category: "Meals" },
+        { description: "Train", quantity: 2, unitPrice: 10, category: "Travel" },
+        { description: "Misc", quantity: 1, unitPrice: 1, category: "  " },
+      ]),
+    ).toEqual([
+      { category: "Travel", total: 40 },
+      { category: "Meals", total: 12 },
+      { category: "Uncategorized", total: 1 },
+    ]);
   });
 });

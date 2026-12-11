@@ -5,6 +5,7 @@ import { Mic, Square } from "lucide-react";
 import { FileDropZone } from "@/components/tools/file-dropzone";
 import { FileList } from "@/components/tools/file-list";
 import { useFileQueue } from "@/components/tools/file-queue";
+import { useHandoffFile } from "@/components/tools/use-handoff";
 import { OptionsPanel, ToolWidget } from "@/components/tools/job-ui";
 import { Button } from "@/components/ui/button";
 import { Field, RangeInput } from "@/components/ui/form";
@@ -20,6 +21,7 @@ function clock(totalSeconds: number): string {
 
 export default function AudioTrimmerTool() {
   const queue = useFileQueue({ accept: ["wav", "mp3", "ogg", "webm", "m4a", "aac", "flac"], multiple: false, maxFiles: 1, maxSizeMb: 200 });
+  useHandoffFile(queue, queue.files.length > 0);
   const [audioBuffer, setAudioBuffer] = useState<AudioBuffer | null>(null);
   const [peaks, setPeaks] = useState<Peak[]>([]);
   const [startPct, setStartPct] = useState(0);

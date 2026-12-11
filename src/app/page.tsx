@@ -4,6 +4,8 @@ import { StructuredData } from "@/components/structured-data";
 import { PixelIcon, ToolIcon } from "@/components/icons";
 import { GitHubStarBanner } from "@/components/layout/github-star";
 import { HeroSearch } from "@/components/layout/hero-search";
+import { SmartDropZone } from "@/components/layout/smart-dropzone";
+import { FavoriteTools } from "@/components/tools/favorites";
 import { RecentTools } from "@/components/tools/recent-tools";
 import { IconBox } from "@/components/ui/icon-box";
 import { site } from "@/lib/site";
@@ -84,6 +86,9 @@ export default function HomePage() {
       {/* ── Star on GitHub ───────────────────────────────────────── */}
       <GitHubStarBanner className="mt-10 sm:mt-12" />
 
+      <SmartDropZone />
+
+      <FavoriteTools />
       <RecentTools />
 
       {/* ── Level select ─────────────────────────────────────────── */}

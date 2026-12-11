@@ -8,8 +8,8 @@ processing, no accounts and no tracking.
 **▸ Try it live: [omnitoolz.vercel.app](https://omnitoolz.vercel.app)**
 
 Built with Next.js 15, React 19, TypeScript and Tailwind CSS v4, in a
-16-bit pixel-art UI. 62 tools · 293 unit tests · 82 statically generated
-pages · shared first-load JS ~104 kB.
+16-bit pixel-art UI. 114 tools · 1097 unit tests · 136 statically generated
+pages · shared first-load JS ~105 kB.
 
 ## Quick start
 
@@ -21,9 +21,9 @@ npm run dev        # http://localhost:3000
 Other scripts:
 
 ```bash
-npm run build      # production build (82 static pages)
+npm run build      # production build (136 static pages)
 npm run start      # serve the production build
-npm test           # vitest unit tests (293)
+npm test           # vitest unit tests (1097)
 npm run test:watch # vitest in watch mode
 npm run lint       # eslint (clean)
 npm run test:smoke # every sitemap route + security headers (boots its own server)
@@ -44,12 +44,13 @@ override. There are no other environment variables, no database, no secrets.
 
 | Category | Tools |
 |---|---|
-| PDF (33) | Merge, Split, Rotate, Extract/Reorder/Delete/Organize Pages, PDF ⇄ JPG, JPG to PDF, Add Page Numbers, Protect (AES-256), Unlock, Watermark, Header & Footer, Extract Text, Document Info, Clean (metadata/comments), Flatten Forms, Repair, Crop, Remove Blank Pages, Compare, Extract Images, Read (viewer + hand-off), Invoice Generator, Sign, Camera Scan, Edit, Verify Signature, PowerPoint to PDF, Word to PDF, Excel to PDF, PDF to Word, Compress (qpdf) |
-| Images (9) | Compress (quality or target-size mode), Resize, Crop, JPG ⇄ PNG, WebP Converter, Watermark, HEIC to JPG, Favicon Generator |
-| Text (4) | Word Counter, Case Converter, Diff Checker, Image to Text (OCR) |
-| Developer (10) | JSON Formatter, QR Generator, JWT Decoder, Base64, UUID, Hash, Timestamp, Color Toolkit, Regex Tester, QR Scanner |
-| Security (4) | Password Generator, TOTP Generator, Password Auditor, File Hash Verifier |
-| Media (2) | Screen Recorder, Audio Trimmer |
+| PDF (39) | Merge, Split, Rotate, Extract/Reorder/Delete/Organize Pages, PDF ⇄ JPG, JPG to PDF, Add Page Numbers (Bates/date stamps), Protect (AES-256), Unlock, Watermark, Header & Footer, Extract Text, Document Info (tabs: pages/fonts/attachments/text stats), Clean (metadata/comments), Flatten Forms, Repair, Crop, Remove Blank Pages, Compare, Extract Images, Read (viewer + presentation + hand-off), Invoice Generator, Sign, Camera Scan, Edit, Verify Signature, PowerPoint to PDF, Word to PDF, Excel to PDF, PDF to Word, Compress (qpdf), Resume Builder, Layout Toolkit (N-up, booklet, interleave, duplicate, reverse, margins, resize), Text & Markdown to PDF, Redact, Attachments (add/remove), Business Documents |
+| Images (15) | Compress (quality or target-size mode), Resize, Crop, JPG ⇄ PNG, WebP Converter, Watermark, HEIC to JPG, Favicon Generator, Image Filters (15 effects), Image Transform (rotate/flip/shape/border), Image Inspector (dimensions/palette/EXIF), Image Layout (stitch/grid/split), Social Image Maker (platform presets), Image Compare |
+| Text (10) | Word Counter, Case Converter, Diff Checker, Image to Text (OCR), Text Cleanup, Social Post Checker (incl. thread splitter), Line Tools, Text Workbench (extract/slug/regex escape), Markdown Converter, PII Redactor |
+| Developer (35) | JSON Formatter, QR Generator, JWT Decoder, Base64, UUID, Hash, Timestamp, Color Toolkit, Regex Tester, QR Scanner, CSV & JSON Converter, URL Encoder/Decoder, CSS Gradient Generator, Unit Converter, ZIP Archiver, JSON Toolkit (path/diff/mock data), Encoding Converter, CSS Generators, Network Toolkit (CIDR/URL parser), Color Studio, Markup Formatter, File Inspector (hex view), SVG Toolkit, CSS Style Generators, QR Codes, Barcode Generator, Developer Reference, HTTP Client, Git Toolkit, Key Generator (RSA/ECDSA), Duplicate Finder, Batch Rename, YAML Converter, Code Playground, Code to Image |
+| Security (6) | Password Generator, TOTP Generator, Password Auditor, File Hash Verifier, Encryption Vault (AES-256-GCM), Passphrase Generator |
+| Media (4) | Screen Recorder, Audio Trimmer, Video Frame Capture, Audio Lab (reverse/speed/fade/join) |
+| Utility (5) | Calculator Workbench (percentages, stats, BMI, tip, VAT, loans…), Random Generator (numbers/strings/colors/dice), Date & Time Toolkit (age, differences, working days), Math Toolkit (primes, GCD/LCM, quadratics…), Time Tools (stopwatch/countdown/pomodoro) |
 
 Every tool page carries a privacy note, how-to steps and FAQs — all derived
 from the central registry.
@@ -59,7 +60,8 @@ from the central registry.
 ```text
 src/
 ├── app/                     Next.js App Router
-│   ├── page.tsx             Homepage (hero, ticker, recent tools, level-select)
+│   ├── page.tsx             Homepage (hero, ticker, smart drop zone,
+│   │                        saved/recent tools, level-select)
 │   ├── [category]/          Category listing (SSG from the registry)
 │   │   └── [tool]/          Tool page → ToolShell + lazy tool widget
 │   ├── about|privacy|terms|contact|security|accessibility/   Content pages
@@ -73,7 +75,7 @@ src/
 │   ├── tool-loaders.ts      id → lazy component (code-split per tool)
 │   ├── pdf/                 pdf-lib / pdf.js / qpdf / conversion cores
 │   ├── images/              canvas core + HEIC tool
-│   ├── text|developer|security/  Tool widgets by category
+│   ├── text|developer|security|utility/  Tool widgets by category
 │   └── media/               capture tools
 └── lib/
     ├── tools/registry.ts    THE registry — nav, search, cards, sitemap,
@@ -122,12 +124,14 @@ hook dependency rules.
 
 ## Testing
 
-`npm test` — 293 unit tests covering page-range parsing, split modes,
+`npm test` — 1097 unit tests covering page-range parsing, split modes,
 password generation/auditing, case conversion, JSON tools, search ranking,
 byte formatting, invoice math, page pixel analysis, ICO packing, WAV
 encoding, base32/TOTP (cross-checked against node:crypto), line diff, color
-conversion/WCAG and registry integrity (unique routes, live↔loader pairing,
-content requirements).
+conversion/WCAG, CSV parsing/serialization, unit conversions, text cleanup,
+social post analysis, JSON manipulation, text encodings, IP/CIDR math,
+calculator formulas, pixel filters, image palette extraction and registry
+integrity (unique routes, live↔loader pairing, content requirements).
 
 Manual verification against the production build covers every tool's happy
 path plus error paths (wrong passwords, camera/screen permission denials,

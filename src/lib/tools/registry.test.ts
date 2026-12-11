@@ -117,7 +117,45 @@ describe("registry integrity", () => {
   });
 
   it("paste-only tools advertise no file formats", () => {
-    const pasteOnly = ["json-formatter", "uuid-generator", "password-generator", "timestamp-converter"];
+    const pasteOnly = [
+      "json-formatter",
+      "uuid-generator",
+      "password-generator",
+      "timestamp-converter",
+      "csv-json",
+      "url-encoder",
+      "css-gradient",
+      "unit-converter",
+      "text-cleanup",
+      "social-post-checker",
+      "line-tools",
+      "json-toolkit",
+      "encoding-converter",
+      "css-generators",
+      "network-toolkit",
+      "calculator-workbench",
+      "random-generator",
+      "date-time-toolkit",
+      "color-studio",
+      "text-workbench",
+      "markup-formatter",
+      "math-toolkit",
+      "time-tools",
+      "css-style-generators",
+      "qr-codes",
+      "barcode-generator",
+      "developer-reference",
+      "text-styler",
+      "http-client",
+      "git-toolkit",
+      "key-generator",
+      "passphrase-generator",
+      "pii-redactor",
+      "business-docs",
+      "yaml-tool",
+      "playground",
+      "code-to-image",
+    ];
     for (const id of pasteOnly) {
       const tool = tools.find((candidate) => candidate.id === id);
       expect(tool, id).toBeDefined();

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Send } from "lucide-react";
+import { ChevronLeft, ChevronRight, Presentation, Send, X } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { FileDropZone } from "@/components/tools/file-dropzone";
 import { FileList } from "@/components/tools/file-list";
@@ -50,7 +50,10 @@ export default function ReadPdfTool() {
   const [current, setCurrent] = useState(1);
   const [zoom, setZoom] = useState("1");
   const [target, setTarget] = useState("organize-pdf");
+  const [presenting, setPresenting] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const presentCanvasRef = useRef<HTMLCanvasElement>(null);
+  const presentOverlayRef = useRef<HTMLDivElement>(null);
   const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([]);
   const docRef = useRef<PDFDocumentProxy | null>(null);
   const loadRef = useRef<AbortController | null>(null);
@@ -59,6 +62,11 @@ export default function ReadPdfTool() {
   const zoomRef = useRef(Number(zoom));
   zoomRef.current = Number(zoom);
   const file = queue.files[0];
+
+  const closePresent = useCallback(() => {
+    setPresenting(false);
+    document.getElementById("present-trigger")?.focus();
+  }, []);
 
   // ── Open the document; one live doc per load, destroyed on supersede ──
   useEffect(() => {
@@ -185,6 +193,47 @@ export default function ReadPdfTool() {
     return () => observer.disconnect();
   }, [phase, pageCount]);
 
+  // ── Present mode: paint the current page into the overlay canvas from the
+  // same open document, at a width that fits the screen. ──
+  useEffect(() => {
+    if (!presenting) return;
+    const doc = docRef.current;
+    const canvas = presentCanvasRef.current;
+    if (!doc || !canvas) return;
+    const controller = new AbortController();
+    canvas.width = 0;
+    canvas.height = 0;
+    const width = Math.min(1200, Math.max(320, window.innerWidth - 96));
+    void paintPage(doc, current, canvas, width, controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [presenting, current]);
+
+  // ── Present mode: lock the page behind the overlay, move focus into it and
+  // wire the keyboard controls. ──
+  useEffect(() => {
+    if (!presenting) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    presentOverlayRef.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePresent();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setCurrent((page) => Math.max(1, page - 1));
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setCurrent((page) => Math.min(pageCount, page + 1));
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [presenting, pageCount, closePresent]);
+
   function sendTo(toolId: string) {
     if (!file) return;
     setPendingFile(file);
@@ -199,6 +248,7 @@ export default function ReadPdfTool() {
     paintedRef.current = new Set();
     setCurrent(1);
     setError(null);
+    setPresenting(false);
     setPhase("idle");
   }
 
@@ -241,6 +291,16 @@ export default function ReadPdfTool() {
                 <option value="1">100%</option>
                 <option value="1.5">150%</option>
               </Select>
+              <Button
+                id="present-trigger"
+                variant="secondary"
+                size="sm"
+                disabled={phase !== "reading"}
+                onClick={() => setPresenting(true)}
+              >
+                <Presentation className="size-3.5" aria-hidden />
+                Present
+              </Button>
               <Button variant="secondary" size="sm" onClick={startOver}>
                 Close
               </Button>
@@ -317,6 +377,59 @@ export default function ReadPdfTool() {
               The file carries over — no re-picking needed.
             </p>
           </div>
+        </div>
+      )}
+
+      {presenting && (
+        <div
+          ref={presentOverlayRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Presenting ${file?.name ?? "PDF"} — page ${current} of ${pageCount}`}
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex flex-col gap-3 bg-canvas p-4 focus:outline-none sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-[3px] border-edge bg-card p-3 shadow-pixel">
+            <p className="min-w-0 truncate font-display text-display-xs text-ink uppercase">
+              {file?.name} — page {current} of {pageCount}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={current <= 1}
+                onClick={() => setCurrent((page) => Math.max(1, page - 1))}
+                aria-label="Previous page"
+              >
+                <ChevronLeft className="size-4" aria-hidden />
+                Prev
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={current >= pageCount}
+                onClick={() => setCurrent((page) => Math.min(pageCount, page + 1))}
+                aria-label="Next page"
+              >
+                Next
+                <ChevronRight className="size-4" aria-hidden />
+              </Button>
+              <Button size="sm" onClick={closePresent}>
+                <X className="size-4" aria-hidden />
+                Exit
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden border-[3px] border-edge bg-dither p-3">
+            <canvas
+              ref={presentCanvasRef}
+              aria-label={`Page ${current} preview`}
+              className="block h-auto max-h-full w-auto max-w-full border-[3px] border-edge bg-white shadow-pixel"
+            />
+          </div>
+
+          <p className="text-center text-sm text-ink-soft">Arrow keys turn pages · Esc exits</p>
         </div>
       )}
     </ToolWidget>

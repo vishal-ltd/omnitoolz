@@ -21,6 +21,9 @@ export function HeroSearch() {
         Search {liveTools().length} tools
         <span className="hidden sm:inline"> — “merge pdf”, “resize photo”…</span>
       </span>
+      <kbd className="hidden shrink-0 border-[3px] border-edge bg-canvas px-2 py-1 font-display text-display-xs text-ink-soft uppercase shadow-[2px_2px_0_0_var(--color-shadow)] sm:block">
+        Ctrl K
+      </kbd>
     </button>
   );
 }

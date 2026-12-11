@@ -58,6 +58,14 @@ export const categories: Category[] = [
     description: "Record your screen and capture your camera — media creation that only a browser can do.",
     icon: "video",
   },
+  {
+    id: "utility",
+    slug: "utility-tools",
+    name: "Utility Tools",
+    shortName: "Utility",
+    description: "Everyday calculators and converters that run entirely in your browser.",
+    icon: "wrench",
+  },
 ];
 
 const BROWSER_PRIVACY =
@@ -213,9 +221,9 @@ export const tools: ToolDefinition[] = [
   },
   {
     id: "pdf-to-jpg",
-    name: "PDF to JPG",
+    name: "PDF to Images",
     description:
-      "Convert PDF pages to JPG images at the resolution you choose. Multi-page PDFs come back as a ZIP.",
+      "Convert PDF pages to JPG, PNG or WebP images at the resolution you choose. Multi-page PDFs come back as a ZIP.",
     category: "pdf",
     processingMode: "browser",
     status: "live",
@@ -289,7 +297,7 @@ export const tools: ToolDefinition[] = [
     id: "add-page-numbers",
     name: "Add Page Numbers to PDF",
     description:
-      "Stamp page numbers onto a PDF with control over position, format, starting number and font size.",
+      "Stamp page numbers, Bates numbers or a date onto a PDF with control over position, format, starting number, padding and font size.",
     category: "pdf",
     processingMode: "browser",
     status: "live",
@@ -582,7 +590,7 @@ export const tools: ToolDefinition[] = [
     id: "pdf-information",
     name: "PDF Document Info",
     description:
-      "Inspect a PDF before sharing it — page count and sizes, title, author, creation date, encryption and file size.",
+      "Inspect a PDF before sharing it - overview, per-page sizes, fonts, attachments and text stats, plus title, author, creation date, encryption and file size.",
     category: "pdf",
     processingMode: "browser",
     status: "live",
@@ -759,6 +767,46 @@ export const tools: ToolDefinition[] = [
     relatedToolIds: ["organize-pdf", "remove-blank-pages", "pdf-to-jpg", "merge-pdf"],
   },
   {
+    id: "pdf-layout",
+    name: "PDF Layout Toolkit",
+    description:
+      "N-up, booklet, interleave, duplicate, reverse, margins and resize for PDF pages — print-ready layouts without a printer driver.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["n-up pdf", "pdf booklet", "pdf interleave", "pdf margins", "resize pdf pages", "2 pages per sheet"],
+    icon: "layout-grid",
+    acceptedFormats: ["PDF"],
+    maxFiles: 2,
+    maxFileSizeMb: 100,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop one PDF (two for Interleave) into the drop zone.",
+      "Pick a layout mode and tune its options.",
+      "Click “Apply Layout” and download the result.",
+    ],
+    faqs: [
+      {
+        q: "What is N-up good for?",
+        a: "Printing handouts, saving paper or building contact sheets: 2, 4, 6, 9 or 16 pages are placed on one sheet, centered without distortion.",
+      },
+      {
+        q: "How does Booklet order pages?",
+        a: "It uses saddle-stitch imposition: page 1 sits opposite the last page so sheets fold into a booklet. Side counts are always a multiple of four; missing pages become blanks.",
+      },
+      {
+        q: "Does Interleave need two files?",
+        a: "Yes. It alternates pages from both documents (A1, B1, A2, B2…) and keeps the tail of the longer one.",
+      },
+      {
+        q: "Does layout re-encode page content?",
+        a: "Pages are embedded as vector content and scaled, not rasterized, so text stays sharp. Duplicate, reverse and interleave copy pages untouched.",
+      },
+    ],
+    relatedToolIds: ["organize-pdf", "merge-pdf", "crop-pdf", "extract-pdf-pages"],
+  },
+  {
     id: "remove-blank-pages",
     name: "Remove Blank Pages",
     description:
@@ -870,7 +918,7 @@ export const tools: ToolDefinition[] = [
     id: "read-pdf",
     name: "Read PDF",
     description:
-      "Open and read any PDF right in your browser — then hand it straight to another tool without re-uploading.",
+      "Open and read any PDF right in your browser - present it full-screen page by page, then hand it straight to another tool without re-uploading.",
     category: "pdf",
     processingMode: "browser",
     status: "live",
@@ -2348,6 +2396,1889 @@ export const tools: ToolDefinition[] = [
       },
     ],
     relatedToolIds: ["screen-recorder", "camera-scan-pdf", "qr-scanner", "compress-image"],
+  },
+
+  // ------------------------------------------- Jellykit-parity additions
+  {
+    id: "csv-json",
+    name: "CSV & JSON Converter",
+    description:
+      "Convert CSV tables to JSON and JSON back to CSV, with delimiter and header options — parsed entirely in your browser.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["csv to json", "json to csv", "convert csv", "csv parser", "table converter"],
+    icon: "file-json",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste a CSV table or a JSON document into the input box.",
+      "Choose the direction, the CSV delimiter and whether the first CSV row is a header.",
+      "Convert, then copy the result or swap it back in as the new input.",
+    ],
+    faqs: [
+      {
+        q: "What does the header option change?",
+        a: "With a header, each CSV row becomes a JSON object keyed by the column names. Without it you get arrays of cells.",
+      },
+      {
+        q: "Which delimiters are supported?",
+        a: "Comma, semicolon, tab and pipe. Quoted fields, escaped quotes and line breaks inside cells are handled correctly.",
+      },
+      {
+        q: "Is my data uploaded?",
+        a: "No — parsing and conversion run in this tab with plain JavaScript.",
+      },
+    ],
+    relatedToolIds: ["json-formatter", "url-encoder", "base64-tool", "regex-tester"],
+  },
+  {
+    id: "url-encoder",
+    name: "URL Encoder / Decoder",
+    description:
+      "Percent-encode text for URLs or decode an existing URL, with an option that keeps : / ? # & = intact.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["url encode", "url decode", "percent encoding", "encodeuricomponent", "query string"],
+    icon: "code-2",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick Encode or Decode.",
+      "Paste your text or URL.",
+      "Copy the result; turn on “Keep URL structure” to leave : / ? # & = untouched while encoding.",
+    ],
+    faqs: [
+      {
+        q: "Encode vs. keep structure?",
+        a: "encodeURIComponent escapes everything, including / and ?. “Keep URL structure” uses encodeURI so the URL stays usable.",
+      },
+      {
+        q: "Why did decoding fail?",
+        a: "A lone % or a broken %XX sequence is invalid. Fix or escape it and try again.",
+      },
+      {
+        q: "Does + become a space?",
+        a: "No. + is only a space in form encoding; this tool decodes percent escapes.",
+      },
+    ],
+    relatedToolIds: ["base64-tool", "csv-json", "json-formatter", "regex-tester"],
+  },
+  {
+    id: "css-gradient",
+    name: "CSS Gradient Generator",
+    description:
+      "Design linear or radial CSS gradients with live preview, angle control and ready-to-paste CSS.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["css gradient", "linear gradient", "radial gradient", "background gradient", "css generator"],
+    icon: "palette",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick linear or radial and set the colors (an optional middle stop adds depth).",
+      "Drag the angle slider for linear gradients and watch the preview update live.",
+      "Copy the generated background-image CSS into your stylesheet.",
+    ],
+    faqs: [
+      {
+        q: "Can I use more than three colors?",
+        a: "This generator exposes three stops (from, middle, to) and the middle one can be disabled. Paste the CSS and add more stops by hand if you need them.",
+      },
+      {
+        q: "What does the angle mean?",
+        a: "0deg points up, 90deg right, 180deg down — the same convention as the CSS spec.",
+      },
+      {
+        q: "Will the output work in older browsers?",
+        a: "Yes, gradients are universally supported; only the color syntax is modern.",
+      },
+    ],
+    relatedToolIds: ["color-toolkit", "favicon-generator", "json-formatter", "qr-code-generator"],
+  },
+  {
+    id: "unit-converter",
+    name: "Unit Converter",
+    description:
+      "Convert length, mass, temperature, data size, time and area instantly — no math needed.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["unit converter", "length converter", "weight converter", "temperature converter", "data size converter"],
+    icon: "scale",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Choose a category such as length or temperature.",
+      "Enter the value and pick the from and to units.",
+      "Read the result, swap the units or copy it.",
+    ],
+    faqs: [
+      {
+        q: "How precise is it?",
+        a: "Conversions use exact definitions (1 in = 25.4 mm, 1 lb = 0.45359237 kg) and show up to 8 decimals.",
+      },
+      {
+        q: "What is the difference between MB and MiB?",
+        a: "MB is decimal (1,000,000 bytes); MiB is binary (1,048,576 bytes). Both are in the Data size list.",
+      },
+      {
+        q: "Is anything sent to a server?",
+        a: "No, the conversion tables run locally in this tab.",
+      },
+    ],
+    relatedToolIds: ["timestamp-converter", "color-toolkit", "hash-generator", "csv-json"],
+  },
+  {
+    id: "zip-archiver",
+    name: "ZIP Archiver",
+    description:
+      "Create a ZIP from any files or extract an existing archive back into individual files — locally, with a memory budget.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["zip files", "create zip", "extract zip", "unzip", "compress files"],
+    icon: "layers",
+    acceptedFormats: ["ZIP"],
+    maxFiles: 50,
+    maxFileSizeMb: 200,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Choose Create ZIP, add up to 50 files and pick a compression level.",
+      "Or choose Extract ZIP and drop a single .zip archive.",
+      "Download the archive, or each extracted file (or all of them as a batch).",
+    ],
+    faqs: [
+      {
+        q: "Which archive formats can be extracted?",
+        a: "ZIP only. RAR, 7z and tar are not supported.",
+      },
+      {
+        q: "Are my files uploaded?",
+        a: "No. Reading, deflating and inflating all happen in this tab using fflate.",
+      },
+      {
+        q: "Why is there a file cap?",
+        a: "Extraction is capped at 300 files and a bounded expanded size so a crafted archive can't exhaust the tab's memory.",
+      },
+    ],
+    relatedToolIds: ["compress-image", "compress-pdf", "file-hash-verifier", "favicon-generator"],
+  },
+  {
+    id: "text-cleanup",
+    name: "Text Cleanup",
+    description:
+      "Trim lines, collapse spaces, drop blank lines, join paragraphs and normalize smart punctuation in one pass.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["clean text", "remove extra spaces", "trim lines", "strip formatting", "text cleaner"],
+    icon: "eraser",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste the messy text.",
+      "Toggle the cleanups you want — extra spaces, blank lines, smart quotes, invisible characters…",
+      "Copy the cleaned result.",
+    ],
+    faqs: [
+      {
+        q: "Does it remove line breaks?",
+        a: "Only if you enable “Join lines into one paragraph”; otherwise each line is kept (and optionally trimmed).",
+      },
+      {
+        q: "What are invisible characters?",
+        a: "Zero-width spaces, soft hyphens and byte-order marks that sneak in when copying from the web or PDFs.",
+      },
+      {
+        q: "Can I undo a cleanup?",
+        a: "The input stays untouched in the top box, so just toggle the option off.",
+      },
+    ],
+    relatedToolIds: ["word-counter", "text-case-converter", "diff-checker", "social-post-checker"],
+  },
+  {
+    id: "social-post-checker",
+    name: "Social Post Checker",
+    description:
+      "See your post's length against X, LinkedIn, Instagram, TikTok and more, organize its hashtags, and split long posts into a numbered thread.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["character counter", "tweet length", "hashtag counter", "social media limit", "post checker"],
+    icon: "type",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Type or paste your post.",
+      "Check the remaining characters per platform and the hashtag list.",
+      "Copy the deduplicated hashtags and trim the post where it's over the limit.",
+    ],
+    faqs: [
+      {
+        q: "Are the limits exact?",
+        a: "They reflect common limits and can change; counts are code points, and X counts some emoji as two.",
+      },
+      { q: "Does it check images?", a: "No, it checks post text only." },
+      {
+        q: "How are hashtags counted?",
+        a: "Case-insensitively: #AI and #ai count as one tag, keeping the first spelling.",
+      },
+    ],
+    relatedToolIds: ["word-counter", "text-cleanup", "text-case-converter", "qr-code-generator"],
+  },
+  {
+    id: "resume-builder",
+    name: "Resume Builder",
+    description:
+      "Fill in your details and download a clean, paginated A4 resume PDF — generated locally, no sign-up.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["resume builder", "cv maker", "resume pdf", "cv template", "resume generator"],
+    icon: "pen-tool",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "file",
+    privacyNote:
+      "Your details are used only to draw the PDF in this tab. Nothing is uploaded, stored or sent anywhere.",
+    howTo: [
+      "Add your name, contact details and a short summary.",
+      "Fill in experience and education rows (achievements become bullet points).",
+      "Generate the PDF and download it.",
+    ],
+    faqs: [
+      {
+        q: "What layout do I get?",
+        a: "A single-column A4 resume with header, summary, experience, education and skills sections; it adds pages automatically when content overflows.",
+      },
+      {
+        q: "Can I use non-English text?",
+        a: "The built-in fonts cover Latin scripts (WinAnsi). Other scripts are sanitized rather than drawn as garbled glyphs.",
+      },
+      {
+        q: "Where is my resume stored?",
+        a: "Nowhere. The PDF is built in memory and offered as a download.",
+      },
+    ],
+    relatedToolIds: ["invoice-generator", "pdf-to-word", "word-to-pdf", "merge-pdf"],
+  },
+  {
+    id: "video-frame-capture",
+    name: "Video Frame Capture",
+    description:
+      "Scrub a local video and save any frame as a lossless PNG thumbnail or still, with a quick info panel for duration, resolution and estimated frames.",
+    category: "media",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["video frame", "extract frame", "video screenshot", "thumbnail from video", "save video frame"],
+    icon: "video",
+    acceptedFormats: ["MP4", "WEBM", "MOV", "M4V", "OGV"],
+    maxFiles: 1,
+    maxFileSizeMb: 300,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop a video file (or pick one).",
+      "Play or scrub to the moment you want.",
+      "Capture the frame and save it as PNG.",
+    ],
+    faqs: [
+      {
+        q: "Which formats work?",
+        a: "Whatever your browser can decode — usually MP4 (H.264), WebM, MOV, M4V and OGV.",
+      },
+      {
+        q: "Is the frame quality reduced?",
+        a: "No, the frame is drawn at the video's native resolution and saved as a lossless PNG.",
+      },
+      {
+        q: "Is my video uploaded?",
+        a: "No, it is played and captured entirely in this tab.",
+      },
+    ],
+    relatedToolIds: ["screen-recorder", "audio-trimmer", "camera-scan-pdf", "image-to-text"],
+  },
+  {
+    id: "image-filters",
+    name: "Image Filters",
+    description:
+      "Fifteen photo effects in one tool — grayscale, sepia, blur, sharpen, emboss, edge detection, halftone, duotone, grain and more, with a live preview.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["image filter", "photo effect", "grayscale", "sepia", "blur image", "sharpen", "emboss", "edge detection", "halftone", "duotone", "posterize", "vignette", "film grain", "hue shift", "pixelate"],
+    icon: "palette",
+    acceptedFormats: ["JPG", "PNG", "WebP", "BMP"],
+    maxFiles: 1,
+    maxFileSizeMb: 30,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop an image (JPG, PNG, WebP or BMP).",
+      "Pick an effect and tune its slider, colors or cutoff while the preview updates.",
+      "Apply the filter and download the full-resolution result.",
+    ],
+    faqs: [
+      {
+        q: "Which effects are included?",
+        a: "Grayscale, sepia, invert, blur, sharpen, emboss, edge detection, threshold, posterize, duotone, halftone, vignette, film grain, hue shift and pixelate.",
+      },
+      {
+        q: "Is the preview the same as the download?",
+        a: "The preview runs the exact same filter code on a downscaled copy; the download runs it at full resolution.",
+      },
+      {
+        q: "Is my photo uploaded?",
+        a: "No. Decoding, filtering and encoding all happen in this tab.",
+      },
+    ],
+    relatedToolIds: ["compress-image", "image-transform", "crop-image", "watermark-image"],
+  },
+  {
+    id: "image-transform",
+    name: "Image Transform",
+    description:
+      "Rotate, flip, round the corners or circle-crop an image and add a border — export as transparent PNG.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["rotate image", "flip image", "rounded corners", "circle crop", "image border", "mirror image"],
+    icon: "maximize-2",
+    acceptedFormats: ["JPG", "PNG", "WebP", "BMP"],
+    maxFiles: 1,
+    maxFileSizeMb: 30,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop an image.",
+      "Choose a rotation, flips, a shape (rounded or circle) and an optional border.",
+      "Transform and download the PNG.",
+    ],
+    faqs: [
+      {
+        q: "Why is the output PNG?",
+        a: "PNG keeps the transparency that circle and rounded-corner crops create; JPG would fill the corners with a solid color.",
+      },
+      {
+        q: "Do flips happen before or after rotation?",
+        a: "Rotation is applied first, then the horizontal/vertical flips, exactly as shown in the preview.",
+      },
+      {
+        q: "Does the border grow the canvas?",
+        a: "No, the border is stroked inside the shape so the output keeps the image's dimensions.",
+      },
+    ],
+    relatedToolIds: ["image-filters", "crop-image", "resize-image", "favicon-generator"],
+  },
+  {
+    id: "line-tools",
+    name: "Line Tools",
+    description:
+      "Sort, shuffle, reverse, dedupe, number or trim lines of text in one pass — a small text workbench.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["sort lines", "shuffle lines", "reverse lines", "remove duplicate lines", "remove empty lines", "number lines", "trim whitespace"],
+    icon: "type",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste your lines into the input box.",
+      "Choose an order (sort, shuffle, reverse) and any cleanups: dedupe, empty lines, trimming, numbering.",
+      "Copy the result.",
+    ],
+    faqs: [
+      {
+        q: "In which order are operations applied?",
+        a: "Trim → remove empty lines → dedupe → sort/shuffle/reverse → numbering.",
+      },
+      {
+        q: "Is the shuffle random each time?",
+        a: "It reshuffles whenever the input or options change; toggle an option to roll again.",
+      },
+      {
+        q: "Is there a line limit?",
+        a: "No hard limit beyond what your browser can hold in memory.",
+      },
+    ],
+    relatedToolIds: ["text-cleanup", "word-counter", "diff-checker", "text-case-converter"],
+  },
+  {
+    id: "json-toolkit",
+    name: "JSON Toolkit",
+    description:
+      "Sort keys, flatten and unflatten, escape strings, extract a path or turn a JSON sample into TypeScript interfaces.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["json sort keys", "flatten json", "json to typescript", "json path", "json escape"],
+    icon: "file-json",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste JSON (or plain text for escape/unescape) into the input.",
+      "Pick an operation: sort keys, flatten, unflatten, escape, unescape, TypeScript or extract path.",
+      "Run it and copy the result.",
+    ],
+    faqs: [
+      {
+        q: "What does flatten do?",
+        a: "It turns nested objects and arrays into a single-level object with dot paths like user.roles.0.",
+      },
+      {
+        q: "How does the TypeScript output work?",
+        a: "It infers interfaces from the sample value. Arrays of objects become element interfaces; null and unknown shapes become null or unknown.",
+      },
+      {
+        q: "Which path syntax does extract support?",
+        a: "Both a.b[0].c and a.b.0.c work.",
+      },
+    ],
+    relatedToolIds: ["json-formatter", "csv-json", "jwt-decoder", "regex-tester"],
+  },
+  {
+    id: "encoding-converter",
+    name: "Encoding Converter",
+    description:
+      "Translate text to and from Base32, hex, binary, octal, ASCII codes, Unicode escapes, HTML entities, Morse and ROT13.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["base32", "hex encoder", "binary converter", "unicode escape", "html entities", "morse code", "rot13", "ascii codes"],
+    icon: "binary",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick an encoding (hex, binary, Morse…) and Encode or Decode.",
+      "Paste the text or encoded value.",
+      "Copy the live result.",
+    ],
+    faqs: [
+      {
+        q: "Which encodings are supported?",
+        a: "Base32, hexadecimal, binary, octal, decimal ASCII codes, Unicode escapes, HTML entities, Morse code and ROT13.",
+      },
+      {
+        q: "Why did decoding fail?",
+        a: "The input contains characters that aren't valid for that encoding (for example a non-hex digit or an out-of-range ASCII code).",
+      },
+      {
+        q: "Is text UTF-8 aware?",
+        a: "Yes, text is converted through UTF-8 bytes, so accents and emoji survive the round trip.",
+      },
+    ],
+    relatedToolIds: ["base64-tool", "text-case-converter", "hash-generator", "json-formatter"],
+  },
+  {
+    id: "css-generators",
+    name: "CSS Generators",
+    description:
+      "Build box and text shadows, border radii, fluid clamp() sizes, px↔rem values and aspect ratios with live preview.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["box shadow generator", "text shadow", "border radius", "clamp generator", "px to rem", "aspect ratio"],
+    icon: "layout-grid",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Choose a generator: shadow, text shadow, radius, clamp, px↔rem or aspect ratio.",
+      "Drag the controls and watch the preview.",
+      "Copy the generated CSS.",
+    ],
+    faqs: [
+      {
+        q: "What is clamp() good for?",
+        a: "Fluid type and spacing: the value is bounded between a minimum and maximum but scales with the viewport in between.",
+      },
+      {
+        q: "What aspect ratio will it output?",
+        a: "The reduced fraction, e.g. 1920×1080 becomes aspect-ratio: 16 / 9.",
+      },
+      {
+        q: "Does it work offline?",
+        a: "Yes, the generators are pure math in this tab.",
+      },
+    ],
+    relatedToolIds: ["css-gradient", "color-toolkit", "favicon-generator", "json-formatter"],
+  },
+  {
+    id: "network-toolkit",
+    name: "Network Toolkit",
+    description:
+      "Inspect CIDR blocks, convert IPv4 addresses and split subnets without reaching for a terminal.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["cidr calculator", "subnet calculator", "ipv4 converter", "ip to integer", "network address", "netmask"],
+    icon: "code-2",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Enter an IPv4 address, with a /prefix if you like.",
+      "Pick CIDR info, IP converter or split subnet.",
+      "Copy the result.",
+    ],
+    faqs: [
+      {
+        q: "How are usable hosts counted?",
+        a: "Total addresses minus network and broadcast, except /31 (2 hosts) and /32 (1 address).",
+      },
+      {
+        q: "How many subnets can I split into?",
+        a: "Up to 256 at a time, with a new prefix between the current one and /32.",
+      },
+      {
+        q: "Is IPv6 supported?",
+        a: "Not yet — this toolkit is IPv4 only.",
+      },
+    ],
+    relatedToolIds: ["hash-generator", "regex-tester", "timestamp-converter", "json-formatter"],
+  },
+  {
+    id: "image-inspector",
+    name: "Image Inspector",
+    description:
+      "See an image's exact dimensions, aspect ratio, file facts, transparency, average color and dominant palette.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["image dimensions", "image palette", "color extractor", "average color", "image metadata", "aspect ratio"],
+    icon: "info",
+    acceptedFormats: ["JPG", "PNG", "WebP", "BMP", "GIF"],
+    maxFiles: 1,
+    maxFileSizeMb: 50,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop an image (JPG, PNG, WebP, BMP or GIF).",
+      "Read the exact dimensions, file facts and transparency.",
+      "Use the dominant palette and average color for design work.",
+    ],
+    faqs: [
+      {
+        q: "Why don't the palette numbers match every pixel?",
+        a: "Palette and transparency are sampled from a version scaled to at most 1200px so huge photos stay fast and memory-safe; dimensions are exact.",
+      },
+      {
+        q: "Does it remove metadata?",
+        a: "No, it only reads what the browser exposes. The image is never uploaded or modified.",
+      },
+      {
+        q: "What does GIF report?",
+        a: "The first frame's dimensions and a sampled palette across the decoded frame.",
+      },
+    ],
+    relatedToolIds: ["image-filters", "compress-image", "color-toolkit", "favicon-generator"],
+  },
+  {
+    id: "calculator-workbench",
+    name: "Calculator Workbench",
+    description:
+      "Percentages, statistics, BMI, tips, discounts, VAT, compound interest, loan payments, unit price, profit margin, markup, break-even and ROAS in one place.",
+    category: "utility",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["percentage calculator", "average calculator", "bmi calculator", "tip calculator", "vat calculator", "compound interest", "loan calculator", "unit price"],
+    icon: "scale",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a calculator from the list.",
+      "Type your numbers.",
+      "Read the live result.",
+    ],
+    faqs: [
+      {
+        q: "Which calculators are included?",
+        a: "Percentage of a value, percentage change, average and standard deviation, BMI, tip, discount, VAT, compound interest, loan payments and unit price.",
+      },
+      {
+        q: "Is my data stored?",
+        a: "No. The numbers stay in this tab and are gone when you close it.",
+      },
+      {
+        q: "Are the financial results exact?",
+        a: "They are standard formulas with floating-point math; they are estimates, not financial advice.",
+      },
+    ],
+    relatedToolIds: ["unit-converter", "json-formatter", "text-cleanup", "timestamp-converter"],
+  },
+  {
+    id: "random-generator",
+    name: "Random Generator",
+    description:
+      "Roll numbers, strings, colors, dice or a pick from a list with cryptographically strong randomness.",
+    category: "utility",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["random number", "random string", "random color", "dice roller", "random picker"],
+    icon: "hash",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: number, string, color, pick from a list or dice.",
+      "Set the range, length or options.",
+      "Generate again until you like the result, then copy it.",
+    ],
+    faqs: [
+      {
+        q: "Is the randomness secure?",
+        a: "The browser UI draws from crypto.getRandomValues, the same source used for passwords.",
+      },
+      {
+        q: "Can I reproduce a result?",
+        a: "No — each generate uses fresh entropy. The pure core accepts an injectable source, which is how the tests stay deterministic.",
+      },
+      {
+        q: "Is anything sent to a server?",
+        a: "No, every value is generated in this tab.",
+      },
+    ],
+    relatedToolIds: ["password-generator", "uuid-generator", "calculator-workbench", "color-toolkit"],
+  },
+  {
+    id: "date-time-toolkit",
+    name: "Date & Time Toolkit",
+    description:
+      "Calculate age, the difference between dates, add or subtract days and count working days.",
+    category: "utility",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["age calculator", "date difference", "add days", "working days", "date calculator", "leap year"],
+    icon: "clock",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: age, date difference, add/subtract days or working days.",
+      "Choose the dates (and the day count when adding).",
+      "Read the result cards.",
+    ],
+    faqs: [
+      {
+        q: "How are dates handled?",
+        a: "As date-only values in UTC, so results don't shift by timezone or daylight saving.",
+      },
+      {
+        q: "Are weekends included in working days?",
+        a: "No, working days counts Monday to Friday: start-inclusive, end-exclusive.",
+      },
+      {
+        q: "Is the age exact?",
+        a: "Yes: calendar years, months and days, plus total days.",
+      },
+    ],
+    relatedToolIds: ["timestamp-converter", "calculator-workbench", "random-generator", "unit-converter"],
+  },
+  {
+    id: "image-layout",
+    name: "Image Layout",
+    description:
+      "Stitch images vertically or horizontally, build a contact-sheet grid, or split one image into cells — all on canvas.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["stitch images", "combine images", "contact sheet", "image grid", "split image", "screenshot stitch"],
+    icon: "layout-grid",
+    acceptedFormats: ["JPG", "PNG", "WebP"],
+    maxFiles: 20,
+    maxFileSizeMb: 30,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop one or more images.",
+      "Pick Stitch (vertical/horizontal), Grid or Split and tune the gaps and colors.",
+      "Preview the result, then process and download the PNG(s).",
+    ],
+    faqs: [
+      {
+        q: "What is the Grid mode for?",
+        a: "A contact sheet: every image in a column-aligned grid, handy for overviews and mood boards.",
+      },
+      {
+        q: "How does Split name its outputs?",
+        a: "One PNG per cell, named like photo-r1-c1.png, batched in the results panel.",
+      },
+      {
+        q: "Is anything uploaded?",
+        a: "No, all composition happens on a canvas in this tab.",
+      },
+    ],
+    relatedToolIds: ["image-filters", "image-transform", "image-inspector", "merge-pdf"],
+  },
+  {
+    id: "color-studio",
+    name: "Color Studio",
+    description:
+      "Check WCAG contrast, build harmonious palettes and simulate color blindness on any color.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["contrast checker", "wcag", "color palette generator", "color blindness simulator", "accessible colors"],
+    icon: "palette",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: contrast, palette or color blindness.",
+      "Choose the colors (or a base color and scheme).",
+      "Copy the ratio, grade, palette hex values or simulated color.",
+    ],
+    faqs: [
+      {
+        q: "What do the WCAG grades mean?",
+        a: "AA needs 4.5:1 for normal text (3:1 for large), AAA needs 7:1 (4.5:1 large). The badges follow those thresholds.",
+      },
+      {
+        q: "How accurate is the color-blindness simulation?",
+        a: "It projects colors through standard LMS cone matrices for protanopia, deuteranopia and tritanopia, plus a luminance grayscale for achromatopsia. It is an approximation, not a medical diagnosis.",
+      },
+      {
+        q: "Are palettes random?",
+        a: "No, they are derived from your base color by hue rotation and a lightness ramp, so the same input always gives the same palette.",
+      },
+    ],
+    relatedToolIds: ["color-toolkit", "css-generators", "css-gradient", "image-inspector"],
+  },
+  {
+    id: "text-workbench",
+    name: "Text Workbench",
+    description:
+      "Extract emails, URLs, numbers and hashtags, run find & replace, spot duplicates and analyze any text.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["extract emails", "extract urls", "find and replace", "duplicate words", "text analyzer", "regex replace"],
+    icon: "scan-text",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: extract, find & replace, duplicates or analyze.",
+      "Paste the text and adjust the options.",
+      "Copy the matches, the replaced text or the stats.",
+    ],
+    faqs: [
+      {
+        q: "What can it extract?",
+        a: "Emails, URLs, numbers, phone numbers, hashtags, mentions and dates.",
+      },
+      {
+        q: "Does find & replace support regex?",
+        a: "Yes, with an optional case-sensitive toggle. An invalid pattern shows a friendly error instead of breaking.",
+      },
+      {
+        q: "Is my text stored?",
+        a: "No, it stays in the tab and is never sent anywhere.",
+      },
+    ],
+    relatedToolIds: ["text-cleanup", "line-tools", "word-counter", "regex-tester"],
+  },
+  {
+    id: "markup-formatter",
+    name: "Markup Formatter",
+    description:
+      "Format or minify SQL, XML, HTML and CSS with a dependency-free, string-aware formatter.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["sql formatter", "xml formatter", "html formatter", "css formatter", "minify css", "minify sql"],
+    icon: "braces",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick SQL, XML, HTML or CSS.",
+      "Paste your markup.",
+      "Hit Format or Minify, then copy the result.",
+    ],
+    faqs: [
+      {
+        q: "Does it understand quoted strings?",
+        a: "Yes: keywords, braces and semicolons inside strings, identifiers and comments are left untouched.",
+      },
+      {
+        q: "Why does XML formatting fail?",
+        a: "XML is strict; unbalanced tags are reported instead of guessing. HTML is formatted leniently.",
+      },
+      {
+        q: "Is my code uploaded?",
+        a: "No, everything is parsed in this tab.",
+      },
+    ],
+    relatedToolIds: ["json-formatter", "json-toolkit", "css-generators", "regex-tester"],
+  },
+  {
+    id: "social-image-maker",
+    name: "Social Image Maker",
+    description:
+      "Turn a title and subtitle into ready-sized Instagram, X, LinkedIn, YouTube or Open Graph images - platform presets, gradients and text layout.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["og image maker", "instagram post image", "youtube thumbnail", "social media image", "linkedin post image", "x post image"],
+    icon: "image-plus",
+    acceptedFormats: ["JPG", "PNG", "WebP"],
+    maxFiles: 1,
+    maxFileSizeMb: 30,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a platform preset (it sets the exact pixel size).",
+      "Type a title and subtitle, choose colors, a gradient or a background image.",
+      "Watch the preview update, then download the PNG.",
+    ],
+    faqs: [
+      {
+        q: "Which sizes are included?",
+        a: "Instagram post and story, X post, LinkedIn post, YouTube thumbnail and Open Graph 1200×630.",
+      },
+      {
+        q: "Can I use my own background?",
+        a: "Yes, drop a JPG/PNG/WebP; it is drawn cover-style behind the text (with an optional overlay).",
+      },
+      {
+        q: "Is the export the same as the preview?",
+        a: "Yes: the preview scales the exact same drawing routine used for the full-resolution PNG.",
+      },
+    ],
+    relatedToolIds: ["favicon-generator", "image-layout", "image-transform", "qr-code-generator"],
+  },
+  {
+    id: "math-toolkit",
+    name: "Math Toolkit",
+    description:
+      "Primes and factorization, GCD/LCM, factorials, quadratic equations, ratios, percent difference, logs and number-to-words.",
+    category: "utility",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["prime checker", "prime factorization", "gcd lcm", "factorial calculator", "quadratic solver", "ratio calculator", "percent difference", "number to words"],
+    icon: "scale",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode from the list.",
+      "Type the numbers.",
+      "Read the live result.",
+    ],
+    faqs: [
+      {
+        q: "How big can the numbers be?",
+        a: "Factorials are exact BigInts up to 1000!, number-to-words covers 0 to 999,999,999, and primes are reliable for the safe integer range.",
+      },
+      {
+        q: "Why does the quadratic solver show no roots?",
+        a: "When the discriminant is negative there are no real roots; it shows the discriminant so you can see why.",
+      },
+      {
+        q: "Is anything sent to a server?",
+        a: "No, all math runs in this tab.",
+      },
+    ],
+    relatedToolIds: ["calculator-workbench", "unit-converter", "random-generator", "timestamp-converter"],
+  },
+  {
+    id: "file-inspector",
+    name: "File Inspector",
+    description:
+      "Drop up to 50 files to see their kinds, sizes, modified dates and SHA-256 hashes — with duplicate files grouped automatically.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["file info", "file type detector", "sha256", "duplicate files", "file size analyzer", "checksum"],
+    icon: "fingerprint",
+    acceptedFormats: ["Any file"],
+    maxFiles: 50,
+    maxFileSizeMb: 500,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop a batch of files (any type).",
+      "Press Inspect files to compute their SHA-256 hashes.",
+      "Read the table: kinds, sizes, dates, hashes and duplicate groups.",
+    ],
+    faqs: [
+      {
+        q: "How are duplicates detected?",
+        a: "Files are grouped by SHA-256 hash plus size, so only byte-identical files group together.",
+      },
+      {
+        q: "Are my files uploaded?",
+        a: "No, they are read in this tab and hashed with the browser's own crypto API.",
+      },
+      {
+        q: "Is there a size limit?",
+        a: "500 MB per file, and the shared queue caps the batch at 500 MB in memory.",
+      },
+    ],
+    relatedToolIds: ["file-hash-verifier", "hash-generator", "zip-archiver", "image-inspector"],
+  },
+  {
+    id: "time-tools",
+    name: "Time Tools",
+    description:
+      "A stopwatch with laps, a countdown timer with a beep, a pomodoro cycle tracker and a live world clock - all in one tab.",
+    category: "utility",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["stopwatch", "countdown timer", "pomodoro", "lap timer", "focus timer"],
+    icon: "clock",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick stopwatch, countdown or pomodoro.",
+      "Start the clock (laps and pause work in stopwatch mode).",
+      "Reset when you're done — nothing is stored.",
+    ],
+    faqs: [
+      {
+        q: "Does it keep running if I switch modes?",
+        a: "Each timer keeps its own state while this page stays open, so switching modes preserves them.",
+      },
+      {
+        q: "Why is there no sound on the countdown?",
+        a: "The beep uses WebAudio and browsers only allow it after a click, so it plays only if you started the timer yourself and your volume is up.",
+      },
+      {
+        q: "Is my timing data saved?",
+        a: "No, laps and cycles live in the tab and vanish when you close it.",
+      },
+    ],
+    relatedToolIds: ["date-time-toolkit", "calculator-workbench", "random-generator", "audio-trimmer"],
+  },
+  {
+    id: "audio-lab",
+    name: "Audio Lab",
+    description:
+      "Reverse, speed up, fade, normalize, change volume or join audio files, inspect a waveform, or synthesize tones and noise - and export clean WAV.",
+    category: "media",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["reverse audio", "change audio speed", "fade audio", "normalize audio", "join audio", "volume changer"],
+    icon: "arrow-left-right",
+    acceptedFormats: ["WAV", "MP3", "OGG", "WEBM", "M4A", "AAC", "FLAC"],
+    maxFiles: 6,
+    maxFileSizeMb: 200,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop an audio file (or several for Join).",
+      "Pick a mode and tune its setting.",
+      "Export the processed WAV.",
+    ],
+    faqs: [
+      {
+        q: "Why WAV output?",
+        a: "It is written losslessly from the decoded samples with no encoder download; convert it afterwards if you need MP3.",
+      },
+      {
+        q: "What does Normalize do?",
+        a: "It scales the audio so its loudest peak sits at full scale, without clipping.",
+      },
+      {
+        q: "Is my audio uploaded?",
+        a: "No, decoding and processing happen in this tab.",
+      },
+    ],
+    relatedToolIds: ["audio-trimmer", "screen-recorder", "video-frame-capture", "time-tools"],
+  },
+  {
+    id: "svg-toolkit",
+    name: "SVG Toolkit",
+    description:
+      "Inspect, optimize and minify SVG markup, then render it to PNG at any size.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["svg optimizer", "svg minifier", "svg to png", "svg inspector", "viewbox"],
+    icon: "pen-tool",
+    acceptedFormats: ["SVG"],
+    maxFiles: 1,
+    maxFileSizeMb: 10,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste SVG markup or drop a .svg file.",
+      "Read the info cards and copy the optimized or minified markup.",
+      "Set a size and download a PNG render.",
+    ],
+    faqs: [
+      {
+        q: "Is the optimized SVG safe to use?",
+        a: "It only removes comments, metadata and editor-specific attributes; paths, text and styles stay intact.",
+      },
+      {
+        q: "Why is my SVG not detected?",
+        a: "The input must contain an <svg> root element.",
+      },
+      {
+        q: "Does rendering upload anything?",
+        a: "No, the SVG is drawn on a canvas in this tab.",
+      },
+    ],
+    relatedToolIds: ["image-transform", "image-filters", "markup-formatter", "favicon-generator"],
+  },
+  {
+    id: "css-style-generators",
+    name: "CSS Style Generators",
+    description:
+      "Dial in glassmorphism, neumorphism, neo-brutalism and repeating background patterns with live preview.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["glassmorphism generator", "neumorphism generator", "neo brutalism", "css pattern generator", "background pattern"],
+    icon: "layers",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a style: glassmorphism, neumorphism, neo-brutalism or pattern.",
+      "Adjust the sliders and colors while the preview updates.",
+      "Copy the generated CSS.",
+    ],
+    faqs: [
+      {
+        q: "Why do neumorphism shadows need a matching background?",
+        a: "The effect is two shadows (light and dark) around the same base color; the generator includes the background so it works out of the box.",
+      },
+      {
+        q: "How do the patterns work?",
+        a: "They are pure CSS gradients (repeating-linear-gradient, radial-gradient) with a matching background-size.",
+      },
+      {
+        q: "Can I use this with Tailwind?",
+        a: "Yes, paste the declarations into arbitrary properties like [box-shadow:...] or into a custom class.",
+      },
+    ],
+    relatedToolIds: ["css-generators", "css-gradient", "color-studio", "markup-formatter"],
+  },
+  {
+    id: "qr-codes",
+    name: "QR Codes",
+    description:
+      "Generate QR codes for WiFi, contact cards, email, SMS, phone numbers, locations or plain text.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["wifi qr", "vcard qr", "contact qr code", "email qr", "sms qr", "location qr"],
+    icon: "qr-code",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick what the code should contain (WiFi, vCard, email…).",
+      "Fill in the fields and watch the payload and preview update.",
+      "Tune size, error correction and colors, then download the PNG.",
+    ],
+    faqs: [
+      {
+        q: "Does the WiFi QR work on iPhone?",
+        a: "iOS 11+ reads WIFI: payloads from the camera app; Android camera support depends on the vendor.",
+      },
+      {
+        q: "Why do the colors matter?",
+        a: "QR scanners need strong contrast between the foreground and background; dark-on-light is safest.",
+      },
+      {
+        q: "What is error correction?",
+        a: "Redundant data that lets a code still scan when partly damaged or covered by a logo: H is strongest but fits less data.",
+      },
+    ],
+    relatedToolIds: ["qr-code-generator", "qr-scanner", "social-image-maker", "color-studio"],
+  },
+  {
+    id: "markdown-converter",
+    name: "Markdown Converter",
+    description:
+      "Convert Markdown to safe HTML and back, build a table of contents or pull every link out of a document.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["markdown to html", "html to markdown", "markdown toc", "extract links", "markdown preview"],
+    icon: "book-open",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: MD → HTML, HTML → MD, table of contents or links.",
+      "Paste the document.",
+      "Copy the converted text, the heading list or the extracted links.",
+    ],
+    faqs: [
+      {
+        q: "Is the HTML output safe to embed?",
+        a: "Raw HTML in the Markdown is escaped, and javascript:/data: link targets are neutralized, so the output is safe to inspect or publish.",
+      },
+      {
+        q: "Are headings inside code blocks in the TOC?",
+        a: "No, fenced code is skipped when scanning for headings and links.",
+      },
+      {
+        q: "Does it render a live preview?",
+        a: "No: this tool converts text and never injects your HTML into the page, which keeps it safe by design.",
+      },
+    ],
+    relatedToolIds: ["markup-formatter", "text-workbench", "json-formatter", "regex-tester"],
+  },
+  {
+    id: "barcode-generator",
+    name: "Barcode Generator",
+    description:
+      "Generate Code 39, EAN-13 and UPC-A barcodes with correct check digits, then download them as PNG.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["barcode generator", "ean 13", "upc a", "code 39", "product barcode"],
+    icon: "scan-line",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a symbology: Code 39, EAN-13 or UPC-A.",
+      "Type the value (12 digits for EAN-13 without the check digit, 11 for UPC-A).",
+      "Tune the bars and download the PNG.",
+    ],
+    faqs: [
+      {
+        q: "What are check digits?",
+        a: "A final digit computed from the others that makes scanning errors detectable. The tool calculates it for you, or verifies it if you typed 13 digits.",
+      },
+      {
+        q: "Where are EAN-13 barcodes used?",
+        a: "Retail products: EAN-13 globally, UPC-A mostly in North America (UPC-A is EAN-13 with a leading zero).",
+      },
+      {
+        q: "Will the PNG scan?",
+        a: "Keep dark bars on a light background, a bar width of at least 2px and the quiet zones intact.",
+      },
+    ],
+    relatedToolIds: ["qr-codes", "qr-code-generator", "qr-scanner", "social-image-maker"],
+  },
+  {
+    id: "encryption-vault",
+    name: "Encryption Vault",
+    description:
+      "Encrypt or decrypt text and files with AES-256-GCM and a password — the key is derived in your browser.",
+    category: "security",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["encrypt text", "decrypt text", "encrypt file", "aes encryption", "password protected file"],
+    icon: "lock",
+    acceptedFormats: ["Any file", "OMNI"],
+    maxFiles: 1,
+    maxFileSizeMb: 200,
+    output: "file",
+    privacyNote:
+      "Encryption and decryption happen in this tab with the Web Crypto API. Your files and password are never sent anywhere or stored.",
+    howTo: [
+      "Choose Encrypt or Decrypt, then Text or File.",
+      "Enter the content and a password (it is never stored).",
+      "Download the .omni result, or the decrypted original.",
+    ],
+    faqs: [
+      {
+        q: "What encryption is used?",
+        a: "AES-256-GCM with a key derived from your password via PBKDF2-SHA-256 (310,000 iterations) and a random salt and IV per payload.",
+      },
+      {
+        q: "Can I recover a forgotten password?",
+        a: "No. There is no backdoor and no stored key — without the password the data stays encrypted.",
+      },
+      {
+        q: "How do I know the file wasn't tampered with?",
+        a: "GCM authenticates the ciphertext: decryption fails if even one byte changed or the password is wrong.",
+      },
+    ],
+    relatedToolIds: ["password-generator", "file-hash-verifier", "zip-archiver", "password-auditor"],
+  },
+  {
+    id: "developer-reference",
+    name: "Developer Reference",
+    description:
+      "Look up HTTP statuses and MIME types, convert chmod, parse semver and describe cron expressions.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["http status codes", "mime types", "chmod calculator", "semver parser", "cron helper"],
+    icon: "book-open",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a reference: HTTP status, MIME, chmod, semver or cron.",
+      "Search or type a value.",
+      "Read the explanation or parsed result.",
+    ],
+    faqs: [
+      {
+        q: "Where do the tables come from?",
+        a: "They are standard IANA/HTTP registries and the classic chmod semantics, bundled as plain data.",
+      },
+      {
+        q: "What cron syntax is supported?",
+        a: "The five-field form with *, numbers, lists, ranges and */n steps.",
+      },
+      {
+        q: "Is anything queried online?",
+        a: "No, every lookup is local.",
+      },
+    ],
+    relatedToolIds: ["timestamp-converter", "network-toolkit", "encoding-converter", "markup-formatter"],
+  },
+  {
+    id: "text-styler",
+    name: "Text Styler",
+    description:
+      "Turn plain text into bold, italic, bubble, small-caps and other Unicode styles, plus slugs, Roman numerals and smart quotes.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["fancy text generator", "bold text", "slug generator", "roman numerals", "smart quotes", "small caps"],
+    icon: "case-sensitive",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste or type your text.",
+      "Pick a style from the list or a converter.",
+      "Copy the variant you like.",
+    ],
+    faqs: [
+      {
+        q: "Where can I use styled text?",
+        a: "Anywhere Unicode is accepted (social posts, chat, docs). Some systems use their own fonts and may ignore the styling.",
+      },
+      {
+        q: "Why do some characters stay plain?",
+        a: "Unicode only defines styled variants for certain alphabets; unsupported letters are left unchanged.",
+      },
+      {
+        q: "Is my text stored?",
+        a: "No, everything stays in this tab.",
+      },
+    ],
+    relatedToolIds: ["text-case-converter", "text-cleanup", "line-tools", "word-counter"],
+  },
+  {
+    id: "http-client",
+    name: "HTTP Client",
+    description:
+      "Send HTTP requests from your browser, inspect status, headers and body, and copy the equivalent cURL, Fetch or Axios snippet.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["http client", "api tester", "curl generator", "fetch snippet", "axios generator", "rest client"],
+    icon: "arrow-left-right",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote:
+      "Requests are sent from your browser directly to the URL you enter. OmniToolz never sees or stores them.",
+    howTo: [
+      "Pick a method and enter the request URL.",
+      "Add headers (one per line) and a body when the method allows it.",
+      "Send the request, inspect the response, and copy the cURL/Fetch/Axios snippet if you need it in code.",
+    ],
+    faqs: [
+      {
+        q: "Why does a request fail with a network error?",
+        a: "Browsers enforce CORS: the API must allow requests from this origin. APIs without Access-Control-Allow-Origin can be tested with cURL or a server proxy instead.",
+      },
+      {
+        q: "Are my headers stored anywhere?",
+        a: "No. The request lives in this tab, and nothing is saved after you close it.",
+      },
+      {
+        q: "Can I send a file body?",
+        a: "This client sends text bodies only. Use the file tools for binary payloads.",
+      },
+    ],
+    relatedToolIds: ["url-encoder", "json-formatter", "jwt-decoder", "developer-reference"],
+  },
+  {
+    id: "git-toolkit",
+    name: "Git Toolkit",
+    description:
+      "Generate .gitignore files, conventional commit messages, branch names and parse GitHub URLs in one place.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["gitignore generator", "conventional commit", "branch name generator", "github url parser"],
+    icon: "git-compare",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Choose a mode: .gitignore, commit message, branch name or GitHub URL.",
+      "Fill in the fields or tick the templates you use.",
+      "Copy the generated output into your project.",
+    ],
+    faqs: [
+      {
+        q: "Are the .gitignore templates complete?",
+        a: "They cover the common ignores for each stack. Always review the output before committing — a project may need extra entries.",
+      },
+      {
+        q: "What makes a commit message conventional?",
+        a: "A type prefix (feat, fix, docs…), an optional scope, and a short imperative summary, e.g. feat(auth): add passkey login.",
+      },
+      {
+        q: "Which GitHub URLs are understood?",
+        a: "Repository, issue, pull request, blob, tree and commit URLs on github.com; other hosts return no match.",
+      },
+    ],
+    relatedToolIds: ["developer-reference", "markup-formatter", "text-workbench", "diff-checker"],
+  },
+  {
+    id: "text-to-pdf",
+    name: "Text & Markdown to PDF",
+    description:
+      "Turn plain text or Markdown into a cleanly laid-out PDF with headings, lists, code blocks and quotes - no upload.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["text to pdf", "markdown to pdf", "md to pdf", "txt to pdf"],
+    icon: "type",
+    acceptedFormats: ["TXT", "MD"],
+    maxFiles: 1,
+    maxFileSizeMb: 10,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop a .txt or .md file, or paste your text.",
+      "Pick A4 or Letter.",
+      "Click “Make PDF” and download the laid-out document.",
+    ],
+    faqs: [
+      {
+        q: "Which Markdown features are rendered?",
+        a: "Headings, paragraphs, bullet and numbered lists, code blocks, quotes and horizontal rules. Inline emphasis stays as plain text.",
+      },
+      {
+        q: "What happens to long documents?",
+        a: "Text wraps to the page width and continues on a new page automatically, so nothing is cut off.",
+      },
+      {
+        q: "Is my text uploaded?",
+        a: "No. Layout and drawing happen entirely in this tab.",
+      },
+    ],
+    relatedToolIds: ["pdf-to-word", "markdown-converter", "word-to-pdf", "merge-pdf"],
+  },
+  {
+    id: "redact-pdf",
+    name: "Redact PDF",
+    description:
+      "Permanently remove sensitive text from a PDF: search terms are blacked out and the pages rebuilt as images, so the hidden text is gone.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["redact pdf", "black out pdf", "remove sensitive text", "censor pdf"],
+    icon: "eraser",
+    acceptedFormats: ["PDF"],
+    maxFiles: 1,
+    maxFileSizeMb: 100,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Load the PDF and type the words to remove, separated by commas.",
+      "Click “Scan” to see where they occur before anything is written.",
+      "Click “Redact & Rebuild” and download the cleaned copy.",
+    ],
+    faqs: [
+      {
+        q: "Is this real redaction or just a black box?",
+        a: "Real. The output is rebuilt from rendered pages, so the original text layer is removed entirely - it cannot be copied or searched out from under the boxes.",
+      },
+      {
+        q: "Can I undo it?",
+        a: "No. The redacted copy is permanent, which is the point - keep the original safe until you are sure.",
+      },
+      {
+        q: "Why is the output image-only?",
+        a: "Rasterizing guarantees no hidden text survives. The trade-off is that the result is not selectable text.",
+      },
+      {
+        q: "What about scanned PDFs?",
+        a: "Search needs a text layer. For scans, run OCR first (Image to Text) or redact manually in the Edit PDF tool.",
+      },
+    ],
+    relatedToolIds: ["extract-pdf-text", "clean-pdf", "pdf-to-jpg", "edit-pdf"],
+  },
+  {
+    id: "key-generator",
+    name: "Key Generator",
+    description:
+      "Generate RSA or ECDSA key pairs with the browser's Web Crypto API and export them as PEM or JWK.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["rsa key generator", "ecdsa key", "pem", "jwk", "ssh key alternative"],
+    icon: "key-round",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote:
+      "Keys are generated by Web Crypto inside this tab. Nothing is sent anywhere - save them before you leave the page.",
+    howTo: [
+      "Choose the algorithm (RSA-OAEP or ECDSA) and key size.",
+      "Click “Generate key pair”.",
+      "Copy the private PKCS#8 PEM, public SPKI PEM or the public JWK.",
+    ],
+    faqs: [
+      {
+        q: "Where are the keys generated?",
+        a: "In your browser via crypto.subtle. They never leave the device and are not stored after you close the tab.",
+      },
+      {
+        q: "Which formats are exported?",
+        a: "The private key as PKCS#8 PEM, the public key as SPKI PEM, and the public key also as JWK.",
+      },
+      {
+        q: "Can I get the same key back later?",
+        a: "Only if you saved it. Generating again creates a brand-new pair.",
+      },
+    ],
+    relatedToolIds: ["encryption-vault", "password-generator", "jwt-decoder", "hash-generator"],
+  },
+  {
+    id: "image-compare",
+    name: "Image Compare",
+    description:
+      "Compare two images side by side, with an overlay slider or a pixel-difference view - and download the diff image.",
+    category: "image",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["image diff", "compare images", "before after slider", "pixel difference"],
+    icon: "git-compare",
+    acceptedFormats: ["JPG", "PNG", "WebP"],
+    maxFiles: 2,
+    maxFileSizeMb: 25,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Add the two images you want to compare.",
+      "Switch between side by side, overlay slider and difference.",
+      "Download the difference image if you need a record of what changed.",
+    ],
+    faqs: [
+      {
+        q: "What does the difference view show?",
+        a: "A per-pixel diff with the changed-pixel percentage and the mean/max channel delta. The downloadable image amplifies the differences so they are easy to see.",
+      },
+      {
+        q: "Are my images uploaded?",
+        a: "No. Decoding and comparison happen on canvas in this tab.",
+      },
+      {
+        q: "Do the images need the same size?",
+        a: "No - they are compared over the overlapping area, and the stats say so when the sizes differ.",
+      },
+    ],
+    relatedToolIds: ["image-inspector", "image-filters", "image-transform", "compress-image"],
+  },
+  {
+    id: "duplicate-finder",
+    name: "Duplicate Finder",
+    description:
+      "Drop a pile of files and see which ones are byte-for-byte duplicates - grouped by content hash, with wasted space totalled.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["find duplicate files", "duplicate files", "file hash", "sha-256"],
+    icon: "fingerprint",
+    acceptedFormats: ["Any file"],
+    maxFiles: 50,
+    maxFileSizeMb: 100,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop as many files as you like - same names from different folders are fine.",
+      "Files are compared by size first, then by SHA-256.",
+      "Review the duplicate groups and delete the copies you do not need.",
+    ],
+    faqs: [
+      {
+        q: "Are files with the same name treated as duplicates?",
+        a: "No. Only identical content counts - two files named the same but with different bytes are not grouped.",
+      },
+      {
+        q: "How are duplicates detected?",
+        a: "Same-size groups are hashed with SHA-256 via Web Crypto; only equal hashes are reported as duplicates.",
+      },
+      {
+        q: "Does it delete anything?",
+        a: "Never. It only reports - you decide what to remove.",
+      },
+    ],
+    relatedToolIds: ["batch-rename", "file-inspector", "zip-archiver", "file-hash-verifier"],
+  },
+  {
+    id: "batch-rename",
+    name: "Batch Rename Files",
+    description:
+      "Rename many files at once with prefix/suffix, find & replace and numbered sequences - preview first, then download a renamed ZIP.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["batch rename", "bulk rename files", "rename files online", "file numbering"],
+    icon: "pen-line",
+    acceptedFormats: ["Any file"],
+    maxFiles: 50,
+    maxFileSizeMb: 100,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop the files you want to rename.",
+      "Set a prefix, suffix, find & replace text or a numbered sequence.",
+      "Check the before → after preview, then download the ZIP with the new names.",
+    ],
+    faqs: [
+      {
+        q: "Are my original files changed?",
+        a: "No. The tool builds a ZIP containing copies with the new names; your originals stay untouched.",
+      },
+      {
+        q: "What if two files end up with the same name?",
+        a: "Collisions are flagged in the preview before you download, so you can adjust the pattern.",
+      },
+      {
+        q: "Are extensions preserved?",
+        a: "Yes, the extension is kept unless you explicitly include it in the replacement.",
+      },
+    ],
+    relatedToolIds: ["duplicate-finder", "zip-archiver", "file-inspector", "image-layout"],
+  },
+  {
+    id: "passphrase-generator",
+    name: "Passphrase Generator",
+    description:
+      "Build memorable passphrases from a curated word list with separators, capitalization and optional numbers - plus an entropy readout.",
+    category: "security",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["passphrase generator", "memorable password", "diceware", "word password"],
+    icon: "key-round",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick how many words you want (7 is a strong default).",
+      "Choose a separator and whether to capitalize or add a number.",
+      "Copy the passphrase - and the entropy readout tells you how strong it is.",
+    ],
+    faqs: [
+      {
+        q: "How many words should I use?",
+        a: "Six to eight words from this list is strong for most accounts; each extra word adds about 8 bits of entropy.",
+      },
+      {
+        q: "Is it really random?",
+        a: "Yes - words are drawn with crypto.getRandomValues and rejection sampling, so there is no modulo bias.",
+      },
+      {
+        q: "What does the entropy number mean?",
+        a: "It is the approximate search space in bits: words × log2(list size), plus a bonus for an appended number.",
+      },
+    ],
+    relatedToolIds: ["password-generator", "password-auditor", "totp-generator", "encryption-vault"],
+  },
+  {
+    id: "pii-redactor",
+    name: "PII Redactor",
+    description:
+      "Find and mask emails, phone numbers, SSNs, card numbers, IP addresses and URLs in text before you share it.",
+    category: "text",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["pii redaction", "hide personal data", "mask email", "anonymize text"],
+    icon: "scan-text",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste the text you are about to share.",
+      "Tick the kinds of personal data to mask.",
+      "Review the redacted output and copy it.",
+    ],
+    faqs: [
+      {
+        q: "What is detected?",
+        a: "Emails, phone numbers, US SSNs, Luhn-valid card numbers, IPv4 addresses and URLs - each replaced with a token like [EMAIL].",
+      },
+      {
+        q: "Can I miss something?",
+        a: "Pattern matching finds common formats, not names or addresses. Always review the output before sharing sensitive text.",
+      },
+      {
+        q: "Is my text uploaded?",
+        a: "No. Detection and replacement happen in this tab.",
+      },
+    ],
+    relatedToolIds: ["text-cleanup", "text-workbench", "word-counter", "redact-pdf"],
+  },
+  {
+    id: "pdf-attachments",
+    name: "PDF Attachments",
+    description:
+      "Add any file as an embedded attachment to a PDF, or remove existing ones - removed bytes are purged, not just hidden.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["attach file to pdf", "pdf embedded files", "remove pdf attachment", "pdf portfolio"],
+    icon: "file-minus-2",
+    acceptedFormats: ["PDF"],
+    maxFiles: 20,
+    maxFileSizeMb: 100,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Drop the PDF that should carry the attachments.",
+      "Tick embedded files to remove, and/or add any files you want to attach.",
+      "Click “Update Attachments” and download the updated PDF.",
+    ],
+    faqs: [
+      {
+        q: "Which files can be attached?",
+        a: "Any type - images, spreadsheets, ZIPs, fonts - up to 20 files per run. Recipients open them from the Attachments panel of their PDF reader.",
+      },
+      {
+        q: "Are removed attachments really gone?",
+        a: "Yes. The file spec and its embedded stream are deleted from the object store before saving, so the bytes are not recoverable from the output - not merely hidden from the panel.",
+      },
+      {
+        q: "Is the PDF uploaded?",
+        a: "No. Reading, attaching and removing all happen in this tab.",
+      },
+      {
+        q: "Will my PDF still open normally?",
+        a: "Yes - pages and content are untouched; only the embedded-files entry changes.",
+      },
+    ],
+    relatedToolIds: ["pdf-information", "merge-pdf", "clean-pdf", "zip-archiver"],
+  },
+  {
+    id: "business-docs",
+    name: "Business Documents",
+    description:
+      "Create watermark-free receipts, quotes, bills, packing slips and expense reports as PDFs - ready to print or send.",
+    category: "pdf",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["receipt generator", "quote generator", "packing slip", "expense report", "bill generator"],
+    icon: "receipt",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick the document type: receipt, quote, bill, packing slip or expense report.",
+      "Fill in the business, customer and line items (type-specific fields appear as needed).",
+      "Click “Generate PDF” and download the finished document.",
+    ],
+    faqs: [
+      {
+        q: "Are the documents watermarked?",
+        a: "No. The PDF is yours - clean layout, no branding, no watermark.",
+      },
+      {
+        q: "What is the difference between the types?",
+        a: "Each one changes the title, labels and extra fields: payment method on receipts, valid-until on quotes, PO numbers on bills, shipping details on packing slips, and category rows on expense reports.",
+      },
+      {
+        q: "Is my business data uploaded?",
+        a: "No. Everything is typed into this tab and rendered locally.",
+      },
+    ],
+    relatedToolIds: ["invoice-generator", "resume-builder", "sign-pdf", "text-to-pdf"],
+  },
+  {
+    id: "yaml-tool",
+    name: "YAML Converter",
+    description:
+      "Convert YAML to JSON and back, or format YAML - anchors, comments and block scalars handled, with friendly error positions.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["yaml to json", "json to yaml", "yaml formatter", "yaml validator"],
+    icon: "braces",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Pick a mode: YAML → JSON, JSON → YAML or Format YAML.",
+      "Paste the document into the input.",
+      "Copy the converted output - errors show a line number.",
+    ],
+    faqs: [
+      {
+        q: "Are comments preserved?",
+        a: "In Format YAML mode yes - the document is parsed and re-serialized, keeping comments, anchors and block scalars. Converting to JSON necessarily drops them.",
+      },
+      {
+        q: "Why did my YAML fail?",
+        a: "The error box shows the parser's line and reason, e.g. bad indentation or an unclosed quote.",
+      },
+      {
+        q: "Is my config uploaded?",
+        a: "No. Conversion happens in this tab.",
+      },
+    ],
+    relatedToolIds: ["json-formatter", "json-toolkit", "markup-formatter", "encoding-converter"],
+  },
+  {
+    id: "playground",
+    name: "Code Playground",
+    description:
+      "Run HTML, CSS and JavaScript in a sandboxed iframe and see console output instantly - no page reload, no upload.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["html playground", "javascript playground", "online code editor", "sandbox"],
+    icon: "app-window",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "text",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Edit the HTML, CSS and JS panes.",
+      "Press Run to reload the sandboxed preview.",
+      "Watch console.log, warnings and errors in the console panel.",
+    ],
+    faqs: [
+      {
+        q: "Is the code sandboxed?",
+        a: "Yes - it runs in an iframe with sandbox=\"allow-scripts\" and no access to this page's storage or DOM.",
+      },
+      {
+        q: "Can I use external libraries?",
+        a: "Only by adding a script tag pointing at a CDN in the HTML pane; there is no package manager here.",
+      },
+      {
+        q: "Is my code saved?",
+        a: "No, it lives in the tab only. Copy anything you want to keep.",
+      },
+    ],
+    relatedToolIds: ["code-to-image", "json-formatter", "markup-formatter", "regex-tester"],
+  },
+  {
+    id: "code-to-image",
+    name: "Code to Image",
+    description:
+      "Turn a code snippet into a clean PNG with theme, font size, padding, line numbers and window chrome options.",
+    category: "developer",
+    processingMode: "browser",
+    status: "live",
+    keywords: ["code screenshot", "code to png", "carbon alternative", "share code image"],
+    icon: "image-plus",
+    acceptedFormats: [],
+    maxFiles: 1,
+    maxFileSizeMb: 1,
+    output: "file",
+    privacyNote: BROWSER_PRIVACY,
+    howTo: [
+      "Paste the code you want to share.",
+      "Tune the theme, font size, padding, line numbers and window chrome.",
+      "Download the crisp PNG preview.",
+    ],
+    faqs: [
+      {
+        q: "Is there syntax highlighting?",
+        a: "The snippet is rendered in a monospace font with a clean theme; highlighting is intentionally minimal so any language looks right.",
+      },
+      {
+        q: "Why does the PNG look sharp?",
+        a: "The canvas is rendered at 2× and exported at that resolution, so it stays crisp in articles and chats.",
+      },
+      {
+        q: "Where does my code go?",
+        a: "Nowhere - the image is drawn on a canvas in this tab.",
+      },
+    ],
+    relatedToolIds: ["playground", "social-image-maker", "image-inspector", "svg-toolkit"],
   },
 ];
 

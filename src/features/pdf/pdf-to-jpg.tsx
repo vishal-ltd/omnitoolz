@@ -15,6 +15,14 @@ import { baseName, type ResultFile } from "@/lib/utils";
 import { outputBaseName } from "./pdf-core";
 import { loadPdfjs } from "./pdfjs";
 
+const IMAGE_FORMATS = {
+  jpg: { label: "JPG", mime: "image/jpeg", extension: "jpg", lossy: true },
+  png: { label: "PNG", mime: "image/png", extension: "png", lossy: false },
+  webp: { label: "WebP", mime: "image/webp", extension: "webp", lossy: true },
+} as const;
+
+type ImageFormat = keyof typeof IMAGE_FORMATS;
+
 export default function PdfToJpgTool() {
   const queue = useFileQueue({ accept: ["pdf"], multiple: false, maxFiles: 1, maxSizeMb: 100 });
   const { state, start, reset, retry } = useJob();
@@ -22,9 +30,11 @@ export default function PdfToJpgTool() {
   useHandoffFile(queue, queue.files.length > 0);
   const [dpi, setDpi] = useState("150");
   const [quality, setQuality] = useState(85);
+  const [format, setFormat] = useState<ImageFormat>("jpg");
   const [pagesInput, setPagesInput] = useState("");
 
   const file = queue.files[0];
+  const target = IMAGE_FORMATS[format];
 
   async function convert() {
     const source = file!;
@@ -59,10 +69,13 @@ export default function PdfToJpgTool() {
         await page.render({ canvasContext: context, viewport }).promise;
         page.cleanup();
         const blob = await new Promise<Blob | null>((resolve) =>
-          canvas.toBlob(resolve, "image/jpeg", quality / 100),
+          canvas.toBlob(resolve, target.mime, target.lossy ? quality / 100 : undefined),
         );
         if (!blob) throw new Error(`Rendering page ${pageIndex + 1} failed. Try a lower DPI.`);
-        results.push({ name: `${base}-page-${pageIndex + 1}.jpg`, blob });
+        if (blob.type !== target.mime) {
+          throw new Error(`This browser can't export ${target.label} images. Pick another format.`);
+        }
+        results.push({ name: `${base}-page-${pageIndex + 1}.${target.extension}`, blob });
       }
       await doc.destroy();
       return results;
@@ -91,6 +104,17 @@ export default function PdfToJpgTool() {
 
           {file && (
             <OptionsPanel title="Image settings">
+              <Field label="Format">
+                <Select
+                  value={format}
+                  onChange={(event) => setFormat(event.target.value as ImageFormat)}
+                  aria-label="Output image format"
+                >
+                  <option value="jpg">JPG — smallest photos</option>
+                  <option value="png">PNG — lossless, crisp text</option>
+                  <option value="webp">WebP — modern and compact</option>
+                </Select>
+              </Field>
               <Field label="Resolution" hint="96 DPI for screens · 150 balanced · 300 print">
                 <Select value={dpi} onChange={(event) => setDpi(event.target.value)} aria-label="Output resolution">
                   <option value="96">96 DPI — screen</option>
@@ -98,10 +122,16 @@ export default function PdfToJpgTool() {
                   <option value="300">300 DPI — print</option>
                 </Select>
               </Field>
-              <Field label={`JPG quality — ${quality}`}>
-                <RangeInput value={quality} min={50} max={100} onChange={setQuality} suffix="%" />
-              </Field>
-              <Field label="Pages (optional)" hint="Leave empty to convert every page — e.g. 1-5" className="sm:col-span-2">
+              {target.lossy && (
+                <Field label={`${target.label} quality — ${quality}`}>
+                  <RangeInput value={quality} min={50} max={100} onChange={setQuality} suffix="%" />
+                </Field>
+              )}
+              <Field
+                label="Pages (optional)"
+                hint="Leave empty to convert every page — e.g. 1-5"
+                className={target.lossy ? "sm:col-span-2" : undefined}
+              >
                 <TextInput
                   value={pagesInput}
                   onChange={(event) => setPagesInput(event.target.value)}
@@ -115,9 +145,11 @@ export default function PdfToJpgTool() {
           {state.phase === "error" && <JobError error={state.error} detail={state.errorDetail} kind={state.errorKind} onRetry={retry} onDismiss={reset} />}
 
           <div className="flex items-center justify-between gap-4">
-            <p className="text-sm text-ink-soft">Multi-page PDFs download as a ZIP of JPG images.</p>
+            <p className="text-sm text-ink-soft">
+              Multi-page PDFs download as a ZIP of {target.label} images.
+            </p>
             <Button size="lg" disabled={!file} onClick={convert}>
-              Convert to JPG
+              Convert to {target.label}
             </Button>
           </div>
         </div>

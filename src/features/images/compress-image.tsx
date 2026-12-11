@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FileDropZone } from "@/components/tools/file-dropzone";
 import { FileList } from "@/components/tools/file-list";
 import { useFileQueue } from "@/components/tools/file-queue";
+import { useHandoffFile } from "@/components/tools/use-handoff";
 import { JobError, JobProgress, OptionsPanel, ToolWidget } from "@/components/tools/job-ui";
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
@@ -28,6 +29,7 @@ const TARGET_PRESETS = [50, 100, 200, 500, 1024] as const; // KB
 
 export default function CompressImageTool() {
   const queue = useFileQueue({ accept: ["jpg", "jpeg", "png", "webp"], multiple: true, maxFiles: 20, maxSizeMb: 30 });
+  useHandoffFile(queue, queue.files.length > 0);
   const { state, start, reset, retry } = useJob();
   const [mode, setMode] = useState<Mode>("balanced");
   const [quality, setQuality] = useState(75);

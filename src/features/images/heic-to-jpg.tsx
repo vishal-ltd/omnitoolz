@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FileDropZone } from "@/components/tools/file-dropzone";
 import { FileList } from "@/components/tools/file-list";
 import { useFileQueue } from "@/components/tools/file-queue";
+import { useHandoffFile } from "@/components/tools/use-handoff";
 import { JobError, JobProgress, OptionsPanel, ToolWidget } from "@/components/tools/job-ui";
 import { Results } from "@/components/tools/results";
 import { useJob } from "@/components/tools/use-job";
@@ -109,6 +110,7 @@ async function decodeHeicToBlobs(
 
 export default function HeicToJpgTool() {
   const queue = useFileQueue({ accept: ["heic", "heif"], multiple: true, maxFiles: 10, maxSizeMb: 50 });
+  useHandoffFile(queue, queue.files.length > 0);
   const { state, start, reset, retry } = useJob();
   const [quality, setQuality] = useState(90);
   const [status, setStatus] = useState<string | null>(null);

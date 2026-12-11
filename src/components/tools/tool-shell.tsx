@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChromeIcon, PixelIcon, ToolIcon, type ChromeName } from "@/components/icons";
 import { ToolRenderer } from "@/components/tools/tool-renderer";
+import { FavoriteButton } from "@/components/tools/favorites";
 import { IconBox } from "@/components/ui/icon-box";
 import { dropsContent } from "@/lib/tools/intent";
 import { outcomeOf, type OutcomeKind } from "@/lib/tools/outcome";
@@ -67,6 +68,9 @@ export function ToolShell({
           </li>
           <li className="flex items-center gap-1.5 border-[3px] border-edge bg-canvas px-2.5 py-1 font-display text-display-xs text-ink-soft uppercase shadow-[2px_2px_0_0_var(--color-shadow)]">
             <ChromeIcon name={OUTCOME_ICON[outcome.kind]} className="size-4" /> {outcome.label}
+          </li>
+          <li>
+            <FavoriteButton toolId={tool.id} />
           </li>
         </ul>
         {dropsContent(tool.id) && (

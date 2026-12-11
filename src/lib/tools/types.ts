@@ -4,7 +4,7 @@
  * A tool is only marked "live" when its handler component exists and works.
  */
 
-export type CategoryId = "pdf" | "image" | "text" | "developer" | "security" | "media";
+export type CategoryId = "pdf" | "image" | "text" | "developer" | "security" | "media" | "utility";
 
 export type ProcessingMode = "browser" | "server";
 
